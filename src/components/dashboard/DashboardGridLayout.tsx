@@ -20,9 +20,13 @@ export default function DashboardGridLayout() {
   const log = useSignalLog();
   const [marketSelectorOpen, setMarketSelectorOpen] = useState(false);
 
-  const pairSignal = d.liveSignals.find((s) => normalizePair(s.pair) === normalizePair(d.selectedPair)) ?? null;
-  const activeSignal = pairSignal ?? d.displaySignal ?? d.liveSignals[0] ?? null;
-  const activePair = pairSignal?.pair ?? d.selectedPair;
+  const pairSignal = d.liveSignals.find((s) => {
+    const sNorm = normalizePair(s.pair);
+    const selNorm = normalizePair(d.selectedPair);
+    return sNorm === selNorm || s.pair === d.selectedPair || s.pair.includes(selNorm.split("/")[0]);
+  }) ?? d.liveSignals[0] ?? null;
+  const activeSignal = d.displaySignal ?? pairSignal;
+  const activePair = activeSignal?.pair ?? d.selectedPair;
   const activeTicker = useMemo(() => {
     const symbol = pairToSodexSymbol(activePair);
     return symbol ? d.tickerMap.get(symbol) : undefined;

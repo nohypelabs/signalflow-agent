@@ -91,22 +91,13 @@ export default function DecisionScoreHero({
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-txt-faint mb-3">Conviction</p>
             <SpeedometerGauge value={confidence} size="lg" color={gaugeColor} sweeping={analyzing} />
             <div className="mt-5">
-              <button
-                type="button"
-                onClick={onGenerate}
-                disabled={analyzing}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-[35px] px-5 py-3 text-[13px] font-semibold transition-all hover:scale-[1.02] active:scale-[0.99] disabled:cursor-not-allowed sm:min-w-[200px]"
-                style={{
-                  background: "var(--bg-surface)",
-                  boxShadow: analyzing
-                    ? "inset 3px 3px 8px rgba(0,0,0,0.45), inset -3px -3px 8px rgba(255,255,255,0.03)"
-                    : "4px 4px 10px rgba(0,0,0,0.4), -4px -4px 10px rgba(255,255,255,0.03)",
-                  color: analyzing ? "var(--text-muted)" : "var(--text-primary)",
-                }}
-              >
-                <span className="text-sm">📶</span>
-                <span>{analyzing ? "Generating..." : "Generate Signal"}</span>
-              </button>
+              <div className="inline-flex items-center justify-center gap-2 rounded-[35px] px-4 py-2 text-[11px] font-semibold text-txt-secondary border border-border-default bg-surface/50">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-buy opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-buy"></span>
+                </span>
+                <span>Live Engine (Auto 1m)</span>
+              </div>
             </div>
           </div>
         </div>
