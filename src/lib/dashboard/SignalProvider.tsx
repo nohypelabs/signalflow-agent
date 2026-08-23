@@ -45,13 +45,22 @@ export function useSignalProviderState(
   const pairScopedAiSignal = aiSignal && normalizePair(aiSignal.pair) === selectedPairKey ? aiSignal : null;
   const pairScopedSelectedSignal =
     selectedSignal && normalizePair(selectedSignal.pair) === selectedPairKey ? selectedSignal : null;
-  const displaySignal = pairScopedAiSignal ?? pairScopedSelectedSignal;
   const liveSignals: Signal[] = useMemo(() => signalsData?.signals ?? [], [signalsData?.signals]);
-  const liveDims = useMemo(() =>
-    signalsData && displaySignal
-      ? signalsData.dimensions[pairToCoin(displaySignal.pair)] ?? null
-      : null,
-  [signalsData, displaySignal]);
+  const matchedLiveSignal = useMemo(() => {
+    return liveSignals.find((s) => {
+      const sPair = s.pair.toUpperCase();
+      const selPair = selectedPair.toUpperCase();
+      const selCoin = selPair.split("/")[0].replace(/^V/, "");
+      return sPair === selPair || sPair.startsWith(selCoin) || sPair.includes(selCoin);
+    }) ?? liveSignals[0] ?? null;
+  }, [liveSignals, selectedPair]);
+
+  const displaySignal = pairScopedAiSignal ?? pairScopedSelectedSignal ?? matchedLiveSignal;
+  const liveDims = useMemo(() => {
+    if (!signalsData?.dimensions || !displaySignal) return null;
+    const coin = pairToCoin(displaySignal.pair).toUpperCase();
+    return signalsData.dimensions[coin] ?? signalsData.dimensions[coin.toLowerCase()] ?? null;
+  }, [signalsData, displaySignal]);
 
   const aiProviderLabel = getProvider(aiConfig.providerId)?.name || "Deepseek";
 

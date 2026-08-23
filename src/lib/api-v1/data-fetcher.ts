@@ -238,12 +238,23 @@ export async function fetchSignals(
     };
   }
 
-  const btcDims = buildDimensions(btc ? snapshots[btc.currency_id] : undefined);
-  const ethDims = buildDimensions(eth ? snapshots[eth.currency_id] : undefined);
-  const solDims = buildDimensions(sol ? snapshots[sol.currency_id] : undefined);
-  const btcWeighted = dynamicWeightScore(btcDims);
-  const ethWeighted = dynamicWeightScore(ethDims);
-  const solWeighted = dynamicWeightScore(solDims);
+  // Build dynamic dimensions for all pairs
+  const dimensionsMap: Record<string, ReturnType<typeof buildDimensions>> = {};
+  const overallMap: Record<string, number> = {};
+  const weightsMap: Record<string, Record<string, number>> = {};
+  const cappedMap: Record<string, string[]> = {};
+
+  for (const signal of signals) {
+    const coin = signal.pair.split("/")[0];
+    const snap = snapshots[coin.toLowerCase()] ?? undefined;
+    const dims = buildDimensions(snap);
+    const weighted = dynamicWeightScore(dims);
+
+    dimensionsMap[coin] = dims;
+    overallMap[coin] = weighted.overall;
+    weightsMap[coin] = weighted.weights;
+    cappedMap[coin] = weighted.capped;
+  }
 
   return {
     updated: Date.now(),
@@ -257,10 +268,10 @@ export async function fetchSignals(
       snapshots: Object.keys(snapshots).length,
       sodexKlines: klinesMap.size,
     },
-    dimensions: { BTC: btcDims, ETH: ethDims, SOL: solDims },
-    overall: { BTC: btcWeighted.overall, ETH: ethWeighted.overall, SOL: solWeighted.overall },
-    weights: { BTC: btcWeighted.weights, ETH: ethWeighted.weights, SOL: solWeighted.weights },
-    capped: { BTC: btcWeighted.capped, ETH: ethWeighted.capped, SOL: solWeighted.capped },
+    dimensions: dimensionsMap,
+    overall: overallMap,
+    weights: weightsMap,
+    capped: cappedMap,
   };
 }
 
