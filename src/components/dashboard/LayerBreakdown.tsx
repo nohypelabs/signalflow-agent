@@ -109,7 +109,7 @@ export default function LayerBreakdown({ signal, sourceFlags }: Props) {
   }
 
   return (
-    <Card variant="glass" padding="none" className="overflow-visible" data-tour="layer-breakdown">
+    <Card variant="glass" padding="none" className="overflow-hidden" data-tour="layer-breakdown">
       <div className="border-b border-border-default px-4 py-3">
         <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-txt-secondary">Layer Breakdown</p>
         <h2 className="mt-1 text-sm font-semibold text-txt-primary">Pipeline score contributions</h2>
@@ -144,20 +144,20 @@ export default function LayerBreakdown({ signal, sourceFlags }: Props) {
               </button>
 
               {isExpanded && layer.subItems.length > 0 && (
-                <div className="neu-card absolute left-3 right-3 top-full z-30 mt-1 max-h-44 space-y-1 overflow-y-auto rounded-[35px] px-4 py-2">
+                <div className="mx-3 my-2 space-y-1.5 rounded-[20px] bg-black/30 p-3 border border-white/5 font-mono text-[11px] leading-relaxed">
                   {layer.subItems.map((sub, i) => (
-                    <div key={`${layer.id}-${i}`} className="flex items-center gap-2 pl-5 text-[11px]">
-                      <span className="text-txt-secondary">└</span>
-                      <span className="flex-1 text-txt-secondary truncate">{sub.label}</span>
+                    <div key={`${layer.id}-${i}`} className="flex items-center gap-2 pl-2 text-[11px]">
+                      <span className="text-txt-faint select-none">└</span>
+                      <span className="flex-1 text-txt-secondary truncate uppercase tracking-wider text-[10px]">{sub.label}</span>
                       {sub.score > 0 && (
-                        <div className="flex min-w-[118px] items-center gap-2">
-                          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-black/25">
+                        <div className="flex shrink-0 items-center gap-2">
+                          <div className="h-1.5 w-16 overflow-hidden rounded-full bg-black/40">
                             <div
                               className={`h-full rounded-full ${scoreBarColor(sub.score)}`}
                               style={{ width: `${Math.max(4, Math.min(100, sub.score))}%` }}
                             />
                           </div>
-                          <span className="w-10 text-right font-mono text-[10px] text-txt-primary tabular-nums">+{sub.score}</span>
+                          <span className="w-8 text-right font-mono text-[11px] font-semibold text-txt-primary tabular-nums">+{sub.score}</span>
                         </div>
                       )}
                     </div>

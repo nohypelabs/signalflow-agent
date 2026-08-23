@@ -115,7 +115,7 @@ export default function SpeedometerGauge({ value, size = "md", showLabel = true,
       >
         <defs>
           <filter id={`needle-shadow-${size}`} x="-50%" y="-50%" width="200%" height="200%">
-            <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.5" />
+            <feDropShadow dx="1" dy="2" stdDeviation="2" floodColor="#000" floodOpacity="0.5" />
           </filter>
 
           <linearGradient id={`arc-grad-${size}`} x1="0%" y1="0%" x2="100%" y2="0%">
