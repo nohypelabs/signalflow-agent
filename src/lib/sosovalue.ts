@@ -28,12 +28,40 @@ function release(): void {
   }
 }
 
-async function sosoFetch<T>(path: string, params?: Record<string, string>, retries = 3, signal?: AbortSignal): Promise<T> {
+// ── Cache TTL Configuration (Preserve Monthly Quota) ──────
+// News: 30 minutes, ETF Flow: 2 hours, Macro/Treasuries/Indices: 4 hours
+const TTL_NEWS = 30 * 60_000;
+const TTL_ETF = 2 * 60 * 60_000;
+const TTL_MACRO = 4 * 60 * 60_000;
+
+interface SosoCacheEntry<T> {
+  data: T;
+  ts: number;
+}
+const sosoCache = new Map<string, SosoCacheEntry<unknown>>();
+
+function getSosoTTL(path: string): number {
+  if (path.includes("/news/")) return TTL_NEWS;
+  if (path.includes("/etfs/")) return TTL_ETF;
+  if (path.includes("/macro/") || path.includes("/btc-treasuries") || path.includes("/indices/")) return TTL_MACRO;
+  return 15 * 60_000; // Default 15 mins for market snapshots
+}
+
+async function sosoFetch<T>(path: string, params?: Record<string, string>, retries = 2, signal?: AbortSignal): Promise<T> {
   const url = new URL(`${BASE}${path}`);
   if (params) {
     Object.entries(params).forEach(([k, v]) => {
       if (v !== undefined) url.searchParams.set(k, v);
     });
+  }
+
+  const cacheKey = url.toString();
+  const ttl = getSosoTTL(path);
+  const cached = sosoCache.get(cacheKey);
+
+  // Return fresh cached data if within TTL
+  if (cached && Date.now() - cached.ts < ttl) {
+    return cached.data as T;
   }
 
   await acquire();
@@ -44,7 +72,6 @@ async function sosoFetch<T>(path: string, params?: Record<string, string>, retri
         throw new DOMException("Aborted", "AbortError");
       }
       if (attempt > 0) {
-        // Shorter backoff + respect abort: 1s, 2s, 4s (previous 5/10/20 too long vs caller timeouts)
         const backoff = 1000 * Math.pow(2, attempt - 1);
         await new Promise((r, reject) => {
           const t = setTimeout(r, backoff);
@@ -63,21 +90,30 @@ async function sosoFetch<T>(path: string, params?: Record<string, string>, retri
       if (!res.ok) {
         const text = await res.text().catch(() => "");
         lastError = new Error(`SoSoValue ${res.status}: ${text}`);
+        // Rate limited or 429 quota error: use stale cache if available
+        if (res.status === 429 && cached) {
+          return cached.data as T;
+        }
         continue;
       }
 
       const json = await res.json();
 
-      // Rate limit: code 402901 — retry with backoff
-      if (json.code === 402901 && attempt < retries) {
+      // Rate limit: code 402901 — retry with backoff or use stale cache
+      if (json.code === 402901) {
         lastError = new Error(json.message || "Rate limited");
+        if (cached) return cached.data as T;
         continue;
       }
 
       if (json.code !== 0) throw new Error(json.message || "SoSoValue error");
-      return json.data as T;
+      
+      const data = json.data as T;
+      sosoCache.set(cacheKey, { data, ts: Date.now() });
+      return data;
     }
 
+    if (cached) return cached.data as T;
     throw lastError ?? new Error("SoSoValue fetch failed");
   } finally {
     release();
