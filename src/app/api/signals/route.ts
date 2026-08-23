@@ -352,9 +352,9 @@ async function generateAndCache(
       getMacroEvents(ac.signal).catch(() => []),
       getBTCTreasuries(ac.signal).catch(() => []),
       getNewsHot(1, 20, ac.signal).catch(() => ({ list: [], page: 1, page_size: 20, total: 0 })),
-      withTimeout(getIndexSnapshot("BTC", ac.signal).catch(() => null), 3_000, null, ac.signal),
-      withTimeout(getIndexSnapshot("ETH", ac.signal).catch(() => null), 3_000, null, ac.signal),
-      withTimeout(getPerpsTickers().catch(() => []), 3_000, [] as SoDEXPerpsTicker[], ac.signal),
+      withTimeout(getIndexSnapshot("BTC", ac.signal).catch(() => null), 2_000, null, ac.signal),
+      withTimeout(getIndexSnapshot("ETH", ac.signal).catch(() => null), 2_000, null, ac.signal),
+      withTimeout(getPerpsTickers().catch(() => []), 2_000, [] as SoDEXPerpsTicker[], ac.signal),
       fetch("https://api.hyperliquid.xyz/info", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -365,7 +365,7 @@ async function generateAndCache(
       ...[btc, eth, sol].filter(Boolean).map((c) =>
         withTimeout(
           getMarketSnapshot(c!.currency_id, ac.signal).then((s) => ({ id: c!.currency_id, s })),
-          3_000,
+          2_000,
           null,
           ac.signal,
         ).catch(() => null),
@@ -409,14 +409,14 @@ async function generateAndCache(
       topTickers.map((t) =>
         withTimeout(
           getBTCPurchaseHistory(t.ticker, 30, ac.signal).catch(() => []),
-          3_000,
+          2_000,
           [] as BTCPurchaseHistory[],
           ac.signal,
         ),
       ),
     ).then((results) => results.flat());
 
-    // 3. Fetch primary klines, confluence klines, orderbooks, and trades ALL IN PARALLEL for all pairs
+    // 3. Ultra-fast parallel pair market data fetching with tight 2.5s timeouts
     const pairMarketDataPromise = Promise.all(
       SIGNAL_PAIRS.flatMap((pair) => {
         const base = pair.split("/")[0];
@@ -425,11 +425,11 @@ async function generateAndCache(
 
         const tasks: Promise<void>[] = [];
 
-        // Primary TF Klines
+        // Primary TF Klines (Fast)
         tasks.push(
           withTimeout(
             getSodexKlines(symbol, primaryTF.interval, primaryTF.limit).catch(() => []),
-            4_000,
+            2_500,
             [] as SoDEXKline[],
             ac.signal,
           ).then((klines) => {
@@ -440,12 +440,12 @@ async function generateAndCache(
           }),
         );
 
-        // Confluence TFs Klines
+        // Confluence TFs Klines (Fast)
         confluenceTFs.forEach((tf, idx) => {
           tasks.push(
             withTimeout(
               getSodexKlines(symbol, tf.interval, tf.limit).catch(() => []),
-              4_000,
+              2_500,
               [] as SoDEXKline[],
               ac.signal,
             ).then((klines) => {
@@ -457,28 +457,30 @@ async function generateAndCache(
           );
         });
 
-        // Microstructure (Orderbook & Trades)
-        tasks.push(
-          withTimeout(
-            getOrderbook(symbol, 20).catch(() => null),
-            3_000,
-            null as OrderBook | null,
-            ac.signal,
-          ).then((ob) => {
-            if (ob) orderbooks.set(base, ob);
-          }),
-        );
+        // Microstructure (Orderbook & Trades for top 3 pairs to maximize speed)
+        if (["BTC", "ETH", "SOL"].includes(base)) {
+          tasks.push(
+            withTimeout(
+              getOrderbook(symbol, 20).catch(() => null),
+              2_000,
+              null as OrderBook | null,
+              ac.signal,
+            ).then((ob) => {
+              if (ob) orderbooks.set(base, ob);
+            }),
+          );
 
-        tasks.push(
-          withTimeout(
-            getRecentTrades(symbol, 150).catch(() => []),
-            3_000,
-            [] as SoDEXTrade[],
-            ac.signal,
-          ).then((trades) => {
-            if (trades.length) recentTrades.set(base, trades);
-          }),
-        );
+          tasks.push(
+            withTimeout(
+              getRecentTrades(symbol, 100).catch(() => []),
+              2_000,
+              [] as SoDEXTrade[],
+              ac.signal,
+            ).then((trades) => {
+              if (trades.length) recentTrades.set(base, trades);
+            }),
+          );
+        }
 
         return tasks;
       }),
