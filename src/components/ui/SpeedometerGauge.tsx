@@ -53,11 +53,12 @@ export default function SpeedometerGauge({ value, size = "md", showLabel = true,
     const target = valueToAngle(clamped);
     const start = displayAngle;
     const startTime = performance.now();
-    const duration = 800;
+    const duration = 1200; // Smooth 1.2s decelerating settling animation to final score
 
     function animate(now: number) {
       const elapsed = now - startTime;
       const t = Math.min(elapsed / duration, 1);
+      // Cubic ease-out: smooth decelerating arrival at real target score
       const ease = 1 - Math.pow(1 - t, 3);
       setDisplayAngle(start + (target - start) * ease);
       if (t < 1) rafRef.current = requestAnimationFrame(animate);
@@ -70,14 +71,15 @@ export default function SpeedometerGauge({ value, size = "md", showLabel = true,
   useEffect(() => {
     if (!sweeping) return;
     const startTime = performance.now();
-    const minAngle = valueToAngle(15);
-    const maxAngle = valueToAngle(85);
+    const minAngle = valueToAngle(25);
+    const maxAngle = valueToAngle(75);
     const center = (minAngle + maxAngle) / 2;
     const amplitude = (maxAngle - minAngle) / 2;
 
     function animate(now: number) {
       const elapsed = now - startTime;
-      const period = 2200; // 2.2 seconds for full cycle oscillation
+      const period = 4500; // Slow, smooth 4.5s pendulum sweep while computing
+      // Smooth sine wave motion
       const angle = center + amplitude * Math.sin((elapsed / period) * 2 * Math.PI);
       setDisplayAngle(angle);
       rafRef.current = requestAnimationFrame(animate);
