@@ -640,7 +640,7 @@ async function generateAndCache(
     const dimensionsMap: Record<string, ReturnType<typeof buildDimensions>> = {};
     const overallMap: Record<string, number> = {};
     const weightsMap: Record<string, Record<string, number>> = {};
-    const cappedMap: Record<string, boolean> = {};
+    const cappedMap: Record<string, string[]> = {};
 
     for (const signal of signals) {
       const coin = signal.pair.split("/")[0];

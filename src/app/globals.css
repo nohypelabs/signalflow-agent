@@ -976,3 +976,44 @@ main::-webkit-scrollbar-thumb {
   -webkit-backdrop-filter: none !important;
   padding: 0 !important;
 }
+
+/* ── Enterprise Signal Log Terminal Animations ── */
+@keyframes logSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+  60% {
+    opacity: 0.85;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes logPulseGlow {
+  0% {
+    background-color: rgba(0, 229, 168, 0.12);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.log-entry-fade-in {
+  animation: logSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards, logPulseGlow 1.2s ease-out forwards;
+  will-change: transform, opacity;
+  border-left: 2px solid transparent;
+  padding-left: 4px;
+  transition: border-color 0.2s ease;
+}
+
+.log-entry-fade-in:hover {
+  border-left-color: var(--accent-primary);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
