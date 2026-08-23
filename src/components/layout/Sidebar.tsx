@@ -187,7 +187,7 @@ export default function Sidebar({
         <motion.button
           onClick={onCollapse}
           whileTap={{ scale: 0.92 }}
-          className="neu-control flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[35px] text-txt-muted outline-none transition-colors hover:text-txt-secondary focus-visible:ring-1 focus-visible:ring-white/20"
+          className="glass-control flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[35px] text-txt-muted outline-none transition-colors hover:text-txt-secondary focus-visible:ring-1 focus-visible:ring-white/20"
           title="Collapse sidebar"
         >
           <SidebarCollapseIcon size={15} className="opacity-70" />
@@ -253,9 +253,11 @@ export default function Sidebar({
                 `}
                 style={{
                   boxShadow: isActive
-                    ? "inset 3px 3px 8px rgba(0,0,0,0.45), inset -3px -3px 8px rgba(255,255,255,0.03)"
+                    ? "inset 0 1px 0 rgba(236,239,244,0.09), 0 8px 22px rgba(2,6,18,0.35), 0 0 0 1px rgba(0,229,168,0.22)"
                     : "none",
-                  background: isActive ? "var(--bg-inset)" : "transparent",
+                  background: isActive
+                    ? "linear-gradient(135deg, rgba(0,229,168,0.16), rgba(0,212,255,0.07))"
+                    : "transparent",
                 }}
               >
                 {/* Icon */}

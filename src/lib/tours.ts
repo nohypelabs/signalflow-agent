@@ -23,14 +23,6 @@ export const DASHBOARD_TOUR: TourStep[] = [
   { target: "signals-tab", title: "The Signals workspace", body: "Switch to Signals for the full grid: summary cards, filters, AI reasoning drawer and your trading-type policy.", placement: "right", note: "Use the sidebar » Signals" },
 ];
 
-export const SIGNALS_TOUR: TourStep[] = [
-  { target: "signals-summary", title: "Signal summary", body: "At-a-glance stats: total active signals, direction split (LONG/SHORT/HOLD) and average confidence across the board.", placement: "bottom" },
-  { target: "signals-strategy", title: "Active strategy policy", body: "Your current strategy policy — confidence floor, max position size, and which engine is generating signals.", placement: "bottom" },
-  { target: "signals-evidence", title: "Signal evidence & chart", body: "The focused signal's full thesis, execution plan, reasoning breakdown, and an interactive price chart with multi-timeframe alignment.", placement: "top" },
-  { target: "signals-filters", title: "Filter & sort", body: "Narrow down signals by pair, direction, or confidence threshold. Sort by confidence, 24h change, or pair name.", placement: "top" },
-  { target: "signals-grid", title: "Signal cards grid", body: "Every live signal rendered as a card — confluence score, factor breakdown, and one-click focus to drill into the evidence.", placement: "top" },
-];
-
 export const HISTORY_TOUR: TourStep[] = [
   { target: "history-hero", title: "Signal history overview", body: "Win rate, average PnL, profit factor, Sharpe ratio and best/worst trades — the full track record at a glance.", placement: "bottom" },
   { target: "history-filters", title: "Filter signals", body: "Filter by direction (LONG/SHORT/HOLD) and outcome (win/loss/pending) to analyse specific segments.", placement: "bottom" },
@@ -54,7 +46,6 @@ export const SETTINGS_TOUR: TourStep[] = [
 
 export const PAGE_TOURS: Record<string, PageTourConfig> = {
   "/dashboard": { steps: DASHBOARD_TOUR, storageKey: "signalflow-tour-dashboard", eventName: "start-signalflow-tour", buttonLabel: "Dashboard Tour" },
-  "/signals": { steps: SIGNALS_TOUR, storageKey: "signalflow-tour-signals", eventName: "start-signals-tour", buttonLabel: "Signals Tour" },
   "/signal-history": { steps: HISTORY_TOUR, storageKey: "signalflow-tour-history", eventName: "start-history-tour", buttonLabel: "History Tour" },
   "/performance": { steps: PERFORMANCE_TOUR, storageKey: "signalflow-tour-performance", eventName: "start-perf-tour", buttonLabel: "Performance Tour" },
   "/settings": { steps: SETTINGS_TOUR, storageKey: "signalflow-tour-settings", eventName: "start-settings-tour", buttonLabel: "Settings Tour" },

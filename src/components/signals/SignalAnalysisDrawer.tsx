@@ -61,7 +61,7 @@ export default function SignalAnalysisDrawer({ signal, liveDims, weights, capped
     <AnimatePresence onExitComplete={onClose}>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[90] flex items-start justify-center bg-black/45 px-3 pb-5 pt-20 backdrop-blur-md sm:px-5 lg:pt-24"
+          className="glassmorphism-scope fixed inset-0 z-[90] flex items-start justify-center bg-black/45 px-3 pb-5 pt-20 backdrop-blur-md sm:px-5 lg:pt-24"
           onClick={requestClose}
           role="dialog"
           aria-modal="true"
