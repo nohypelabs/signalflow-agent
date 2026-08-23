@@ -225,28 +225,16 @@ export async function GET(req: Request): Promise<Response> {
           });
         }
 
-        const actionableSignals = [...data.signals]
-          .filter((signal) => signal.action !== "HOLD")
-          .sort((a, b) => b.confidence - a.confidence);
-
-        if (actionableSignals.length === 0) {
-          safeSend({
-            ts: formatTs(),
-            type: "SIGNAL",
-            emoji: "",
-            msg: "Actionable board — no live long/short setup, market remains HOLD",
-          });
-          return;
-        }
+        const allSignals = [...data.signals].sort((a, b) => b.confidence - a.confidence);
 
         safeSend({
           ts: formatTs(),
           type: "SIGNAL",
           emoji: "",
-          msg: `Actionable board — ${actionableSignals.length} live setup${actionableSignals.length > 1 ? "s" : ""}`,
+          msg: `Actionable board — ${allSignals.length} pair setups ready`,
         });
 
-        for (const signal of actionableSignals.slice(0, 8)) {
+        for (const signal of allSignals.slice(0, 10)) {
           if (closed) return;
           const action = actionLabel(signal.action);
           safeSend({

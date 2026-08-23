@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { useDashboard } from "@/lib/dashboard-context";
 import { useSignalLog } from "@/lib/hooks/useSignalLog";
@@ -11,6 +12,11 @@ import SignalLogFeed from "./SignalLogFeed";
 import WhyThisSignal from "./WhyThisSignal";
 import { pairToSodexSymbol } from "@/lib/pair-map";
 
+const SignalNetworkBackground = dynamic(
+  () => import("./SignalNetworkBackground"),
+  { ssr: false },
+);
+
 function normalizePair(pair: string): string {
   return pair.replace(/^v/, "").replace(/_vUSDC$/, "/USDC").toUpperCase();
 }
@@ -21,9 +27,10 @@ export default function DashboardGridLayout() {
   const [marketSelectorOpen, setMarketSelectorOpen] = useState(false);
 
   const pairSignal = d.liveSignals.find((s) => {
-    const sNorm = normalizePair(s.pair);
-    const selNorm = normalizePair(d.selectedPair);
-    return sNorm === selNorm || s.pair === d.selectedPair || s.pair.includes(selNorm.split("/")[0]);
+    const sPair = s.pair.toUpperCase();
+    const selPair = d.selectedPair.toUpperCase();
+    const selCoin = selPair.split("/")[0].replace(/^V/, "");
+    return sPair === selPair || sPair.startsWith(selCoin) || sPair.includes(selCoin);
   }) ?? d.liveSignals[0] ?? null;
   const activeSignal = d.displaySignal ?? pairSignal;
   const activePair = activeSignal?.pair ?? d.selectedPair;
@@ -50,21 +57,26 @@ export default function DashboardGridLayout() {
   }
 
   return (
-    <div className="neu-scope dashboard-grid relative mx-auto mt-2 w-full max-w-[1140px] overflow-x-hidden px-3 py-3 sm:px-4 lg:mt-3 lg:py-5">
-      <MarketSelectorModal
-        isOpen={marketSelectorOpen}
-        onClose={() => setMarketSelectorOpen(false)}
-        onSelectMarket={(pair) => {
-          d.setSelectedPair(pair);
-          d.setSelectedSignal(null);
-        }}
-        currentSymbol={activePair}
-        tickerMap={d.tickerMap}
-        liveSignals={d.liveSignals}
-      />
+    <div className="dashboard-grid relative w-full overflow-x-hidden">
+      <div aria-hidden className="signal-network-layer">
+        <SignalNetworkBackground />
+      </div>
 
-      {/* Bento Grid */}
-      <div className="dashboard-grid-stack relative z-10 space-y-3.5 lg:space-y-4">
+      <div className="glassmorphism-scope relative z-10 mx-auto mt-2 w-full max-w-[1140px] px-3 py-3 sm:px-4 lg:mt-3 lg:py-5">
+        <MarketSelectorModal
+          isOpen={marketSelectorOpen}
+          onClose={() => setMarketSelectorOpen(false)}
+          onSelectMarket={(pair) => {
+            d.setSelectedPair(pair);
+            d.setSelectedSignal(null);
+          }}
+          currentSymbol={activePair}
+          tickerMap={d.tickerMap}
+          liveSignals={d.liveSignals}
+        />
+
+        {/* Bento Grid */}
+        <div className="dashboard-grid-stack relative z-10 space-y-3.5 lg:space-y-4">
         {/* Row 1: Decision Score + Layer Breakdown */}
         <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2 lg:gap-4">
           {initialLoading ? (
@@ -195,6 +207,7 @@ export default function DashboardGridLayout() {
         ) : (
           <WhyThisSignal signal={activeSignal} />
         )}
+        </div>
       </div>
     </div>
   );
