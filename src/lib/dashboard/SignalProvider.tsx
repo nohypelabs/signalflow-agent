@@ -110,7 +110,7 @@ export function useSignalProviderState(
     }
   }, [aiCoin, selectedPair]);
 
-  return {
+  return useMemo(() => ({
     signalsData,
     liveSignals,
     signalsLoading,
@@ -149,5 +149,40 @@ export function useSignalProviderState(
     setSelectedSignal,
     displaySignal,
     liveDims,
-  };
+  }), [
+    signalsData,
+    liveSignals,
+    signalsLoading,
+    signalsError,
+    aiProviderLabel,
+    aiSignal,
+    baseSignal,
+    aiThesis,
+    aiError,
+    signalPhase,
+    analyzing,
+    includeAI,
+    generate,
+    clearAISignal,
+    aiCoin,
+    history,
+    historyHydrated,
+    recordSignal,
+    resolveSignals,
+    reResolveAll,
+    signalStats,
+    historyByCoin,
+    calibration,
+    equityCurve,
+    drawdown,
+    streaks,
+    perCoin,
+    frequency,
+    dailyBreakdown,
+    resolutionWindow,
+    exportCSV,
+    selectedSignal,
+    displaySignal,
+    liveDims,
+  ]);
 }

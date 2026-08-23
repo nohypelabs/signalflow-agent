@@ -31,7 +31,7 @@ export function useMarketProviderState(selectedPair: string): MarketProviderStat
   const sodexStatus: "connected" | "error" | "loading" =
     marketLoading ? "loading" : marketError ? "error" : tickers ? "connected" : "loading";
 
-  return {
+  return useMemo(() => ({
     tickers,
     klines,
     marketLoading,
@@ -39,5 +39,5 @@ export function useMarketProviderState(selectedPair: string): MarketProviderStat
     sodexStatus,
     tickerMap,
     selectedPairDisplay,
-  };
+  }), [tickers, klines, marketLoading, marketError, sodexStatus, tickerMap, selectedPairDisplay]);
 }
