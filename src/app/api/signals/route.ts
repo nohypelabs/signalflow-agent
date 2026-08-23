@@ -312,7 +312,7 @@ async function generateAndCache(
       return result;
     }
 
-    // ── CONFLUENCE V3 PATH (unified: 5 TA factors + ORDER_FLOW + DEPTH + FUNDING micro) ────────────────────────────────
+    // ── Confluence V3 PATH (Optimized Parallel Execution) ─────────────────────────────
 
     const STATIC_CURRENCIES = [
       { currency_id: "1673723677362319866", symbol: "btc", name: "Bitcoin" },
@@ -320,97 +320,177 @@ async function generateAndCache(
       { currency_id: "1673723677362319875", symbol: "sol", name: "Solana" },
     ];
 
-    const [etfSummary, macroEvents, btcTreasuries, hotNews] = await Promise.all([
-      getETFSummary("BTC", "US", 5, ac.signal).catch(() => []),
-      getMacroEvents(ac.signal).catch(() => []),
-      getBTCTreasuries(ac.signal).catch(() => []),
-      getNewsHot(1, 20, ac.signal).catch(() => ({ list: [], page: 1, page_size: 20, total: 0 })),
-    ]);
-
     const btc = STATIC_CURRENCIES.find((c) => c.symbol.toLowerCase() === "btc");
     const eth = STATIC_CURRENCIES.find((c) => c.symbol.toLowerCase() === "eth");
     const sol = STATIC_CURRENCIES.find((c) => c.symbol.toLowerCase() === "sol");
 
-    const newsList = "list" in hotNews ? hotNews.list : [];
-
-    const topTickers = (btcTreasuries as { ticker: string; name: string }[]).slice(0, 5);
-    const [purchaseHistory, btcIndex, ethIndex] = await Promise.all([
-      Promise.all(
-        topTickers.map((t) =>
-          withTimeout(
-            getBTCPurchaseHistory(t.ticker, 30, ac.signal).catch(() => []),
-            5_000,
-            [] as BTCPurchaseHistory[],
-            ac.signal,
-          ),
-        ),
-      ).then((results) => results.flat()),
-      withTimeout(getIndexSnapshot("BTC", ac.signal).catch(() => null), 5_000, null, ac.signal),
-      withTimeout(getIndexSnapshot("ETH", ac.signal).catch(() => null), 5_000, null, ac.signal),
-    ]);
-
-    const snapshotCoins = [btc, eth, sol].filter(Boolean);
-    const snapshotResults = await Promise.all(
-      snapshotCoins.map((c) =>
-        withTimeout(
-          getMarketSnapshot(c!.currency_id, ac.signal).then((s) => ({ id: c!.currency_id, s })),
-          5_000,
-          null,
-          ac.signal,
-        ).catch(() => null),
-      ),
-    );
-    const snapshots: Record<string, MarketSnapshot> = {};
-    for (const r of snapshotResults) {
-      if (r) snapshots[r.id] = r.s;
-    }
-
-    // ── Primary TF klines (trading-type-aware) ───────────
     const effectiveType = tradingType ?? "intraday";
     const primaryTF = PRIMARY_TF[effectiveType];
     const confluenceTFs = CONFLUENCE_TF[effectiveType];
 
+    // Prepare async maps & structures
     const klinesMap = new Map<string, SoDEXKline[]>();
-    await Promise.all(
-      SIGNAL_PAIRS.map(async (pair) => {
-        const base = pair.split("/")[0];
-        const symbol = pairToSodexSymbol(pair);
-        if (!symbol) return;
-        const klines = await withTimeout(
-          getSodexKlines(symbol, primaryTF.interval, primaryTF.limit).catch(() => []),
-          8_000,
-          [] as SoDEXKline[],
-          ac.signal,
-        );
-        if (klines.length > 0) {
-          klines.sort((a, b) => a.t - b.t);
-          klinesMap.set(base, klines);
-        }
-      }),
-    );
-
-    // ── Confluence TF klines ─────────────────────────────
     const confluenceKlinesMaps = confluenceTFs.map(() => new Map<string, SoDEXKline[]>());
+    const orderbooks = new Map<string, OrderBook>();
+    const recentTrades = new Map<string, SoDEXTrade[]>();
+    const perpsTickersMap = new Map<string, SoDEXPerpsTicker>();
+    const hlFundingRates = new Map<string, number>();
 
-    await Promise.all(
+    // 1. Fetch macro & market overview sources concurrently
+    const [
+      etfSummaryRes,
+      macroEventsRes,
+      btcTreasuriesRes,
+      hotNewsRes,
+      btcIndexRes,
+      ethIndexRes,
+      perpsTickersRes,
+      hlRespRes,
+      ...snapshotResults
+    ] = await Promise.all([
+      getETFSummary("BTC", "US", 5, ac.signal).catch(() => []),
+      getMacroEvents(ac.signal).catch(() => []),
+      getBTCTreasuries(ac.signal).catch(() => []),
+      getNewsHot(1, 20, ac.signal).catch(() => ({ list: [], page: 1, page_size: 20, total: 0 })),
+      withTimeout(getIndexSnapshot("BTC", ac.signal).catch(() => null), 3_000, null, ac.signal),
+      withTimeout(getIndexSnapshot("ETH", ac.signal).catch(() => null), 3_000, null, ac.signal),
+      withTimeout(getPerpsTickers().catch(() => []), 3_000, [] as SoDEXPerpsTicker[], ac.signal),
+      fetch("https://api.hyperliquid.xyz/info", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "metaAndAssetCtxs" }),
+        cache: "no-store",
+        signal: ac.signal,
+      }).catch(() => null),
+      ...[btc, eth, sol].filter(Boolean).map((c) =>
+        withTimeout(
+          getMarketSnapshot(c!.currency_id, ac.signal).then((s) => ({ id: c!.currency_id, s })),
+          3_000,
+          null,
+          ac.signal,
+        ).catch(() => null),
+      ),
+    ]);
+
+    const etfSummary = etfSummaryRes;
+    const macroEvents = macroEventsRes;
+    const btcTreasuries = btcTreasuriesRes;
+    const hotNews = hotNewsRes;
+    const btcIndex = btcIndexRes;
+    const ethIndex = ethIndexRes;
+
+    const newsList = "list" in hotNews ? (hotNews as { list: NewsItem[] }).list : [];
+
+    // Parse perps & HL
+    for (const t of perpsTickersRes) {
+      const base = t.symbol.split("-")[0]?.toUpperCase();
+      if (base) perpsTickersMap.set(base, t);
+    }
+    if (hlRespRes?.ok) {
+      try {
+        const hlData = await hlRespRes.json();
+        if (Array.isArray(hlData) && hlData.length >= 2) {
+          const universe = hlData[0]?.universe ?? [];
+          const contexts = hlData[1] ?? [];
+          for (let i = 0; i < universe.length; i++) {
+            const asset = universe[i] as { name?: string };
+            const ctx = contexts[i] as { funding?: string };
+            if (asset?.name && ctx?.funding) {
+              hlFundingRates.set(asset.name.toUpperCase(), Number(ctx.funding));
+            }
+          }
+        }
+      } catch { /* Hyperliquid optional */ }
+    }
+
+    // 2. Fetch BTC purchase history concurrently based on treasuries
+    const topTickers = (btcTreasuries as { ticker: string; name: string }[]).slice(0, 5);
+    const purchaseHistoryPromise = Promise.all(
+      topTickers.map((t) =>
+        withTimeout(
+          getBTCPurchaseHistory(t.ticker, 30, ac.signal).catch(() => []),
+          3_000,
+          [] as BTCPurchaseHistory[],
+          ac.signal,
+        ),
+      ),
+    ).then((results) => results.flat());
+
+    // 3. Fetch primary klines, confluence klines, orderbooks, and trades ALL IN PARALLEL for all pairs
+    const pairMarketDataPromise = Promise.all(
       SIGNAL_PAIRS.flatMap((pair) => {
         const base = pair.split("/")[0];
         const symbol = pairToSodexSymbol(pair);
         if (!symbol) return [];
-        return confluenceTFs.map(async (tf, idx) => {
-          const klines = await withTimeout(
-            getSodexKlines(symbol, tf.interval, tf.limit).catch(() => []),
-            8_000,
+
+        const tasks: Promise<void>[] = [];
+
+        // Primary TF Klines
+        tasks.push(
+          withTimeout(
+            getSodexKlines(symbol, primaryTF.interval, primaryTF.limit).catch(() => []),
+            4_000,
             [] as SoDEXKline[],
             ac.signal,
+          ).then((klines) => {
+            if (klines.length > 0) {
+              klines.sort((a, b) => a.t - b.t);
+              klinesMap.set(base, klines);
+            }
+          }),
+        );
+
+        // Confluence TFs Klines
+        confluenceTFs.forEach((tf, idx) => {
+          tasks.push(
+            withTimeout(
+              getSodexKlines(symbol, tf.interval, tf.limit).catch(() => []),
+              4_000,
+              [] as SoDEXKline[],
+              ac.signal,
+            ).then((klines) => {
+              if (klines.length > 0) {
+                klines.sort((a, b) => a.t - b.t);
+                confluenceKlinesMaps[idx].set(base, klines);
+              }
+            }),
           );
-          if (klines.length > 0) {
-            klines.sort((a, b) => a.t - b.t);
-            confluenceKlinesMaps[idx].set(base, klines);
-          }
         });
+
+        // Microstructure (Orderbook & Trades)
+        tasks.push(
+          withTimeout(
+            getOrderbook(symbol, 20).catch(() => null),
+            3_000,
+            null as OrderBook | null,
+            ac.signal,
+          ).then((ob) => {
+            if (ob) orderbooks.set(base, ob);
+          }),
+        );
+
+        tasks.push(
+          withTimeout(
+            getRecentTrades(symbol, 150).catch(() => []),
+            3_000,
+            [] as SoDEXTrade[],
+            ac.signal,
+          ).then((trades) => {
+            if (trades.length) recentTrades.set(base, trades);
+          }),
+        );
+
+        return tasks;
       }),
     );
+
+    // Wait for purchase history and all pair tasks to complete concurrently
+    const [purchaseHistory] = await Promise.all([purchaseHistoryPromise, pairMarketDataPromise]);
+
+    const snapshots: Record<string, MarketSnapshot> = {};
+    for (const r of snapshotResults) {
+      if (r && typeof r === "object" && "id" in r) snapshots[(r as { id: string; s: MarketSnapshot }).id] = (r as { id: string; s: MarketSnapshot }).s;
+    }
 
     // Build snapshots map
     const snapshotMap = new Map<string, MarketSnapshot>();
@@ -418,48 +498,6 @@ async function generateAndCache(
     if (eth && snapshots[eth.currency_id]) snapshotMap.set("ETH", snapshots[eth.currency_id]);
     if (sol && snapshots[sol.currency_id]) snapshotMap.set("SOL", snapshots[sol.currency_id]);
 
-    // ── v3 unified: always fetch microstructure (orderbook/flow/funding) for main confluence path ──
-    // These are the leading, fastest signals in crypto. Fused so default engine emits more actionable decisions.
-    const orderbooks = new Map<string, OrderBook>();
-    const recentTrades = new Map<string, SoDEXTrade[]>();
-    const perpsTickersMap = new Map<string, SoDEXPerpsTicker>();
-    const hlFundingRates = new Map<string, number>();
-
-    await Promise.all(
-      SIGNAL_PAIRS.map(async (pair) => {
-        const base = pair.split("/")[0];
-        const symbol = pairToSodexSymbol(pair);
-        if (!symbol) return;
-        const [ob, trades] = await Promise.all([
-          withTimeout(getOrderbook(symbol, 20).catch(() => null), 4_000, null as OrderBook | null, ac.signal),
-          withTimeout(getRecentTrades(symbol, 150).catch(() => []), 4_000, [] as SoDEXTrade[], ac.signal),
-        ]);
-        if (ob) orderbooks.set(base, ob);
-        if (trades.length) recentTrades.set(base, trades);
-      }),
-    );
-
-    try {
-      const perpsTickers = await withTimeout(getPerpsTickers().catch(() => []), 4_000, [] as SoDEXPerpsTicker[], ac.signal);
-      for (const t of perpsTickers) {
-        const base = t.symbol.split("-")[0]?.toUpperCase();
-        if (base) perpsTickersMap.set(base, t);
-      }
-      // Optional HL divergence (best effort)
-      const hlResp = await fetch("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "metaAndAssetCtxs" }), cache: "no-store", signal: ac.signal }).catch(() => null);
-      if (hlResp?.ok) {
-        const hlData = await hlResp.json().catch(() => null);
-        if (Array.isArray(hlData) && hlData.length >= 2) {
-          const universe = hlData[0]?.universe ?? [];
-          const contexts = hlData[1] ?? [];
-          for (let i = 0; i < universe.length; i++) {
-            const asset = universe[i] as { name?: string };
-            const ctx = contexts[i] as { funding?: string };
-            if (asset?.name && ctx?.funding) hlFundingRates.set(asset.name.toUpperCase(), Number(ctx.funding));
-          }
-        }
-      }
-    } catch {}
 
     // ── Generate signals on PRIMARY TF (now with micro fused) ───────────────────
     const v2Signals = generateSignalsV2({
