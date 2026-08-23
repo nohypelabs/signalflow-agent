@@ -1,11 +1,21 @@
 import fs from "fs";
 import path from "path";
+import crypto from "crypto";
 
 const CACHE_DIR = path.join(process.cwd(), ".next", "cache", "signalflow");
 
+function getSafeFilename(key: string): string {
+  if (key.length > 60) {
+    const hash = crypto.createHash("sha256").update(key).digest("hex").slice(0, 16);
+    const prefix = key.slice(0, 30).replace(/[^a-zA-Z0-9_-]/g, "_");
+    return `${prefix}_${hash}.json`;
+  }
+  return `${encodeURIComponent(key)}.json`;
+}
+
 export function getFileCache<T>(key: string, ttlMs: number): { data: T; isExpired: boolean } | null {
   try {
-    const filePath = path.join(CACHE_DIR, `${encodeURIComponent(key)}.json`);
+    const filePath = path.join(CACHE_DIR, getSafeFilename(key));
     if (!fs.existsSync(filePath)) return null;
 
     const stats = fs.statSync(filePath);
@@ -26,9 +36,10 @@ export function setFileCache<T>(key: string, data: T): void {
     if (!fs.existsSync(CACHE_DIR)) {
       fs.mkdirSync(CACHE_DIR, { recursive: true });
     }
-    const filePath = path.join(CACHE_DIR, `${encodeURIComponent(key)}.json`);
+    const filePath = path.join(CACHE_DIR, getSafeFilename(key));
     fs.writeFileSync(filePath, JSON.stringify(data), "utf-8");
   } catch (err) {
     console.error("Failed to write file cache:", err);
   }
 }
+
