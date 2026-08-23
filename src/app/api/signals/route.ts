@@ -636,13 +636,23 @@ async function generateAndCache(
       };
     }
 
-    const btcDims = buildDimensions(btc?.currency_id, btc ? snapshots[btc.currency_id] : undefined);
-    const ethDims = buildDimensions(eth?.currency_id, eth ? snapshots[eth.currency_id] : undefined);
-    const solDims = buildDimensions(sol?.currency_id, sol ? snapshots[sol.currency_id] : undefined);
+    // Build dynamic dimensions for all pairs
+    const dimensionsMap: Record<string, ReturnType<typeof buildDimensions>> = {};
+    const overallMap: Record<string, number> = {};
+    const weightsMap: Record<string, Record<string, number>> = {};
+    const cappedMap: Record<string, boolean> = {};
 
-    const btcWeighted = dynamicWeightScore(btcDims);
-    const ethWeighted = dynamicWeightScore(ethDims);
-    const solWeighted = dynamicWeightScore(solDims);
+    for (const signal of signals) {
+      const coin = signal.pair.split("/")[0];
+      const snap = snapshots[coin.toLowerCase()] ?? undefined;
+      const dims = buildDimensions(undefined, snap);
+      const weighted = dynamicWeightScore(dims);
+
+      dimensionsMap[coin] = dims;
+      overallMap[coin] = weighted.overall;
+      weightsMap[coin] = weighted.weights;
+      cappedMap[coin] = weighted.capped;
+    }
 
     const result = {
       updated: Date.now(),
@@ -665,26 +675,10 @@ async function generateAndCache(
         BTC: btcIndex,
         ETH: ethIndex,
       },
-      dimensions: {
-        BTC: btcDims,
-        ETH: ethDims,
-        SOL: solDims,
-      },
-      overall: {
-        BTC: btcWeighted.overall,
-        ETH: ethWeighted.overall,
-        SOL: solWeighted.overall,
-      },
-      weights: {
-        BTC: btcWeighted.weights,
-        ETH: ethWeighted.weights,
-        SOL: solWeighted.weights,
-      },
-      capped: {
-        BTC: btcWeighted.capped,
-        ETH: ethWeighted.capped,
-        SOL: solWeighted.capped,
-      },
+      dimensions: dimensionsMap,
+      overall: overallMap,
+      weights: weightsMap,
+      capped: cappedMap,
       btcTreasuries: btcTreasuries as { ticker: string; name: string }[],
       purchaseHistory,
     };
