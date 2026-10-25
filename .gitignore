@@ -51,3 +51,7 @@ REMAKE-KPICARDS.md
 # Agenda / planning docs (not for commit)
 AGENDA-GENERATE-SIGNAL-MODAL.md
 charterror-crashed in trading page.log
+
+# local CI artifacts
+/.ci/
+/.pnpm-store/

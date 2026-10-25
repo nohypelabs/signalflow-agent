@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Pre-push: jalankan CI lokal (lint + build). Bypass: SKIP_CI=1 git push
+set -uo pipefail
+
+if [ "${SKIP_CI:-0}" = "1" ]; then
+  echo "⏭  SKIP_CI=1 — CI pre-push dilewati."
+  exit 0
+fi
+
+ROOT="$(git rev-parse --show-toplevel)"
+exec bash "$ROOT/scripts/ci.sh" --quiet
