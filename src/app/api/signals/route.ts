@@ -138,7 +138,7 @@ export async function GET(request: Request) {
   let isExpired = false;
 
   if (!cachedVal) {
-    const fileCacheObj = getFileCache<any>(`signals_${cacheKey}`, cacheTtl);
+    const fileCacheObj = getFileCache<unknown>(`signals_${cacheKey}`, cacheTtl);
     if (fileCacheObj) {
       cachedVal = { data: fileCacheObj.data, ts: Date.now() - (fileCacheObj.isExpired ? cacheTtl + 1000 : 0) };
       cache.set(cacheKey, cachedVal);
