@@ -17,11 +17,11 @@ run() {
   echo "▸ ${name}"
   if "$@"; then
     end=$(date +%s)
-    echo "✔ ${name} (${end-start}s)"
+    echo "✔ ${name} ($((end-start))s)"
   else
     status=$?
     end=$(date +%s)
-    echo "✖ ${name} failed (exit ${status}, ${end-start}s)"
+    echo "✖ ${name} failed (exit ${status}, $((end-start))s)"
     FAILED=1
   fi
 }

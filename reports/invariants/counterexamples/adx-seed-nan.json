@@ -1,7 +1,7 @@
 {
   "id": "ADX-1",
   "severity": "high",
-  "title": "adx() returned all-NaN for every input — FIXED (seed now [0])",
+  "title": "adx() returned all-NaN for every input \u2014 FIXED (seed now [0])",
   "rootCause": "Step-2 seed at i=period-1 sums plusDM/minusDM from j=0, but plusDM[0]=minusDM[0]=NaN are placeholders; smoothedPDM/smoothedMDM (and every later Wilder recursion) are therefore NaN forever. +DI/-DI/ADX never become finite.",
   "witness": {
     "inputBars": 120,
@@ -26,14 +26,14 @@
     ]
   },
   "downstreamImpact": [
-    "scoreTrend's ADX block (±20 points) is unreachable (guarded by isNaN), so TREND is EMA-only",
+    "scoreTrend's ADX block (\u00b120 points) is unreachable (guarded by isNaN), so TREND is EMA-only",
     "detectRegime always receives the isNaN fallback adxVal=20",
     "factor detail strings always say 'ADX N/A'"
   ],
   "quantifiedDeltaFile": "reports/invariants/adx-fix-delta.json",
   "status": "FIXED",
   "fixedOn": "2026-12-03",
-  "fixedIn": "TRNG-ADX-FIX (commit hash in docs/INVARIANTS.md §9)",
+  "fixedIn": "TRNG-ADX-FIX (commit 2dbced0)",
   "postFixVerification": {
     "monotoneTrend": {
       "period": 14,

@@ -228,6 +228,8 @@ export function indicatorCases(): Record<string, unknown> {
     add("macd", macd(closes, 12, 26, 9));
     add("bollingerBands", bollingerBands(closes, 20, 2));
     add("atr14", atr(highs, lows, closes, 14));
+    // ATR(1) is the raw true range (semantic fix 2026-12-03): guard it too.
+    add("atr1", atr(highs, lows, closes, 1));
     add("adx14", adx(highs, lows, closes, 14));
     add("obv", obv(closes, volumes));
     add("roc12", roc(closes, 12));

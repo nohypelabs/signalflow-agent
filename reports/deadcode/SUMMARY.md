@@ -259,3 +259,11 @@ Math: after deletion **29816 lines remain, of which 29143 are reachable from the
 - **Unused-export pruning** deferred until perf lands (Lead condition 3); exact candidate list in `inventory.json → unusedExports.entries`.
 - **Type-only modules** need live-import edits; deterministic plan available on request.
 - Backups should be retained until the Lead commits the remaining 63 deletions and a full build passes; they are gitignored.
+
+## 11. Checkpoint confirmation
+
+- **Serialized full build GREEN** on the deletion tree (Lead-run, 2026-12-03): `prisma generate && next build` compiled successfully, **all 65 entrypoints build** (~40s). Fast-gate typecheck and lint were also green; the test phase was temporarily red only while other streams re-baselined goldens/invariant expectations after their semantic fixes — no deletion-related errors.
+- **Committed**: `2dbced0` — `checkpoint(wave3): remove 93 provably dead files (-19,059 lines, 39.29%); ...`. Working tree has **0 pending deadcode deletions**; the full 93-file deletion set is committed.
+- Final measured state: **217 `src/**/*.ts(x)` files / 29,835 lines** (baseline 310 / 48,509); 0 unreachable files; 65 entrypoints intact.
+- **Backups retained** in `.ci/deadcode-backup/` (10 timestamped batch directories, gitignored) until the Lead finishes final verification; restore any batch with `node scripts/deadcode-delete.mjs --restore <timestamp>`.
+- task-2 marked **COMPLETE**.

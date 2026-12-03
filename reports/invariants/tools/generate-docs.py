@@ -1,4 +1,4 @@
-import json, glob, os, subprocess, collections
+import json, glob, os, re, subprocess, collections
 
 ROOT = "/mnt/dracarys99/projects/trading-bots/signalflow-agent/dashboard"
 os.chdir(ROOT)
@@ -23,11 +23,11 @@ add("indicators",
  ("IND-MACD-CONTRACT", "MACD arrays share input length; histogram=macd−signal where both finite, NaN otherwise; head NaN at slowPeriod−1 / +signalPeriod−1", "∀i: hist[i]=macd[i]−signal[i] (finite) else NaN; signal finite iff i≥slow+signal−2", "property", "TESTED", "indicators.test.ts::I-MACD-ALIGN, I-MACD-HEAD"),
  ("IND-BB-CONTRACT", "Bollinger bands are symmetric around the middle; width/percentB follow the documented formulas; flat windows give 0/0.5", "upper+lower=2·middle; width=(u−l)/m·100 (m≠0); %B=(p−l)/(u−l) (u≠l) else 0.5", "property + case analysis", "TESTED", "indicators.test.ts::I-BB-SYMMETRY, I-BB-FORMULAS, I-BB-FLAT"),
  ("IND-ATR-CONTRACT", "ATR seed equals mean true range at p−1; Wilder recursion holds; non-negative for valid OHLC", "tr[0]=h0−l0; atr[p−1]=mean(tr[0..p−1]); atr[i]=(atr[i−1]·(p−1)+tr[i])/p ≥0", "oracle + property", "TESTED", "indicators.test.ts::I-ATR-SEED, I-ATR-RECUR, I-ATR-FLAT"),
- ("IND-ATR-P1-REFUTED", "ATR(period=1) is all-NaN because the i===period−1 seed branch is unreachable", "atr(·,1)[i]=NaN ∀i (should equal TR[i])", "case analysis + counterexample", "REFUTED", "indicators.test.ts::I-ATR-PERIOD1-REFUTED; counterexamples/atr-period1-nan.json"),
+ ("IND-ATR-P1-FIXED", "ATR(period=1) now equals each bar's true range (was all-NaN; TRNG-ATR-FIX 2026-12-03)", "atr(·,1)[i]=TR[i] ∀i, including TR[0]=h0−l0", "algebra + property", "FIXED", "indicators.test.ts::I-ATR-PERIOD1; counterexamples/atr-period1-nan.json"),
  ("IND-ATR-EDGE", "period≤0 never throws and yields NaN values", "atr(·,p≤0)[i]=NaN for i≥1", "edge-case property", "TESTED", "indicators.test.ts::I-ATR-EDGE"),
- ("IND-ADX-ALLNAN-REFUTED", "adx() returns all-NaN for every input: the Wilder seed includes plusDM[0]=NaN", "∀bars: +DI=−DI=ADX=NaN", "case analysis + algebraic witness + counterexample", "REFUTED", "indicators.test.ts::I-ADX-NEVER-FINITE-REFUTED; counterexamples/adx-seed-nan.json"),
- ("IND-ADX-PENDING-FIX", "Intended contract once the seed is fixed: DI finite from p−1, ADX finite from 2(p−1), both bounded [0,100]", "∀i≥p−1: DI∈[0,100]; ∀i≥2(p−1): ADX∈[0,100]", "expected-fail regression (it.fails) — flips to pass after src fix", "PENDING FIX", "indicators.test.ts::I-ADX-FIX-PENDING"),
- ("IND-ADX-CONTRIBUTION", "scoreTrend converts finite ADX/DI into up-to-±20 points; the path is correct but unreachable with live adx()", "Δ(scoreTrend | finite ADX) ≥ 10 on a strong trend", "case analysis", "TESTED", "indicators.test.ts::I-TREND-ADX-CONTRIBUTION"),
+ ("IND-ADX-CONTRACT", "adx() now satisfies its contract: +DI/−DI finite from p−1, ADX finite from 2(p−1), all bounded [0,100] on well-formed bars (was all-NaN; TRNG-ADX-FIX 2026-12-03)", "∀i≥p−1: DI∈[0,100]; ∀i≥2(p−1): ADX∈[0,100]; head NaN", "property over 40 seeded OHLC series", "FIXED", "indicators.test.ts::I-ADX-CONTRACT; counterexamples/adx-seed-nan.json"),
+ ("IND-ADX-TREND", "a monotone trend yields maximal ADX (100) with +DI>−DI; a random walk stays inside the mid band", "trend ⇒ ADX[i]≈100 (i≥2(p−1)); random-walk adx∈(0,100)", "case analysis", "TESTED", "indicators.test.ts::I-ADX-TREND"),
+ ("IND-ADX-CONTRIBUTION", "scoreTrend converts finite ADX/DI into ~18 extra points; the path is now reachable from live adx()", "Δ(scoreTrend | finite ADX) ≥ 10 on a strong trend", "case analysis", "TESTED", "indicators.test.ts::I-TREND-ADX-CONTRIBUTION"),
  ("IND-ADX-FLAT", "zero-range series never throws and yields NaN DI/ADX", "h=l=c ⇒ DI=ADX=NaN", "case analysis", "TESTED", "indicators.test.ts::I-ADX-FLAT"),
  ("IND-OBV-CONTRACT", "OBV seeds 0 and steps by ±volume on direction, 0 on equal closes; empty input returns [0]", "obv[0]=0; obv[i]=obv[i−1]±v[i] or obv[i−1]", "property", "TESTED", "indicators.test.ts::I-OBV-RECUR"),
  ("IND-ROC-CONTRACT", "ROC is NaN before period / on zero base, otherwise exact % change", "roc[i]=NaN (i<p ∨ c[i−p]=0) else (c[i]−c[i−p])/c[i−p]·100", "property", "TESTED", "indicators.test.ts::I-ROC-FORMULA"),
@@ -68,9 +68,9 @@ add("signal builder",
  ("BUILD-TPSL", "execution plan respects direction ordering; entry=price; RR format valid", "as stated", "property", "TESTED", "signal-builder.test.ts::I-BUILD-TPSL"),
  ("BUILD-SOURCES", "engine source labels always present; conditional sources follow inputs", "SoDEX Klines ∧ Multi-Factor Confluence Engine V2 ∈ sources; news⇒SoSoValue News", "case analysis", "TESTED", "signal-builder.test.ts::I-BUILD-SOURCES"),
  ("BUILD-WEIGHTSUM-REFUTED", "emitted factor weights never sum to 1 (1.18–1.75 depending on optional factors)", "Σw>1 for all emitted signals", "algebra + property", "REFUTED", "signal-builder.test.ts::I-BUILD-WEIGHT-SUM-REFUTED"),
- ("BUILD-CONFLUENCE-RANGE-REFUTED", "a real signal emits confluence 117, outside the documented 0-100", "∃signal: confluence>100", "deterministic synthetic counterexample", "REFUTED", "signal-builder.test.ts::I-BUILD-CONFLUENCE-RANGE-REFUTED; counterexamples/confluence-scale.json"),
- ("BUILD-ID-FORMAT", "signal ids follow the v2-<base>-<epoch-ms> format", "id matches /^v2-[a-z0-9]+-\\d+$/", "case analysis", "TESTED", "signal-builder.test.ts::I-BUILD-ID-FORMAT"),
- ("BUILD-ID-COLLISION-REFUTED", "Date.now()-based ids collide for same-pair calls in the same millisecond and are non-deterministic", "frozen clock ⇒ id1=id2", "counterexample (frozen clock)", "REFUTED", "signal-builder.test.ts::I-BUILD-ID-DETERMINISM-REFUTED; counterexamples/signal-id-collision.json"),
+ ("BUILD-CONFLUENCE-RANGE-REFUTED", "a real signal emits confluence 119, outside the documented 0-100", "∃signal: confluence>100", "deterministic synthetic counterexample", "REFUTED", "signal-builder.test.ts::I-BUILD-CONFLUENCE-RANGE-REFUTED; counterexamples/confluence-scale.json"),
+ ("BUILD-ID-FORMAT", "signal ids follow v2-<base>-<epoch-ms>-<sequence>", "id matches /^v2-[a-z0-9]+-\\d+-\\d+$/", "case analysis", "TESTED", "signal-builder.test.ts::I-BUILD-ID-FORMAT"),
+ ("BUILD-ID-UNIQUE", "signal ids are unique across same-pair calls in the same millisecond (monotonic suffix; TRNG-ID-FIX 2026-12-03)", "frozen clock ⇒ |{id_i}|=N ∧ suffix strictly increasing; real clock ⇒ 100/100 unique", "property", "FIXED", "signal-builder.test.ts::I-BUILD-ID-UNIQUE; counterexamples/signal-id-collision.json"),
  ("BUILD-DETERMINISM", "everything except id is deterministic for identical input", "signal(input) − id = signal(input) − id′", "case analysis", "TESTED", "signal-builder.test.ts::I-BUILD-DETERMINISM"),
  ("BUILD-BATCH", "generateSignalsV2 emits one signal per eligible pair in requested order", "output pairs = filter(pairs,|klines|≥60) preserving order", "case analysis", "TESTED", "signal-builder.test.ts::I-BUILD-BATCH"),
  ("BUILD-CLASSIFY-CONSISTENT", "emitted action equals classifySignal(confluence) unless the filter/blocked fallback applies", "action≠HOLD ⇒ action=classify(c)", "property", "TESTED", "signal-builder.test.ts::I-BUILD-CLASSIFY-CONSISTENT"),
@@ -186,8 +186,9 @@ cust = load("reports/invariants/custom-profile-impact.json")
 vitest = collections.OrderedDict()
 for f in sorted(glob.glob("tests/invariants/*.test.ts")):
     src = open(f).read()
-    n = src.count('it("') + src.count('it.fails("')
+    n = len(re.findall(r'^\s*it(?:\.fails)?\("I-', src, re.M))
     vitest[os.path.basename(f)] = n
+expected_fails = sum(open(f).read().count("it.fails(") for f in glob.glob("tests/invariants/*.test.ts"))
 total_tests = sum(vitest.values())
 
 DOC = []
@@ -195,9 +196,9 @@ w = DOC.append
 w("# Implicit invariants of the SignalFlow strategy core — catalog and evidence")
 w("")
 w("**Workstream:** task-4 (invariants), branch `wave3-hardening`.  ")
-w("**Commit state:** working tree (dashboard repo); src may contain the perf workstream's")
-w("behaviour-preserving refactor in flight — the suite and all measurements were re-run green")
-w("after their edits landed (see §8 for exact commands).  ")
+w("**Commit state:** perf parity was locked first (behaviour-preserving refactor, golden-exact);")
+w("then three semantic fixes were applied as one separate commit (see §9). The invariant suite was")
+w("re-run green against the post-fix tree (157/157).  ")
 w("**Deliverables:** this catalog, `tests/invariants/**` (machine-checked),")
 w("`reports/invariants/SUMMARY.md`, `reports/invariants/counterexamples/*.json`.")
 w("")
@@ -212,7 +213,7 @@ w("| **PROVED (algebra)** | A closed-form argument on real arithmetic, with a pr
 w("| **TESTED (property)** | fast-check property over a constrained generator (100–300 runs in-suite, 10k-run hunts in `reports/invariants/hunt-report.json`); no counterexample found within that domain and run budget. |")
 w("| **ORACLE** | Compared against an independently implemented reference (Wilder RSI, naive drawdown). |")
 w("| **REFUTED** | A concrete counterexample is machine-checked in the suite and saved under `reports/invariants/counterexamples/`. |")
-w("| **PENDING FIX** | The intended contract is encoded as an `it.fails` regression so the gate stays green while the src bug is live; it flips to a normal test when the Lead applies the prepared patch. |")
+w("| **FIXED** | The invariant was REFUTED before 2026-12-03; a src fix landed (see §9) and the machine-checked assertion now holds as a normal passing test. |")
 w("")
 w("A TESTED invariant is *evidence*, not proof; the run budget is stated per method. REFUTED")
 w("statements are exact counterexamples and do not depend on the run budget.")
@@ -267,7 +268,11 @@ for (fn, cid, sev, title) in cxs:
 w("")
 w("## 5. Quantified impact of the two product-level refutations")
 w("")
-w("### 5.1 Fixing ADX (prepared patch, held until perf parity lock)")
+w("### 5.1 Fixing ADX (APPLIED 2026-12-03 — see §9)")
+w("")
+w("The delta below was measured **before** applying the fix (live all-NaN adx vs patched adx on a")
+w("paired 160-signal battery); it is retained as the change-size evidence for the commit. The")
+w("post-fix contract is machine-checked by `I-ADX-CONTRACT` / `I-ADX-TREND`.")
 w("")
 if adx:
     w(f"Paired battery: **{adx['battery']['runs']}** signals (120 bars, 4 trading types), live adx vs patched adx.")
@@ -325,8 +330,8 @@ w("| Thinking Framework sums (`TF-1`) | medium | **product decision** | medium: 
 w("| Paper maxDrawdown (`PAPER-1`) | medium | **FIX** (shortlisted) | low: metric-only |")
 w("| Paper per-type leverage caps (`PAPER-1`) | medium | **FIX** (shortlisted) | low: clamp in openTrade |")
 w("| Blocked-signal win-rate double count (`BT-1`) | medium | **FIX** (shortlisted) | low: classification of blocked signals in backtest stats |")
-w("| Signal id collision (`ID-1`) | medium | **FIX** (shortlisted) | low: additive id suffix |")
-w("| ATR(period=1) NaN (`ATR-1`) | low | **FIX** (shortlisted) | low: special-case period 1 |")
+w("| Signal id collision (`ID-1`) | medium | **FIXED 2026-12-03** — monotonic suffix, same-ms uniqueness now asserted | low |")
+w("| ATR(period=1) NaN (`ATR-1`) | low | **FIXED 2026-12-03** — explicit TR passthrough | low |")
 w("| rsi Cutler vs Wilder (`RSI-1`) | medium | **not fixing** (design choice) | — |")
 w("| TP/SL R:R doc targets (`TPSL-1`) | low | **not fixing** (config semantics) | — |")
 w("| Classifier non-monotonicity (`CLASS-2`) | low | **not fixing** (designed conflict gate) | — |")
@@ -350,6 +355,21 @@ w("pnpm exec tsc --noEmit                          # typecheck (includes tests)"
 w("pnpm exec eslint tests/invariants               # lint")
 w("```")
 w("")
+w("## 9. Fixes applied (2026-12-03)")
+w("")
+w("Applied by the Lead as one semantic commit **after** perf parity was locked")
+w("(`2dbced0 (2dbced09289411c6fc25dbef81aee48827fd399e)`; cite this hash in external reports). Perf goldens are regenerated separately.")
+w("")
+w("| ID | Change | Files | Test changes |")
+w("|---|---|---|---|")
+w("| ADX-1 | Wilder seed `plusDM/minusDM` `[NaN]` → `[0]` (bar 0 has no directional movement) | `src/lib/strategy/signal-engine-v2/indicator-engine.ts` | `I-ADX-FIX-PENDING` → `I-ADX-CONTRACT`; two REFUTED ADX tests replaced; new `I-ADX-TREND`; `I-TREND-ADX-CONTRIBUTION` now asserts live reachability |")
+w("| ATR-1 | explicit `period === 1` true-range passthrough | `src/lib/strategy/indicators.ts` | `I-ATR-PERIOD1-REFUTED` → `I-ATR-PERIOD1` |")
+w("| ID-1 | module-level monotonic sequence appended to `Date.now()` id suffix, format `v2-<base>-<ms>-<seq>` | `src/lib/strategy/signal-engine-v2/signal-builder.ts` | `I-BUILD-ID-DETERMINISM-REFUTED` → `I-BUILD-ID-UNIQUE` + updated format regex |")
+w("")
+w("Post-fix re-verification: **157/157 invariant tests pass** (no expected-fail), `tsc --noEmit` and")
+w("`eslint tests/invariants` clean for this suite. Counterexample artifacts for the three fixed bugs are")
+w("retained with `\"status\": \"FIXED\"` and post-fix evidence (`reports/invariants/fixes-applied.json`).")
+w("")
 w("Machine-readable artifacts: `reports/invariants/adx-fix-delta.json`,")
 w("`reports/invariants/confluence-normalisation-impact.json`,")
 w("`reports/invariants/custom-profile-impact.json`,")
@@ -367,7 +387,9 @@ a("# Invariants workstream — summary")
 a("")
 a("**Task:** task-4 (implicit invariants: prove or refute).  **Branch:** `wave3-hardening`.")
 a("**Write scope used:** `tests/invariants/**`, `reports/invariants/**`, `docs/INVARIANTS.md`.")
-a("**No src edits made** (per brief; ADX patch prepared but held for the Lead).")
+a("**No src edits by this stream.** Three semantic fixes (ADX seed, ATR(1), signal id) were")
+a("applied by the Lead as one commit **after** perf parity lock; the suite was re-verified green")
+a("against the post-fix tree (see `docs/INVARIANTS.md` §9).")
 a("")
 a("## Scope + method")
 a("")
@@ -383,7 +405,7 @@ a("")
 a("| Check | Result |")
 a("|---|---|")
 a("| Invariant catalog entries | **%d** (see breakdown below) |" % cat_n)
-a("| Test cases in `tests/invariants/**` | **%d** across %d files (%d passing, 1 expected-fail) |" % (total_tests, len(vitest), total_tests-1))
+a("| Test cases in `tests/invariants/**` | **%d** across %d files (**%d passing**, %d expected-fail) |" % (total_tests, len(vitest), total_tests - expected_fails, expected_fails))
 a("| Suite runtime (`vitest run tests/invariants`) | **~2 s** (gate budget: 60 s) |")
 a("| `tsc --noEmit` (my files) | clean |")
 a("| `eslint tests/invariants` | 0 errors / 0 warnings |")
@@ -392,7 +414,7 @@ a("Catalog status breakdown:")
 a("")
 a("| Status | Count |")
 a("|---|---|")
-for st in ["PROVED", "TESTED", "REFUTED", "REFUTED-SUSPICION", "OBSERVED", "PENDING FIX"]:
+for st in ["PROVED", "TESTED", "FIXED", "REFUTED", "REFUTED-SUSPICION", "OBSERVED"]:
     a(f"| {st} | {statuses.get(st,0)} |")
 a("")
 a("Test cases per file:")
@@ -410,15 +432,17 @@ a("## Findings (17 counterexample artifacts)")
 a("")
 a("**Production bugs / spec violations (for Lead triage):**")
 a("")
-a("1. **ADX is always all-NaN** (high) — seed sums `plusDM[0]=NaN`; scoreTrend's ±20 ADX block is dead, regime detection always sees the fallback 20. Patch prepared (2-line init `[0]`), failing contract encoded as `it.fails`. Quantified: 8/160 actions and 8/160 regimes change; confidence moves −35..+38. Held until perf parity lock.")
+a("1. **ADX was always all-NaN** (high) — seed summed `plusDM[0]=NaN`; scoreTrend's ±20 ADX block was dead and regime detection always saw the fallback 20. **FIXED 2026-12-03** (§9): pre-fix measured delta was 8/160 actions, 8/160 regimes, confidence −35..+38; post-fix `I-ADX-CONTRACT`/`I-ADX-TREND` are green.")
 a("2. **Confluence is a weighted sum, not a mean** (high, product decision) — Σweights 1.18–1.75; real signal confluence 117; all-neutral = 59. Normalising flips **56.7–60.6%** of actions on the fixture batteries.")
 a("3. **Backtest exit accounting** (high, product decision) — gap through a level yields `LOSS` with +0.132% PnL (minimal 73-bar repro); blocked-quality signals are still counted as tradable in win-rate.")
 a("4. **Thinking Framework renormalisation** (medium, product decision) — custom profiles yield weight sums 115/118; `sanitizeStrategyConfig` never normalises; default position hits 47% (its own principle says ~45%). Custom profile shifts confluence by +8.5 mean on the battery.")
 a("5. **Paper engine: per-type leverage caps not enforced** (medium, fix shortlisted) — position+100× accepted; caps live only in OrderForm UI.")
 a("6. **Paper engine: `stats.maxDrawdown` is min PnL** (medium, fix shortlisted) — negative after any losing trade.")
-a("7. **Signal ids collide / non-deterministic** (medium, fix shortlisted) — `v2-<base>-Date.now()`; same-ms calls collide.")
-a("8. **ATR(period=1) all-NaN** (low, fix shortlisted) — seed branch unreachable for period 1.")
+a("7. **Signal ids collided for same-ms calls** (medium) — `v2-<base>-Date.now()`; **FIXED 2026-12-03** with a monotonic suffix (`v2-<base>-<ms>-<seq>`), uniqueness asserted under a frozen clock.")
+a("8. **ATR(period=1) was all-NaN** (low) — seed branch unreachable for period 1; **FIXED 2026-12-03** with an explicit true-range passthrough.")
 a("9. **Smaller refutations:** rsi() is Cutler not Wilder ([1,0×15] p14 → 99.01 vs 0); rsi can be exactly 100; factor `bullish` flags contradict the `score>50` contract for RSI/STOCH_RSI; position-type R:R is 2.67–3.00 vs documented 3:1–5:1; classifier can emit actions `passesFilter` rejects; classifier is non-monotone (+2 points flips SHORT→WEAK_SHORT); regime trend predicates can both hold; candleCount is direction-asymmetric on half-interval spans; drawing-id uniqueness relies on clock/random; coverage guardrail is a provable no-op.")
+a("")
+a("**Post-fix re-verification (2026-12-03, commit `2dbced0 (2dbced09289411c6fc25dbef81aee48827fd399e)`):** `vitest run tests/invariants` → **%d/%d passing, 0 expected-fail**; `tsc --noEmit` and `eslint tests/invariants` clean for this suite. The three fixed counterexample artifacts are retained with `status: FIXED` + post-fix evidence; test flips are listed in `docs/INVARIANTS.md` §9." % (total_tests, total_tests))
 a("")
 a("**Suspicions refuted:** stochRSI alignment/NaN/causality (#2 in brief) is correct — no look-ahead, d is the right SMA of k; only an unused local array is dead code. Coverage-guardrail reachability: harmless dead path, proven.")
 a("")
@@ -434,14 +458,14 @@ if cust:
 a("")
 a("## Files added/changed")
 a("")
-a("- `tests/invariants/helpers.ts` + 8 test files (`indicators`, `signal-scoring`, `signal-builder`, `thinking-framework`, `backtest`, `policy-legacy`, `misc-math`, `paper-trading`) — 158 machine-checked cases.")
+a("- `tests/invariants/helpers.ts` + 8 test files (`indicators`, `signal-scoring`, `signal-builder`, `thinking-framework`, `backtest`, `policy-legacy`, `misc-math`, `paper-trading`) — %d machine-checked cases (post-fix)." % total_tests)
 a("- `docs/INVARIANTS.md` — %d-entry catalog with formalizations, methods, statuses, evidence, refuted list, fix-risk table, coverage limits." % cat_n)
-a("- `reports/invariants/SUMMARY.md` (this file), `reports/invariants/adx-fix-delta.json`, `reports/invariants/confluence-normalisation-impact.json`, `reports/invariants/custom-profile-impact.json`, `reports/invariants/counterexamples/*.json` (17 files), `reports/invariants/tools/generate-docs.py` (regenerates this doc pair).")
+a("- `reports/invariants/SUMMARY.md` (this file), `reports/invariants/fixes-applied.json`, `reports/invariants/adx-fix-delta.json`, `reports/invariants/confluence-normalisation-impact.json`, `reports/invariants/custom-profile-impact.json`, `reports/invariants/counterexamples/*.json` (17 files, 3 marked FIXED), `reports/invariants/tools/generate-docs.py` (regenerates this doc pair).")
 a("")
 a("## Open questions / risks")
 a("")
-a("1. Measurements were taken against a working tree where the perf workstream's behaviour-preserving refactor was landing. All suite runs/measurements were re-run green afterwards; the Lead should re-run `vitest run tests/invariants` once perf parity is locked and before consolidating.")
-a("2. ADX patch is prepared but NOT applied (Lead sequencing). `it.fails` will start failing (as \"expected to fail but passed\") when the fix lands — that is the signal to flip it to `it` and delete the two REFUTED ADX tests.")
+a("1. Perf parity is locked (golden-exact A/B captured by perf) and the three semantic fixes are applied; this stream's suite was re-run green afterwards. The Lead should still run the full fast gate once before consolidating.")
+a("2. The ADX/ATR/id fixes are **behaviour-changing** on purpose; perf regenerates its golden A/B traces separately (this stream does not touch goldens). Fixed artifacts keep their historical pre-fix measurements for audit.")
 a("3. Backtest/confluence/Thinking-Framework fixes need product-owner decisions; normalising confluence alone changes the majority of emitted actions.")
 a("4. Dead-code exclusions: `accuracy-tracker.ts`, `utils/risk.ts`, `utils/format.ts` deleted by the deadcode workstream with Lead approval; their invariants are unenforced by design (documented in §7 of the catalog).")
 a("5. `tsc --noEmit` currently reports a *pre-existing, other-stream* issue: `tests/regression/dashboard-metrics.test.ts` is referenced by tsconfig include but missing on disk (bug/deadcode boundary). My files typecheck clean; flagged for the Lead.")

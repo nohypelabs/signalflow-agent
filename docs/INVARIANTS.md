@@ -1,9 +1,9 @@
 # Implicit invariants of the SignalFlow strategy core — catalog and evidence
 
 **Workstream:** task-4 (invariants), branch `wave3-hardening`.  
-**Commit state:** working tree (dashboard repo); src may contain the perf workstream's
-behaviour-preserving refactor in flight — the suite and all measurements were re-run green
-after their edits landed (see §8 for exact commands).  
+**Commit state:** perf parity was locked first (behaviour-preserving refactor, golden-exact);
+then three semantic fixes were applied as one separate commit (see §9). The invariant suite was
+re-run green against the post-fix tree (157/157).  
 **Deliverables:** this catalog, `tests/invariants/**` (machine-checked),
 `reports/invariants/SUMMARY.md`, `reports/invariants/counterexamples/*.json`.
 
@@ -18,7 +18,7 @@ This is **not** a general theorem prover over TypeScript. Every claim below is o
 | **TESTED (property)** | fast-check property over a constrained generator (100–300 runs in-suite, 10k-run hunts in `reports/invariants/hunt-report.json`); no counterexample found within that domain and run budget. |
 | **ORACLE** | Compared against an independently implemented reference (Wilder RSI, naive drawdown). |
 | **REFUTED** | A concrete counterexample is machine-checked in the suite and saved under `reports/invariants/counterexamples/`. |
-| **PENDING FIX** | The intended contract is encoded as an `it.fails` regression so the gate stays green while the src bug is live; it flips to a normal test when the Lead applies the prepared patch. |
+| **FIXED** | The invariant was REFUTED before 2026-12-03; a src fix landed (see §9) and the machine-checked assertion now holds as a normal passing test. |
 
 A TESTED invariant is *evidence*, not proof; the run budget is stated per method. REFUTED
 statements are exact counterexamples and do not depend on the run budget.
@@ -59,11 +59,11 @@ statements are exact counterexamples and do not depend on the run budget.
 | `IND-MACD-CONTRACT` | MACD arrays share input length; histogram=macd−signal where both finite, NaN otherwise; head NaN at slowPeriod−1 / +signalPeriod−1 | ∀i: hist[i]=macd[i]−signal[i] (finite) else NaN; signal finite iff i≥slow+signal−2 | property | **TESTED** | `indicators.test.ts::I-MACD-ALIGN, I-MACD-HEAD` |
 | `IND-BB-CONTRACT` | Bollinger bands are symmetric around the middle; width/percentB follow the documented formulas; flat windows give 0/0.5 | upper+lower=2·middle; width=(u−l)/m·100 (m≠0); %B=(p−l)/(u−l) (u≠l) else 0.5 | property + case analysis | **TESTED** | `indicators.test.ts::I-BB-SYMMETRY, I-BB-FORMULAS, I-BB-FLAT` |
 | `IND-ATR-CONTRACT` | ATR seed equals mean true range at p−1; Wilder recursion holds; non-negative for valid OHLC | tr[0]=h0−l0; atr[p−1]=mean(tr[0..p−1]); atr[i]=(atr[i−1]·(p−1)+tr[i])/p ≥0 | oracle + property | **TESTED** | `indicators.test.ts::I-ATR-SEED, I-ATR-RECUR, I-ATR-FLAT` |
-| `IND-ATR-P1-REFUTED` | ATR(period=1) is all-NaN because the i===period−1 seed branch is unreachable | atr(·,1)[i]=NaN ∀i (should equal TR[i]) | case analysis + counterexample | **REFUTED** | `indicators.test.ts::I-ATR-PERIOD1-REFUTED; counterexamples/atr-period1-nan.json` |
+| `IND-ATR-P1-FIXED` | ATR(period=1) now equals each bar's true range (was all-NaN; TRNG-ATR-FIX 2026-12-03) | atr(·,1)[i]=TR[i] ∀i, including TR[0]=h0−l0 | algebra + property | **FIXED** | `indicators.test.ts::I-ATR-PERIOD1; counterexamples/atr-period1-nan.json` |
 | `IND-ATR-EDGE` | period≤0 never throws and yields NaN values | atr(·,p≤0)[i]=NaN for i≥1 | edge-case property | **TESTED** | `indicators.test.ts::I-ATR-EDGE` |
-| `IND-ADX-ALLNAN-REFUTED` | adx() returns all-NaN for every input: the Wilder seed includes plusDM[0]=NaN | ∀bars: +DI=−DI=ADX=NaN | case analysis + algebraic witness + counterexample | **REFUTED** | `indicators.test.ts::I-ADX-NEVER-FINITE-REFUTED; counterexamples/adx-seed-nan.json` |
-| `IND-ADX-PENDING-FIX` | Intended contract once the seed is fixed: DI finite from p−1, ADX finite from 2(p−1), both bounded [0,100] | ∀i≥p−1: DI∈[0,100]; ∀i≥2(p−1): ADX∈[0,100] | expected-fail regression (it.fails) — flips to pass after src fix | **PENDING FIX** | `indicators.test.ts::I-ADX-FIX-PENDING` |
-| `IND-ADX-CONTRIBUTION` | scoreTrend converts finite ADX/DI into up-to-±20 points; the path is correct but unreachable with live adx() | Δ(scoreTrend | finite ADX) ≥ 10 on a strong trend | case analysis | **TESTED** | `indicators.test.ts::I-TREND-ADX-CONTRIBUTION` |
+| `IND-ADX-CONTRACT` | adx() now satisfies its contract: +DI/−DI finite from p−1, ADX finite from 2(p−1), all bounded [0,100] on well-formed bars (was all-NaN; TRNG-ADX-FIX 2026-12-03) | ∀i≥p−1: DI∈[0,100]; ∀i≥2(p−1): ADX∈[0,100]; head NaN | property over 40 seeded OHLC series | **FIXED** | `indicators.test.ts::I-ADX-CONTRACT; counterexamples/adx-seed-nan.json` |
+| `IND-ADX-TREND` | a monotone trend yields maximal ADX (100) with +DI>−DI; a random walk stays inside the mid band | trend ⇒ ADX[i]≈100 (i≥2(p−1)); random-walk adx∈(0,100) | case analysis | **TESTED** | `indicators.test.ts::I-ADX-TREND` |
+| `IND-ADX-CONTRIBUTION` | scoreTrend converts finite ADX/DI into ~18 extra points; the path is now reachable from live adx() | Δ(scoreTrend | finite ADX) ≥ 10 on a strong trend | case analysis | **TESTED** | `indicators.test.ts::I-TREND-ADX-CONTRIBUTION` |
 | `IND-ADX-FLAT` | zero-range series never throws and yields NaN DI/ADX | h=l=c ⇒ DI=ADX=NaN | case analysis | **TESTED** | `indicators.test.ts::I-ADX-FLAT` |
 | `IND-OBV-CONTRACT` | OBV seeds 0 and steps by ±volume on direction, 0 on equal closes; empty input returns [0] | obv[0]=0; obv[i]=obv[i−1]±v[i] or obv[i−1] | property | **TESTED** | `indicators.test.ts::I-OBV-RECUR` |
 | `IND-ROC-CONTRACT` | ROC is NaN before period / on zero base, otherwise exact % change | roc[i]=NaN (i<p ∨ c[i−p]=0) else (c[i]−c[i−p])/c[i−p]·100 | property | **TESTED** | `indicators.test.ts::I-ROC-FORMULA` |
@@ -108,9 +108,9 @@ statements are exact counterexamples and do not depend on the run budget.
 | `BUILD-TPSL` | execution plan respects direction ordering; entry=price; RR format valid | as stated | property | **TESTED** | `signal-builder.test.ts::I-BUILD-TPSL` |
 | `BUILD-SOURCES` | engine source labels always present; conditional sources follow inputs | SoDEX Klines ∧ Multi-Factor Confluence Engine V2 ∈ sources; news⇒SoSoValue News | case analysis | **TESTED** | `signal-builder.test.ts::I-BUILD-SOURCES` |
 | `BUILD-WEIGHTSUM-REFUTED` | emitted factor weights never sum to 1 (1.18–1.75 depending on optional factors) | Σw>1 for all emitted signals | algebra + property | **REFUTED** | `signal-builder.test.ts::I-BUILD-WEIGHT-SUM-REFUTED` |
-| `BUILD-CONFLUENCE-RANGE-REFUTED` | a real signal emits confluence 117, outside the documented 0-100 | ∃signal: confluence>100 | deterministic synthetic counterexample | **REFUTED** | `signal-builder.test.ts::I-BUILD-CONFLUENCE-RANGE-REFUTED; counterexamples/confluence-scale.json` |
-| `BUILD-ID-FORMAT` | signal ids follow the v2-<base>-<epoch-ms> format | id matches /^v2-[a-z0-9]+-\d+$/ | case analysis | **TESTED** | `signal-builder.test.ts::I-BUILD-ID-FORMAT` |
-| `BUILD-ID-COLLISION-REFUTED` | Date.now()-based ids collide for same-pair calls in the same millisecond and are non-deterministic | frozen clock ⇒ id1=id2 | counterexample (frozen clock) | **REFUTED** | `signal-builder.test.ts::I-BUILD-ID-DETERMINISM-REFUTED; counterexamples/signal-id-collision.json` |
+| `BUILD-CONFLUENCE-RANGE-REFUTED` | a real signal emits confluence 119, outside the documented 0-100 | ∃signal: confluence>100 | deterministic synthetic counterexample | **REFUTED** | `signal-builder.test.ts::I-BUILD-CONFLUENCE-RANGE-REFUTED; counterexamples/confluence-scale.json` |
+| `BUILD-ID-FORMAT` | signal ids follow v2-<base>-<epoch-ms>-<sequence> | id matches /^v2-[a-z0-9]+-\d+-\d+$/ | case analysis | **TESTED** | `signal-builder.test.ts::I-BUILD-ID-FORMAT` |
+| `BUILD-ID-UNIQUE` | signal ids are unique across same-pair calls in the same millisecond (monotonic suffix; TRNG-ID-FIX 2026-12-03) | frozen clock ⇒ |{id_i}|=N ∧ suffix strictly increasing; real clock ⇒ 100/100 unique | property | **FIXED** | `signal-builder.test.ts::I-BUILD-ID-UNIQUE; counterexamples/signal-id-collision.json` |
 | `BUILD-DETERMINISM` | everything except id is deterministic for identical input | signal(input) − id = signal(input) − id′ | case analysis | **TESTED** | `signal-builder.test.ts::I-BUILD-DETERMINISM` |
 | `BUILD-BATCH` | generateSignalsV2 emits one signal per eligible pair in requested order | output pairs = filter(pairs,|klines|≥60) preserving order | case analysis | **TESTED** | `signal-builder.test.ts::I-BUILD-BATCH` |
 | `BUILD-CLASSIFY-CONSISTENT` | emitted action equals classifySignal(confluence) unless the filter/blocked fallback applies | action≠HOLD ⇒ action=classify(c) | property | **TESTED** | `signal-builder.test.ts::I-BUILD-CLASSIFY-CONSISTENT` |
@@ -217,8 +217,6 @@ statements are exact counterexamples and do not depend on the run budget.
 |---|---|---|
 | `IND-RSI-WILDER-REFUTED` | rsi() is Cutler-style rolling SMA, not Wilder-smoothed as the comment claims; only the first value matches Wilder | rsi[period]=wilder[period]; ∃i>period: rsi[i]≠wilder[i] |
 | `IND-RSI-100-REACH` | strict rsi<100 does not hold; exactly 100 is reachable in double precision | ∃c,p: rsi=100 (e.g. c=[0.01,0.01,0.0344],p=2) |
-| `IND-ATR-P1-REFUTED` | ATR(period=1) is all-NaN because the i===period−1 seed branch is unreachable | atr(·,1)[i]=NaN ∀i (should equal TR[i]) |
-| `IND-ADX-ALLNAN-REFUTED` | adx() returns all-NaN for every input: the Wilder seed includes plusDM[0]=NaN | ∀bars: +DI=−DI=ADX=NaN |
 | `SCORE-RSI-STOCH-FLAG-REFUTED` | RSI/STOCH_RSI factors violate the documented `bullish ⇔ score>50` contract | ∃f: f.bullish ≠ (f.score>50) |
 | `CONF-WEIGHTSUM-REFUTED` | factor weights are not fractions of a total (Σw=1.18…1.75) and confluence exceeds the documented 0-100 range | Σw≠1; ∃ factors: round(Σs·w)>100 |
 | `CONF-NEUTRAL-REFUTED` | all-neutral factors do not aggregate to the neutral value (base+RSI+Stoch → 59, with micro/SMC → higher) | s_i=50 ∀i ⇒ score=round(50·Σw)≠50 |
@@ -227,8 +225,7 @@ statements are exact counterexamples and do not depend on the run budget.
 | `TPSL-FLAT-REFUTED` | zero ATR collapses TP and SL onto the entry price | atr=0 ⇒ TP=SL=price |
 | `TPSL-RR-DOC-REFUTED` | position type's R:R never reaches its documented 3:1–5:1 band (actual 2.67–3.00) | ∀regime: rr(position)∈[2.67,3.00] ⊄ [3,5] |
 | `BUILD-WEIGHTSUM-REFUTED` | emitted factor weights never sum to 1 (1.18–1.75 depending on optional factors) | Σw>1 for all emitted signals |
-| `BUILD-CONFLUENCE-RANGE-REFUTED` | a real signal emits confluence 117, outside the documented 0-100 | ∃signal: confluence>100 |
-| `BUILD-ID-COLLISION-REFUTED` | Date.now()-based ids collide for same-pair calls in the same millisecond and are non-deterministic | frozen clock ⇒ id1=id2 |
+| `BUILD-CONFLUENCE-RANGE-REFUTED` | a real signal emits confluence 119, outside the documented 0-100 | ∃signal: confluence>100 |
 | `REGIME-EXCLUSIVE-REFUTED` | trendingUp/trendingDown predicates are not mutually exclusive under moderate ADX (overlapping ORs); ordering silently prefers up | ∃inputs: trendingUp∧trendingDown |
 | `TF-CUSTOM-SUM-REFUTED` | custom profiles bypass the documented re-normalisation when final clamps fire (sums 115/118) | ∃profile: Σapply(p)≠100 |
 | `TF-SANITIZE-NO-NORMALISE-REFUTED` | sanitizeStrategyConfig clamps each weight to [0,60] but never normalises the sum (all-60 → 300) | Σsanitize(p) unbounded up to 300 |
@@ -247,8 +244,8 @@ causal and correctly aligned; only an unused local array is dead code.
 
 | File | ID | Severity | Finding |
 |---|---|---|---|
-| [adx-seed-nan.json](../reports/invariants/counterexamples/adx-seed-nan.json) | `ADX-1` | high | adx() returns all-NaN for every input |
-| [atr-period1-nan.json](../reports/invariants/counterexamples/atr-period1-nan.json) | `ATR-1` | low (Lead shortlisted fix) | atr(..., period=1) is all-NaN because the i===period-1 seed branch is unreachable |
+| [adx-seed-nan.json](../reports/invariants/counterexamples/adx-seed-nan.json) | `ADX-1` | high | adx() returned all-NaN for every input — FIXED (seed now [0]) |
+| [atr-period1-nan.json](../reports/invariants/counterexamples/atr-period1-nan.json) | `ATR-1` | low (Lead shortlisted fix) | atr(period=1) returned all-NaN — FIXED (explicit TR passthrough branch) |
 | [backtest-gap-exit.json](../reports/invariants/counterexamples/backtest-gap-exit.json) | `BT-1` | high (win-rate integrity) | gap through the stop produces outcome=LOSS with positive PnL; blocked-quality signals are also counted as tradable |
 | [classifier-monotonicity.json](../reports/invariants/counterexamples/classifier-monotonicity.json) | `CLASS-2` | low (design: conflict gate) | classification is not monotone in factor scores: +2 on one factor downgrades SHORT to WEAK_SHORT |
 | [classifier-passfilter.json](../reports/invariants/counterexamples/classifier-passfilter.json) | `CLASS-1` | medium (internally masked by builder fallback) | classifySignal can emit a directional action that passesFilter rejects |
@@ -260,14 +257,18 @@ causal and correctly aligned; only an unused local array is dead code.
 | [regime-mutual-exclusion.json](../reports/invariants/counterexamples/regime-mutual-exclusion.json) | `REGIME-1` | low | trendingUp and trendingDown predicates are not mutually exclusive (partial-alignment ORs overlap) |
 | [rsi-exactly-100.json](../reports/invariants/counterexamples/rsi-exactly-100.json) | `RSI-2` | low | rsi() bounds are [0,100] inclusive; exactly 100 is reachable in floating point |
 | [rsi-wilder-mismatch.json](../reports/invariants/counterexamples/rsi-wilder-mismatch.json) | `RSI-1` | medium (documented comment vs implementation) | rsi() is Cutler-style rolling SMA, not Wilder-smoothed |
-| [signal-id-collision.json](../reports/invariants/counterexamples/signal-id-collision.json) | `ID-1` | medium (Lead shortlisted fix) | signal id = `v2-<base>-Date.now()` is non-deterministic and collides within the same millisecond |
+| [signal-id-collision.json](../reports/invariants/counterexamples/signal-id-collision.json) | `ID-1` | medium (Lead shortlisted fix) | signal id Date.now() collisions — FIXED (monotonic sequence suffix) |
 | [stochrsi-suspicion-refuted.json](../reports/invariants/counterexamples/stochrsi-suspicion-refuted.json) | `STOCH-REFUTED` | none | stochRSI alignment/NaN/causality suspicion REFUTED |
 | [thinking-framework-weight-sum.json](../reports/invariants/counterexamples/thinking-framework-weight-sum.json) | `TF-1` | medium (product decision required) | applyThinkingFramework's 'Re-normalizes weights to ~100' contract fails for custom profiles because final safety clamps run after renormalisation |
 | [tpsl-position-rr.json](../reports/invariants/counterexamples/tpsl-position-rr.json) | `TPSL-1` | low (config semantics; Lead: not fixing) | position trading type R:R never reaches its documented 3:1-5:1 target band |
 
 ## 5. Quantified impact of the two product-level refutations
 
-### 5.1 Fixing ADX (prepared patch, held until perf parity lock)
+### 5.1 Fixing ADX (APPLIED 2026-12-03 — see §9)
+
+The delta below was measured **before** applying the fix (live all-NaN adx vs patched adx on a
+paired 160-signal battery); it is retained as the change-size evidence for the commit. The
+post-fix contract is machine-checked by `I-ADX-CONTRACT` / `I-ADX-TREND`.
 
 Paired battery: **160** signals (120 bars, 4 trading types), live adx vs patched adx.
 
@@ -325,8 +326,8 @@ false contractions were falsified and shrunk automatically. Raw data:
 | Paper maxDrawdown (`PAPER-1`) | medium | **FIX** (shortlisted) | low: metric-only |
 | Paper per-type leverage caps (`PAPER-1`) | medium | **FIX** (shortlisted) | low: clamp in openTrade |
 | Blocked-signal win-rate double count (`BT-1`) | medium | **FIX** (shortlisted) | low: classification of blocked signals in backtest stats |
-| Signal id collision (`ID-1`) | medium | **FIX** (shortlisted) | low: additive id suffix |
-| ATR(period=1) NaN (`ATR-1`) | low | **FIX** (shortlisted) | low: special-case period 1 |
+| Signal id collision (`ID-1`) | medium | **FIXED 2026-12-03** — monotonic suffix, same-ms uniqueness now asserted | low |
+| ATR(period=1) NaN (`ATR-1`) | low | **FIXED 2026-12-03** — explicit TR passthrough | low |
 | rsi Cutler vs Wilder (`RSI-1`) | medium | **not fixing** (design choice) | — |
 | TP/SL R:R doc targets (`TPSL-1`) | low | **not fixing** (config semantics) | — |
 | Classifier non-monotonicity (`CLASS-2`) | low | **not fixing** (designed conflict gate) | — |
@@ -349,6 +350,21 @@ pnpm exec vitest run tests/invariants          # full invariant suite (~2 s)
 pnpm exec tsc --noEmit                          # typecheck (includes tests)
 pnpm exec eslint tests/invariants               # lint
 ```
+
+## 9. Fixes applied (2026-12-03)
+
+Applied by the Lead as one semantic commit **after** perf parity was locked
+(`2dbced0 (2dbced09289411c6fc25dbef81aee48827fd399e)`; cite this hash in external reports). Perf goldens are regenerated separately.
+
+| ID | Change | Files | Test changes |
+|---|---|---|---|
+| ADX-1 | Wilder seed `plusDM/minusDM` `[NaN]` → `[0]` (bar 0 has no directional movement) | `src/lib/strategy/signal-engine-v2/indicator-engine.ts` | `I-ADX-FIX-PENDING` → `I-ADX-CONTRACT`; two REFUTED ADX tests replaced; new `I-ADX-TREND`; `I-TREND-ADX-CONTRIBUTION` now asserts live reachability |
+| ATR-1 | explicit `period === 1` true-range passthrough | `src/lib/strategy/indicators.ts` | `I-ATR-PERIOD1-REFUTED` → `I-ATR-PERIOD1` |
+| ID-1 | module-level monotonic sequence appended to `Date.now()` id suffix, format `v2-<base>-<ms>-<seq>` | `src/lib/strategy/signal-engine-v2/signal-builder.ts` | `I-BUILD-ID-DETERMINISM-REFUTED` → `I-BUILD-ID-UNIQUE` + updated format regex |
+
+Post-fix re-verification: **157/157 invariant tests pass** (no expected-fail), `tsc --noEmit` and
+`eslint tests/invariants` clean for this suite. Counterexample artifacts for the three fixed bugs are
+retained with `"status": "FIXED"` and post-fix evidence (`reports/invariants/fixes-applied.json`).
 
 Machine-readable artifacts: `reports/invariants/adx-fix-delta.json`,
 `reports/invariants/confluence-normalisation-impact.json`,

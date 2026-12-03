@@ -1,0 +1,139 @@
+{
+  "generatedAt": "2026-12-03T11:32:18.299Z",
+  "node": "v26.13.1",
+  "note": "Fresh Node process per run; all upstream HTTP mocked in-process; cold = first GET /api/signals in that process (SKIP_WARMUP=1); warm = second identical request (in-memory result cache).",
+  "scenarios": [
+    {
+      "latencyMs": 0,
+      "runs": [
+        {
+          "coldMs": 162.62,
+          "warmMs": 1.4,
+          "signals": 10,
+          "status": 200,
+          "coldBytes": 118194,
+          "coldToWarm": 116.2,
+          "steadyMs": 22.55
+        },
+        {
+          "coldMs": 262.07,
+          "warmMs": 3.54,
+          "signals": 10,
+          "status": 200,
+          "coldBytes": 118194,
+          "coldToWarm": 74,
+          "steadyMs": 31.5
+        },
+        {
+          "coldMs": 168.71,
+          "warmMs": 5.12,
+          "signals": 10,
+          "status": 200,
+          "coldBytes": 118194,
+          "coldToWarm": 33,
+          "steadyMs": 29.68
+        },
+        {
+          "coldMs": 168.16,
+          "warmMs": 1.41,
+          "signals": 10,
+          "status": 200,
+          "coldBytes": 118194,
+          "coldToWarm": 119.3,
+          "steadyMs": 22.64
+        },
+        {
+          "coldMs": 226.6,
+          "warmMs": 3.33,
+          "signals": 10,
+          "status": 200,
+          "coldBytes": 118194,
+          "coldToWarm": 68,
+          "steadyMs": 43.17
+        }
+      ],
+      "coldMedianMs": 168.71,
+      "steadyMedianMs": 29.68,
+      "coldP95Ms": 262.07,
+      "warmMedianMs": 3.33,
+      "warmP95Ms": 5.12,
+      "speedupColdToWarm": 50.7
+    },
+    {
+      "latencyMs": 100,
+      "runs": [
+        {
+          "coldMs": 1408.65,
+          "warmMs": 4.92,
+          "signals": 10,
+          "status": 200,
+          "coldBytes": 118194,
+          "coldToWarm": 286.3,
+          "steadyMs": 147.75
+        },
+        {
+          "coldMs": 1380.48,
+          "warmMs": 1.88,
+          "signals": 10,
+          "status": 200,
+          "coldBytes": 118194,
+          "coldToWarm": 734.3,
+          "steadyMs": 149.99
+        },
+        {
+          "coldMs": 1376.61,
+          "warmMs": 1.93,
+          "signals": 10,
+          "status": 200,
+          "coldBytes": 118194,
+          "coldToWarm": 713.3,
+          "steadyMs": 136.12
+        }
+      ],
+      "coldMedianMs": 1380.48,
+      "steadyMedianMs": 147.75,
+      "coldP95Ms": 1408.65,
+      "warmMedianMs": 1.93,
+      "warmP95Ms": 4.92,
+      "speedupColdToWarm": 715.3
+    },
+    {
+      "latencyMs": 250,
+      "runs": [
+        {
+          "coldMs": 3368.48,
+          "warmMs": 2.69,
+          "signals": 10,
+          "status": 200,
+          "coldBytes": 118194,
+          "coldToWarm": 1252.2,
+          "steadyMs": 290.2
+        },
+        {
+          "coldMs": 3347.96,
+          "warmMs": 4.6,
+          "signals": 10,
+          "status": 200,
+          "coldBytes": 118192,
+          "coldToWarm": 727.8,
+          "steadyMs": 298.13
+        },
+        {
+          "coldMs": 3359.92,
+          "warmMs": 9.7,
+          "signals": 10,
+          "status": 200,
+          "coldBytes": 118194,
+          "coldToWarm": 346.4,
+          "steadyMs": 306.11
+        }
+      ],
+      "coldMedianMs": 3359.92,
+      "steadyMedianMs": 298.13,
+      "coldP95Ms": 3368.48,
+      "warmMedianMs": 4.6,
+      "warmP95Ms": 9.7,
+      "speedupColdToWarm": 730.4
+    }
+  ]
+}

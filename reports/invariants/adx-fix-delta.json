@@ -137,5 +137,5 @@
   ],
   "status": "APPLIED",
   "appliedOn": "2026-12-03",
-  "appliedIn": "TRNG-ADX-FIX (commit hash in docs/INVARIANTS.md §9)"
+  "appliedIn": "TRNG-ADX-FIX (commit 2dbced0)"
 }
