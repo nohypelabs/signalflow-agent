@@ -1,0 +1,77 @@
+{
+  "id": "PAPER-1",
+  "severity": "medium",
+  "title": "paper engine ignores documented per-trading-type leverage caps and reports min-PnL as 'maxDrawdown'",
+  "leverageCap": {
+    "documented": {
+      "scalping": 20,
+      "intraday": 10,
+      "swing": 5,
+      "position": 3
+    },
+    "engineRule": "lev = clamp(1, 100, requested) only; OrderForm.tsx caps in the UI, openTrade does not",
+    "counterexample": "openTrade({ side:'LONG', leverage:100, tradingType:'position', ...valid prices }) -> accepted with leverage=100",
+    "fixRisk": "low — clamp inside openTrade using TRADING_TYPES[tradingType].maxLeverage"
+  },
+  "liquidationFormula": {
+    "formula": "long = entry*(1 - 1/lev + 0.005); short = entry*(1 + 1/lev - 0.005)",
+    "invariantsHeld": [
+      "long liq < entry < short liq for 1<=lev<=100",
+      "liqLong + liqShort == 2*entry (symmetric formula)",
+      "long liq increasing in leverage, short liq decreasing in leverage"
+    ],
+    "entry": 100,
+    "samples": [
+      {
+        "lev": 1,
+        "long": 0.5,
+        "short": 199.5
+      },
+      {
+        "lev": 2,
+        "long": 50.5,
+        "short": 149.5
+      },
+      {
+        "lev": 5,
+        "long": 80.5,
+        "short": 119.5
+      },
+      {
+        "lev": 10,
+        "long": 90.5,
+        "short": 109.50000000000001
+      },
+      {
+        "lev": 20,
+        "long": 95.5,
+        "short": 104.50000000000001
+      },
+      {
+        "lev": 50,
+        "long": 98.5,
+        "short": 101.50000000000001
+      },
+      {
+        "lev": 100,
+        "long": 99.5,
+        "short": 100.50000000000001
+      }
+    ]
+  },
+  "pnlIdentities": {
+    "identities": [
+      "pnlPercent == roi * leverage",
+      "pnl == margin * roi / 100",
+      "total == initial + closedPnl + unrealized",
+      "available == max(0, total - marginUsed)"
+    ],
+    "closeSigns": "TP -> pnl>0, SL -> pnl<0, LIQ -> -margin <= pnl <= 0 (validated orderings liq<SL<entry<TP)"
+  },
+  "maxDrawdownBug": {
+    "currentImplementation": "stats.maxDrawdown = Math.min(...trades.map(t => t.minPnl))",
+    "counterexample": "one closed SL trade with minPnl=-4.82 -> stats.maxDrawdown=-4.82 (a drawdown must be >=0)",
+    "expected": "max peak-to-trough decline of the equity/PnL series, in [0,100]%",
+    "fixRisk": "low — recompute from closed-trade PnL sequence"
+  }
+}

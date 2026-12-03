@@ -8,8 +8,11 @@ export function adx(
   period = 14,
 ): { adx: number[]; plusDI: number[]; minusDI: number[] } {
   const len = closes.length;
-  const plusDM: number[] = [NaN];
-  const minusDM: number[] = [NaN];
+  // Bar 0 has no previous bar, so directional movement is 0 by definition
+  // (TRNG-ADX-FIX: seeding these with NaN poisoned the Wilder seed and made
+  // every adx/+DI/-DI value NaN for all inputs — see docs/INVARIANTS.md ADX-1).
+  const plusDM: number[] = [0];
+  const minusDM: number[] = [0];
   const trArr: number[] = [highs[0] - lows[0]];
 
   // Step 1: Compute +DM, -DM, and True Range per bar

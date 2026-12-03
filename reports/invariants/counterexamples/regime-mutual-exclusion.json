@@ -1,0 +1,38 @@
+{
+  "id": "REGIME-1",
+  "severity": "low",
+  "title": "trendingUp and trendingDown predicates are not mutually exclusive (partial-alignment ORs overlap)",
+  "minimalRepro": {
+    "closes": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "highs": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "lows": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "adxVal": 22,
+    "bbWidth": 3,
+    "atrVal": 1,
+    "atrAvg": 1,
+    "ema20": 10,
+    "ema50": 5,
+    "ema200": 7
+  },
+  "result": "TRENDING_UP",
+  "why": "emaBullPartial = ema20>ema50 || ema50>ema200 || price>ema50&&price>ema200 can be true together with emaBearPartial; ordering then silently prefers TRENDING_UP",
+  "fixRisk": "design nuance — no fix requested"
+}

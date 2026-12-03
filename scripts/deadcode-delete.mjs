@@ -141,8 +141,9 @@ for (const e of entries) {
 // 3) manifest
 const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : { batches: [], totals: {} };
 manifest.batches = manifest.batches || [];
+const logicalBatchNo = manifest.batches.length + 1;
 manifest.batches.push({
-  batch: batchNo,
+  batch: logicalBatchNo,
   deletedAt: now.toISOString(),
   backupDir: rel(BACKUP_DIR),
   count: entries.length,

@@ -85,7 +85,7 @@
       ]
     },
     {
-      "batch": 1,
+      "batch": 2,
       "deletedAt": "2026-12-03T11:13:04.822Z",
       "backupDir": ".ci/deadcode-backup/2026-12-03T11-13-04-822Z",
       "count": 15,
@@ -167,12 +167,390 @@
           "sha256": "706c0bab85cf15f1d142cd1775eb0918619f8e68b0e011df69bd4bade251674b"
         }
       ]
+    },
+    {
+      "batch": 3,
+      "deletedAt": "2026-12-03T11:13:56.626Z",
+      "backupDir": ".ci/deadcode-backup/2026-12-03T11-13-56-626Z",
+      "count": 15,
+      "lines": 2499,
+      "files": [
+        {
+          "path": "src/components/JournalEditor.tsx",
+          "lines": 267,
+          "sha256": "de5d410b873683f7ab66c49a9c2cefe26c4f52171f4f345e4212d59b4f76c818"
+        },
+        {
+          "path": "src/components/JournalEntryCard.tsx",
+          "lines": 234,
+          "sha256": "27d0df04fe6fbdd2e4c2982c411712ed58dfc29972bdc977245135c7f01c106c"
+        },
+        {
+          "path": "src/components/RecentTrades.tsx",
+          "lines": 178,
+          "sha256": "d12938b1f7961d2856c3c3b1a82946478c920c80b3f228066a743b0d5a4be0a0"
+        },
+        {
+          "path": "src/components/CompanyProfileCard.tsx",
+          "lines": 172,
+          "sha256": "06323c02849a0f2550ca18807e9001b51b3b5862fda2ac214affc57e3eccc2f5"
+        },
+        {
+          "path": "src/components/OrderBookAggregation.tsx",
+          "lines": 171,
+          "sha256": "d23238020b9caa598014dc31796e8dbf1ca963ee4bb26d55e00090141e75a604"
+        },
+        {
+          "path": "src/components/dashboard/CurrentDecisionPanel.tsx",
+          "lines": 170,
+          "sha256": "8f930caebeadb21045234e5dd83ad4a8f5d723a55df1c89a0fee5a21e3cc9350"
+        },
+        {
+          "path": "src/components/SignalList.tsx",
+          "lines": 167,
+          "sha256": "616e10a200397f870182c5ee435e0bdcbee89e9d15c1307ab1ec5f0f6e6edc1a"
+        },
+        {
+          "path": "src/components/dashboard/SignalReliabilityCard.tsx",
+          "lines": 164,
+          "sha256": "547048573ff161e8adb4cc42f08c8e00190c4e991059a33aefc9f739f2a0cf9c"
+        },
+        {
+          "path": "src/lib/hooks/useJournal.ts",
+          "lines": 150,
+          "sha256": "9b8a6f9613a316b321297ba8dc20b12ac852bd9b38b7f5d8a898b284afc5d50c"
+        },
+        {
+          "path": "src/components/dashboard/ExecutionReadinessCard.tsx",
+          "lines": 145,
+          "sha256": "df199c8445c0349fcffbf542226d3ca83144f59e556706ed748007f86eeff056"
+        },
+        {
+          "path": "src/components/dashboard/SignalFlowRail.tsx",
+          "lines": 144,
+          "sha256": "4f39413326200969ed4236afa577f4fef27752cd09b318d443e9b8ab2142cea6"
+        },
+        {
+          "path": "src/components/ScreenerTable.tsx",
+          "lines": 136,
+          "sha256": "881e26e4aa3a359b5bf03a3b19eed323070fcb97f0354bcb75f87fe7a1515144"
+        },
+        {
+          "path": "src/components/OpenOrders.tsx",
+          "lines": 135,
+          "sha256": "b3634db685442c68283ec7d5631b0f8ad65b72fa4dd5cbdae9c4ceb3143c54aa"
+        },
+        {
+          "path": "src/components/dashboard/MarketBreadthCard.tsx",
+          "lines": 133,
+          "sha256": "46dd10037af26ab233d2d4c43f4d9aba3b81a8690926aa3f14f5f3508cbccec8"
+        },
+        {
+          "path": "src/lib/hooks/useWallet.ts",
+          "lines": 133,
+          "sha256": "a0fd85aa8bd745a531735106a7bb2268db0939fe5e398a18539944e7afeda52c"
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "deletedAt": "2026-12-03T11:14:19.879Z",
+      "backupDir": ".ci/deadcode-backup/2026-12-03T11-14-19-879Z",
+      "count": 15,
+      "lines": 1571,
+      "files": [
+        {
+          "path": "src/lib/hooks/useWalletAutoReconnect.ts",
+          "lines": 127,
+          "sha256": "45ff45b80377cbe026315239ca9c5892ceb6376f39817f7c7562b529b46c0665"
+        },
+        {
+          "path": "src/components/CorrelationMatrix.tsx",
+          "lines": 126,
+          "sha256": "6f2a8cbfaf5c5983aadce1d36a570df5b561836d84cb19010192b775cf9ce023"
+        },
+        {
+          "path": "src/components/StrategySwitcher.tsx",
+          "lines": 124,
+          "sha256": "bfb695baa8602729701eec9efb14dda9635cd7ef1a80a2364c483be85c70642b"
+        },
+        {
+          "path": "src/components/ui/Polish.tsx",
+          "lines": 120,
+          "sha256": "a7ec1b17847e2081be8e245757028fc899976065722e8824e589fa0f0245e720"
+        },
+        {
+          "path": "src/components/AnalyticsDashboard.tsx",
+          "lines": 116,
+          "sha256": "73e1f52767fc15bb1ccbc0a4ad597b3bf802bda8b9db41581bea4e0721a6141e"
+        },
+        {
+          "path": "src/lib/hooks/useDashboardMetrics.ts",
+          "lines": 116,
+          "sha256": "56007e57b108cad5a1629f484fc799709bfadfcfb94e0744bd87c461af88f64f"
+        },
+        {
+          "path": "src/components/signals/LiveOrderbookRow.tsx",
+          "lines": 114,
+          "sha256": "4a034ef253f8b7409666c49e0e5074e3e2cbddc814cc8ba095814a460d48ce24"
+        },
+        {
+          "path": "src/components/PaperCapitalSetup.tsx",
+          "lines": 107,
+          "sha256": "58ba5af1a826b1ce7699c34349119ae018f4f25c2f8ecc9e4c2c22f772ed2445"
+        },
+        {
+          "path": "src/components/dashboard/SignalThesisLayer.tsx",
+          "lines": 103,
+          "sha256": "51ef289316c68ef103c21bfb233c3830c0dd23f29a2ced6c3863b98f81c79cf4"
+        },
+        {
+          "path": "src/components/dashboard/EvidenceFlow.tsx",
+          "lines": 100,
+          "sha256": "2e7e356bc220716f256525f7602c7aa608962283d651cbb6f1a5f80eb779b529"
+        },
+        {
+          "path": "src/components/ui/ErrorBoundary.tsx",
+          "lines": 93,
+          "sha256": "d5b0f0d1739e74036a26eb940e96a4c26f61c659af4da34fdad1b4a9d6cd209e"
+        },
+        {
+          "path": "src/components/dashboard/SignalStream.tsx",
+          "lines": 88,
+          "sha256": "526a767d8ee513f50055a6c9bd025c23e003507694f2334b23cc72af4773ca12"
+        },
+        {
+          "path": "src/components/RecentTradesList.tsx",
+          "lines": 85,
+          "sha256": "67765129be10088a13204b82016a56ca8266b2f16f13d6828abf7b8503b8436a"
+        },
+        {
+          "path": "src/lib/eip712.ts",
+          "lines": 84,
+          "sha256": "0eedd8243e679883d04de4aed1b8095fa652e6161d1f3e274152e298797b473d"
+        },
+        {
+          "path": "src/lib/hooks/useScreener.ts",
+          "lines": 68,
+          "sha256": "78394b689966997ed8c1caa8f4135651880412d1105c910ce397f1c0303f3de1"
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "deletedAt": "2026-12-03T11:14:45.030Z",
+      "backupDir": ".ci/deadcode-backup/2026-12-03T11-14-45-030Z",
+      "count": 15,
+      "lines": 1931,
+      "files": [
+        {
+          "path": "src/components/AISignalGenerator.tsx",
+          "lines": 371,
+          "sha256": "f30496367445670c516c832b8678cefcf8a53343d4533ada40448b68c488fa8b"
+        },
+        {
+          "path": "src/components/EquityCurve.tsx",
+          "lines": 272,
+          "sha256": "2ff27af59960e2482e0f71c8ec56364d90a434c77fee13bfe4b7ff8478424777"
+        },
+        {
+          "path": "src/components/AIReasoning.tsx",
+          "lines": 245,
+          "sha256": "5819b9aa59cbcd5613175ae584969635e062aaa53e01e41777179f49e7051369"
+        },
+        {
+          "path": "src/components/RiskMetrics.tsx",
+          "lines": 237,
+          "sha256": "b9a489db0559895c927938fa7fcf19a0560f6441c013023aa37ee4392c2ca7f3"
+        },
+        {
+          "path": "src/components/DrawdownChart.tsx",
+          "lines": 205,
+          "sha256": "43fa291b4ee59886b25d754694e57aa8086950d43fee80d9d10a9a0877066e65"
+        },
+        {
+          "path": "src/lib/hooks/useLiveOrderbook.ts",
+          "lines": 125,
+          "sha256": "f6abd8d550be9a6923c1bbb94e3466cb5099cdddbe4ce1c3266f3e10f18dc6fa"
+        },
+        {
+          "path": "src/components/PerpsPositions.tsx",
+          "lines": 67,
+          "sha256": "704fdf52c58e6cd46bea14ed7148fff33433f9fdf1e22edd62aeb5d8cceaaa17"
+        },
+        {
+          "path": "src/components/ui/ChartErrorBoundary.tsx",
+          "lines": 66,
+          "sha256": "af398a122efb2f4b681f0dfb5c6de00e4d7ae17622b80c0bad8001b24fe3084a"
+        },
+        {
+          "path": "src/lib/hooks/useAISignal.ts",
+          "lines": 59,
+          "sha256": "32c1f841f738c1c4d44dc2ace3b025cf51535a433f8ed0521f59beea081feef4"
+        },
+        {
+          "path": "src/components/TradeProfileBar.tsx",
+          "lines": 53,
+          "sha256": "05c3a65c82d4ff5deb5e4cbfaaa1cf5d7d60843f5b333fd8062ea6e1a41971de"
+        },
+        {
+          "path": "src/components/layout/MobileBottomNav.tsx",
+          "lines": 49,
+          "sha256": "0ac5c5afd40ce9eba3722e8a220f1a77bef2e8a798276bd4bc647c54598359ff"
+        },
+        {
+          "path": "src/components/layout/FavoriteTickerBar.tsx",
+          "lines": 47,
+          "sha256": "cca71b980234c7df03b3b7535eccb969299f7634db494edd779aa771fb61cd33"
+        },
+        {
+          "path": "src/lib/hooks/useRecentTrades.ts",
+          "lines": 47,
+          "sha256": "3746439d5b2bee255aa4ff7f605956eaff4ba709f34f88b35f5f2b03ae881786"
+        },
+        {
+          "path": "src/components/MarketOverviewPage.tsx",
+          "lines": 44,
+          "sha256": "113f269f53924c67964f7381be5ab1951790de496d78f1706567a925c92e2d8f"
+        },
+        {
+          "path": "src/lib/hooks/useCorrelation.ts",
+          "lines": 44,
+          "sha256": "cf6cc988394baa7202a59dfe88ba4838d21309dc0d4760a49830d60ba2ec3109"
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "deletedAt": "2026-12-03T11:15:23.191Z",
+      "backupDir": ".ci/deadcode-backup/2026-12-03T11-15-23-191Z",
+      "count": 15,
+      "lines": 958,
+      "files": [
+        {
+          "path": "src/lib/utils/analytics.ts",
+          "lines": 361,
+          "sha256": "90fc1842d97419a0d2b40c59f206c65a5337baa14e013495f2ccc516235d11b5"
+        },
+        {
+          "path": "src/lib/hooks/useFavoriteTickers.ts",
+          "lines": 127,
+          "sha256": "1f3676a9c97399aa48c95f5710e8164419cab650d9a88420cf1481ff34cfc9aa"
+        },
+        {
+          "path": "src/components/ui/ConfidenceGauge.tsx",
+          "lines": 60,
+          "sha256": "af67d253a746f6c40df2c8a4b8fdba9d19b1fc32a632470d53160c9a5b91713e"
+        },
+        {
+          "path": "src/lib/hooks/useSodexPerpsPositions.ts",
+          "lines": 56,
+          "sha256": "25e9e4eff0865cee3dbba7b9be5869faeeafbfa7cb8fae8c72a3c82b76836a68"
+        },
+        {
+          "path": "src/components/HighLowRange.tsx",
+          "lines": 40,
+          "sha256": "6cfea6caa89a54e7ffa68072432a9c5ef48cdd1aedc555892baa44a1569801e9"
+        },
+        {
+          "path": "src/components/layout/WelcomeMotionBackground.tsx",
+          "lines": 39,
+          "sha256": "6e791950718805e462586b246260d84aa46ecde87ea8c63b940962c0b333a822"
+        },
+        {
+          "path": "src/lib/hooks/useMarketaux.ts",
+          "lines": 38,
+          "sha256": "41ff8be9193c64722dfd5a4ca2b96fb65476ac0ab587f05bc7d908d4746fa5cd"
+        },
+        {
+          "path": "src/lib/utils/risk.ts",
+          "lines": 36,
+          "sha256": "592eac1ddcbf0bee04a802ccaa3d9a7cc3c392b123246d434ebaec026c12db2c"
+        },
+        {
+          "path": "src/components/shared/SectionCard.tsx",
+          "lines": 35,
+          "sha256": "8298f1e7c8414d8256ef8f7e65f6f5d5b7014089a9df5465fea483484e45c73b"
+        },
+        {
+          "path": "src/components/SpreadIndicator.tsx",
+          "lines": 35,
+          "sha256": "a3bc8244910c57415480153770b8c3c7cdc8fbb6971fceeaf08a71938c14b7e8"
+        },
+        {
+          "path": "src/components/layout/DashboardIntroGate.tsx",
+          "lines": 32,
+          "sha256": "f7f8242d7934e74c26ff1db2a758d274317393a6345b5049fc30005f16c10a73"
+        },
+        {
+          "path": "src/lib/types/journal.ts",
+          "lines": 32,
+          "sha256": "ee7afe7795cf5f630ed6a2e001803b7fe589216378a5537abdea53baac6dfd3c"
+        },
+        {
+          "path": "src/lib/hooks/useETFFlow.ts",
+          "lines": 31,
+          "sha256": "f87f5cda67f928e2df937d2d49fcfc9f3dc3cf0aca723b7c587e9dd3890d7be7"
+        },
+        {
+          "path": "src/lib/api/correlation.ts",
+          "lines": 21,
+          "sha256": "ada4ccb0f10e7e3c9c21220908999dec1b35cde4bd713548c2de561810a0a021"
+        },
+        {
+          "path": "src/lib/api/recent-trades.ts",
+          "lines": 15,
+          "sha256": "fe0ff00546c66b5edaad27e059a0c9ee68cb4681905b43fd139a277f62df47bf"
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "deletedAt": "2026-12-03T11:19:19.507Z",
+      "backupDir": ".ci/deadcode-backup/2026-12-03T11-19-19-507Z",
+      "count": 1,
+      "lines": 32,
+      "files": [
+        {
+          "path": "src/lib/utils/format.ts",
+          "lines": 32,
+          "sha256": "5b333e3cc5e6845110c637a16210d325dd983e357ede43cc19a0979cf516068a"
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "deletedAt": "2026-12-03T11:24:35.085Z",
+      "backupDir": ".ci/deadcode-backup/2026-12-03T11-24-35-085Z",
+      "count": 1,
+      "lines": 298,
+      "files": [
+        {
+          "path": "src/lib/api/dashboard-metrics.ts",
+          "lines": 298,
+          "sha256": "22ff84019b452f4f22d07a414ee3b69ec54209d00a06f1c818016ca46de37eae"
+        }
+      ]
+    },
+    {
+      "batch": 9,
+      "deletedAt": "2026-12-03T11:27:43.441Z",
+      "backupDir": ".ci/deadcode-backup/2026-12-03T11-27-43-441Z",
+      "count": 1,
+      "lines": 20,
+      "files": [
+        {
+          "path": "src/components/ui/PageHeader.tsx",
+          "lines": 20,
+          "sha256": "0c1f904c32d9f8ea210610d15d85b9250221ae0df4c7e6f2161b49fd9990ef46"
+        }
+      ]
     }
   ],
   "totals": {
-    "batches": 2,
-    "files": 30,
-    "lines": 11750,
-    "pct_of_baseline_48509": 24.22
+    "batches": 9,
+    "files": 93,
+    "lines": 19059,
+    "pct_of_baseline_48509": 39.29
   }
 }

@@ -1,17 +1,46 @@
 // Extracted from signal-engine-v2.ts. Keep public behavior stable.
-import { sma, ema, rsi, macd, bollingerBands, atr, last } from "../indicators";
+import { smaTail, ema, rsi, macd, bollingerBands, atr, last } from "../indicators";
 import type { SignalDimensions, SignalDimensionDetails } from "../../types/signal";
 import type { NewsItem, ETFSummaryItem, MacroEvent, MarketSnapshot, BTCPurchaseHistory } from "../../sosovalue";
 import { obv, roc, findSupportResistance } from "./indicator-engine";
 import type { ConfluenceFactor, ConfluenceResult, SignalActionV2 } from "./types";
 
+/**
+ * Indicators the signal builder already computed for the same bar series.
+ * All of these are pure functions of the closes/highs/lows/volumes arrays, so
+ * passing the computed values through lets the factor scorers reuse one pass
+ * instead of recomputing (the builder used to compute RSI up to 4x, RSI-inside-
+ * StochRSI included, and Bollinger/ATR/EMA several times per signal).
+ *
+ * Every field is optional-safe: callers that pass nothing keep the original
+ * standalone behaviour.
+ */
+export interface SharedIndicatorValues {
+  rsiVals: number[];
+  /** last(bollingerBands(...).percentB) */
+  bbPercentB: number;
+  /** last(bollingerBands(...).width) */
+  bbWidth: number;
+  /** mean of the last 50 valid widths (scoreVolatility's squeeze baseline) */
+  bbWidthAvg: number;
+  /** last(atr(...)) */
+  atrVal: number;
+  /** scoreVolatility's ATR average over the last 50 valid values */
+  atrAvg: number;
+  ema9: number;
+  ema21: number;
+  ema20: number;
+  ema50: number;
+}
+
 export function scoreTrend(
   closes: number[],
   adxResult: { adx: number[]; plusDI: number[]; minusDI: number[] },
+  shared?: SharedIndicatorValues,
 ): ConfluenceFactor {
-  const ema9 = last(ema(closes, 9));
-  const ema21 = last(ema(closes, 21));
-  const ema50 = last(ema(closes, 50));
+  const ema9 = shared ? shared.ema9 : last(ema(closes, 9));
+  const ema21 = shared ? shared.ema21 : last(ema(closes, 21));
+  const ema50 = shared ? shared.ema50 : last(ema(closes, 50));
   const price = closes[closes.length - 1];
   const adxVal = last(adxResult.adx);
   const plusDIVal = last(adxResult.plusDI);
@@ -67,9 +96,11 @@ export function scoreTrend(
   return { name: "TREND", score, weight: 0.30, detail, bullish: score > 50 };
 }
 
-export function scoreMomentum(closes: number[]): ConfluenceFactor {
-  const rsiVals = rsi(closes, 14);
-  const rsiValue = last(rsiVals);
+export function scoreMomentum(
+  closes: number[],
+  shared?: SharedIndicatorValues,
+): ConfluenceFactor {
+  const rsiValue = shared ? last(shared.rsiVals) : last(rsi(closes, 14));
 
   const { macd: macdLine, signal: signalLine, histogram } = macd(closes, 12, 26, 9);
   const macdHist = last(histogram);
@@ -81,8 +112,8 @@ export function scoreMomentum(closes: number[]): ConfluenceFactor {
 
   // Trend context: detect if we're in an uptrend or downtrend
   // Use 50-period EMA slope to determine trend direction
-  const ema50 = last(ema(closes, 50));
-  const ema20 = last(ema(closes, 20));
+  const ema50 = shared ? shared.ema50 : last(ema(closes, 50));
+  const ema20 = shared ? shared.ema20 : last(ema(closes, 20));
   const price = closes[closes.length - 1];
   const inUptrend = !isNaN(ema20) && !isNaN(ema50) && ema20 > ema50 && price > ema20;
   const inDowntrend = !isNaN(ema20) && !isNaN(ema50) && ema20 < ema50 && price < ema20;
@@ -186,29 +217,50 @@ export function scoreVolatility(
   closes: number[],
   highs: number[],
   lows: number[],
+  shared?: SharedIndicatorValues,
 ): ConfluenceFactor {
-  const bb = bollingerBands(closes, 20, 2);
-  const bbPercentB = last(bb.percentB);
-  const bbWidth = last(bb.width);
+  let bbPercentB: number;
+  let bbWidth: number;
+  let bbWidthAvg: number;
+  let atrVal: number;
+  let atrAvg: number;
+  let emaShort: number;
+  let emaLong: number;
 
-  const atrArr = atr(highs, lows, closes, 14);
-  const atrVal = last(atrArr);
+  if (shared) {
+    // Reuse the builder's single indicator pass (same values, same precision).
+    bbPercentB = shared.bbPercentB;
+    bbWidth = shared.bbWidth;
+    bbWidthAvg = shared.bbWidthAvg;
+    atrVal = shared.atrVal;
+    atrAvg = shared.atrAvg;
+    emaShort = shared.ema20;
+    emaLong = shared.ema50;
+  } else {
+    const bb = bollingerBands(closes, 20, 2);
+    bbPercentB = last(bb.percentB);
+    bbWidth = last(bb.width);
 
-  // Compute ATR average (SMA of ATR over last 50 bars)
-  const validAtr = atrArr.filter((v) => !isNaN(v));
-  const atrAvg = validAtr.length >= 50
-    ? validAtr.slice(-50).reduce((s, v) => s + v, 0) / Math.min(50, validAtr.length)
-    : validAtr.reduce((s, v) => s + v, 0) / (validAtr.length || 1);
+    const atrArr = atr(highs, lows, closes, 14);
+    atrVal = last(atrArr);
 
-  // BB width average for squeeze detection
-  const validBbWidth = bb.width.filter((v) => !isNaN(v));
-  const bbWidthAvg = validBbWidth.length > 0
-    ? validBbWidth.slice(-50).reduce((s, v) => s + v, 0) / Math.min(50, validBbWidth.length)
-    : 0;
+    // Compute ATR average (SMA of ATR over last 50 bars)
+    const validAtr = atrArr.filter((v) => !isNaN(v));
+    atrAvg = validAtr.length >= 50
+      ? validAtr.slice(-50).reduce((s, v) => s + v, 0) / Math.min(50, validAtr.length)
+      : validAtr.reduce((s, v) => s + v, 0) / (validAtr.length || 1);
+
+    // BB width average for squeeze detection
+    const validBbWidth = bb.width.filter((v) => !isNaN(v));
+    bbWidthAvg = validBbWidth.length > 0
+      ? validBbWidth.slice(-50).reduce((s, v) => s + v, 0) / Math.min(50, validBbWidth.length)
+      : 0;
+
+    emaShort = last(ema(closes, 20));
+    emaLong = last(ema(closes, 50));
+  }
 
   // Trend context for volatility interpretation
-  const emaShort = last(ema(closes, 20));
-  const emaLong = last(ema(closes, 50));
   const inTrend = !isNaN(emaShort) && !isNaN(emaLong) &&
     Math.abs(emaShort - emaLong) / emaLong > 0.01; // >1% separation
   const trendUp = inTrend && emaShort > emaLong;
@@ -305,10 +357,9 @@ export function scoreVolume(
   closes: number[],
   volumes: number[],
 ): ConfluenceFactor {
-  // Volume vs 20-period average
-  const volSma = sma(volumes, 20);
+  // Volume vs 20-period average (only the last SMA value is read).
   const currentVol = volumes[volumes.length - 1];
-  const avgVol = last(volSma);
+  const avgVol = smaTail(volumes, 20, 1)[0];
 
   // Volume trend: compare last 5-bar average vs previous 5-bar average
   const recentVol5 = volumes.slice(-5);
@@ -663,8 +714,9 @@ export function buildDimensions(
   btcTreasuries: { ticker: string; name: string }[] | undefined,
   purchaseHistory: BTCPurchaseHistory[] | undefined,
   momentumScore: number,
+  shared?: SharedIndicatorValues,
 ): { dimensions: SignalDimensions; details: SignalDimensionDetails } {
-  const rsiVals = rsi(closes, 14);
+  const rsiVals = shared ? shared.rsiVals : rsi(closes, 14);
   const rsiVal = last(rsiVals);
   const rsiLabel = !isNaN(rsiVal)
     ? (rsiVal < 30 ? "oversold" : rsiVal > 70 ? "overbought" : "neutral")

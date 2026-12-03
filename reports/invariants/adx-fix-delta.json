@@ -1,0 +1,141 @@
+{
+  "generatedAt": "2026-12-03T11:15:53.428Z",
+  "method": "Paired signals: same 120-bar synthetic klines + tradingType, adx() live vs patched. Patch = initialise plusDM/minusDM with 0 instead of NaN (seed becomes finite).",
+  "battery": {
+    "runs": 160,
+    "barCount": 120,
+    "tradingTypes": [
+      "scalping",
+      "intraday",
+      "swing",
+      "position"
+    ]
+  },
+  "actionChanges": 8,
+  "actionChangePct": 5,
+  "actionTransition": {
+    "WEAK_LONG -> HOLD": 6,
+    "HOLD -> WEAK_LONG": 1,
+    "HOLD -> WEAK_SHORT": 1
+  },
+  "regimeChanges": 8,
+  "regimeChangePct": 5,
+  "regimeTransition": {
+    "TRENDING_UP -> RANGING": 3,
+    "TRENDING_DOWN -> RANGING": 4,
+    "TRENDING_DOWN -> VOLATILE": 1
+  },
+  "confidence": {
+    "meanDelta": 0.19,
+    "minDelta": -35,
+    "maxDelta": 38,
+    "changedCount": 134
+  },
+  "confluence": {
+    "meanDelta": -0.15,
+    "minDelta": -7,
+    "maxDelta": 7
+  },
+  "trendFactorScore": {
+    "meanDelta": -0.43,
+    "minDelta": -15,
+    "maxDelta": 15,
+    "increased": 70,
+    "decreased": 76
+  },
+  "examples": [
+    {
+      "seed": 2,
+      "type": "swing",
+      "before": {
+        "action": "WEAK_LONG",
+        "regime": "TRENDING_DOWN",
+        "confluence": 57,
+        "confidence": 37,
+        "trend": 15
+      },
+      "after": {
+        "action": "HOLD",
+        "regime": "TRENDING_DOWN",
+        "confluence": 53,
+        "confidence": 33,
+        "trend": 5
+      }
+    },
+    {
+      "seed": 13,
+      "type": "intraday",
+      "before": {
+        "action": "WEAK_LONG",
+        "regime": "TRENDING_DOWN",
+        "confluence": 58,
+        "confidence": 38,
+        "trend": 15
+      },
+      "after": {
+        "action": "HOLD",
+        "regime": "TRENDING_DOWN",
+        "confluence": 54,
+        "confidence": 34,
+        "trend": 0
+      }
+    },
+    {
+      "seed": 20,
+      "type": "scalping",
+      "before": {
+        "action": "HOLD",
+        "regime": "TRENDING_DOWN",
+        "confluence": 72,
+        "confidence": 51,
+        "trend": 60
+      },
+      "after": {
+        "action": "WEAK_LONG",
+        "regime": "TRENDING_DOWN",
+        "confluence": 72,
+        "confidence": 75,
+        "trend": 63
+      }
+    },
+    {
+      "seed": 43,
+      "type": "position",
+      "before": {
+        "action": "HOLD",
+        "regime": "TRENDING_DOWN",
+        "confluence": 47,
+        "confidence": 33,
+        "trend": 15
+      },
+      "after": {
+        "action": "WEAK_SHORT",
+        "regime": "TRENDING_DOWN",
+        "confluence": 44,
+        "confidence": 71,
+        "trend": 8
+      }
+    },
+    {
+      "seed": 62,
+      "type": "swing",
+      "before": {
+        "action": "WEAK_LONG",
+        "regime": "TRENDING_DOWN",
+        "confluence": 55,
+        "confidence": 35,
+        "trend": 15
+      },
+      "after": {
+        "action": "HOLD",
+        "regime": "TRENDING_DOWN",
+        "confluence": 50,
+        "confidence": 30,
+        "trend": 0
+      }
+    }
+  ],
+  "status": "APPLIED",
+  "appliedOn": "2026-12-03",
+  "appliedIn": "TRNG-ADX-FIX (commit hash in docs/INVARIANTS.md §9)"
+}

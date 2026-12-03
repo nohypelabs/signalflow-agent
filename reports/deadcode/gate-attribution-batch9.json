@@ -1,0 +1,25 @@
+{
+  "log": ".ci/logs/deadcode-gate-final4.log",
+  "gatePassed": true,
+  "stages": [
+    "✔ typecheck (1796297274s)",
+    "✔ lint (1796297295s)",
+    "✔ tests (1796297300s)"
+  ],
+  "tsc": {
+    "total": 0,
+    "byArea": {},
+    "srcErrors": []
+  },
+  "lint": {
+    "errorCount": 0,
+    "problemLine": "✖ 42 problems (0 errors, 42 warnings)",
+    "srcErrorFiles": [],
+    "allErrorFiles": {}
+  },
+  "tests": {
+    "failingFiles": []
+  },
+  "deletedPathMentions": [],
+  "scopedVerdict": "SRC-CLEAN"
+}

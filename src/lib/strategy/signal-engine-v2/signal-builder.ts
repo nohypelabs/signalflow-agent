@@ -1,20 +1,24 @@
 // Extracted from signal-engine-v2.ts. Keep public behavior stable.
-import { ema, bollingerBands, atr, last, rsi, stochRSI } from "../indicators";
+import { emaTail, bollingerBandsTail, atr, last, rsi, stochRSILastValues } from "../indicators";
 import { type TradingType } from "../../types/trading-type";
 import type { NewsItem, ETFSummaryItem, MacroEvent, MarketSnapshot, BTCPurchaseHistory } from "../../sosovalue";
 import type { SoDEXKline, OrderBook } from "../../sodex-types";
 import type { SoDEXPerpsTicker } from "../../sodex-perps";
 import type { SoDEXTrade } from "../../types/trade";
-import { adx, normalizeKlines } from "./indicator-engine";
+import { adx } from "./indicator-engine";
 import { detectRegime } from "./regime-engine";
-import { scoreTrend, scoreMomentum, scoreVolatility, scoreVolume, scoreStructure, calculateConfluence, classifySignal, applyCoverageGuardrail, passesFilter, buildDimensions } from "./score-engine";
+import { scoreTrend, scoreMomentum, scoreVolatility, scoreVolume, scoreStructure, calculateConfluence, classifySignal, applyCoverageGuardrail, passesFilter, buildDimensions, type SharedIndicatorValues } from "./score-engine";
 import { calculateTPSL } from "./execution-plan-builder";
 import { calibrateSignalQuality, classifyTradeSetup } from "./lesson-engine";
 import type { ConfluenceFactor, MarketRegime, SignalV2 } from "./types";
 import type { TradingTypeProfiles } from "../config";
 import { getEffectiveWeights } from "../thinking-framework";
 import { analyzeTradeFlow, analyzeDepth, analyzeFunding } from "../order-flow-engine";
-import { analyzeSMC } from "../smc-engine";
+import { analyzeSMC, parseKlines } from "../smc-engine";
+
+// Monotonic suffix so two signals generated in the same millisecond (e.g. the
+// same pair on two timeframes) cannot share an id.
+let signalSequence = 0;
 
 export function generateSignalV2(input: {
   pair: string;
@@ -43,11 +47,14 @@ export function generateSignalV2(input: {
   if (klines.length < 60) return null;
 
   // ── Normalize ──────────────────────────────────────────
-  const nk = normalizeKlines(klines);
-  const closes = nk.map((k) => k.close);
-  const highs = nk.map((k) => k.high);
-  const lows = nk.map((k) => k.low);
-  const volumes = nk.map((k) => k.volume);
+  // One parse pass over the raw SoDEX string fields; the same parsed arrays are
+  // shared with the SMC engine below (which used to re-parse the klines 11
+  // times per call). Indicator outputs are unchanged: parseFloat of the same
+  // fields feeding the same computations.
+  const parsed = parseKlines(klines);
+  const { highs, lows, closes } = parsed;
+  const volumes = new Array<number>(klines.length);
+  for (let i = 0; i < klines.length; i++) volumes[i] = parseFloat(klines[i].v);
 
   const price = closes[closes.length - 1];
   const change24h = closes.length >= 24
@@ -56,15 +63,18 @@ export function generateSignalV2(input: {
       ? ((price - closes[closes.length - 2]) / closes[closes.length - 2]) * 100
       : 0;
 
-  // ── Compute all indicators ─────────────────────────────
-  const ema20 = last(ema(closes, 20));
-  const ema50 = last(ema(closes, 50));
-  const ema200 = closes.length >= 200 ? last(ema(closes, 200)) : ema50; // fallback if <200 bars
+  // ── Compute all indicators (exactly once, then shared) ─────────────────
+  // EMA tail values: same arithmetic sequence as ema(), no full-array allocation.
+  const ema9Tail = emaTail(closes, 9, 2);
+  const ema21Tail = emaTail(closes, 21, 2);
+  const ema20 = emaTail(closes, 20, 1)[0];
+  const ema50 = emaTail(closes, 50, 1)[0];
+  const ema200 = closes.length >= 200 ? emaTail(closes, 200, 1)[0] : ema50; // fallback if <200 bars
   const adxResult = adx(highs, lows, closes, 14);
   const adxVal = last(adxResult.adx);
 
-  const bb = bollingerBands(closes, 20, 2);
-  const bbWidth = last(bb.width);
+  const bbTail = bollingerBandsTail(closes, 20, 2, 50);
+  const bbWidth = bbTail.width;
 
   const atrArr = atr(highs, lows, closes, 14);
   const atrVal = last(atrArr);
@@ -78,9 +88,26 @@ export function generateSignalV2(input: {
   // ── RSI & Stoch RSI ───────────────────────────────────
   const rsiVals = rsi(closes, 14);
   const rsiValue = last(rsiVals);
-  const stochRSIResult = stochRSI(closes, 14, 14, 3, 3);
-  const stochK = last(stochRSIResult.k);
-  const stochD = last(stochRSIResult.d);
+  // StochRSI reuses the RSI pass above and computes only the four values the
+  // signal actually reads (last/previous K and D), not the full smoothed arrays.
+  const stoch = stochRSILastValues(closes, 14, 14, 3, 3, rsiVals);
+  const stochK = stoch.k;
+  const stochD = stoch.d;
+
+  // Indicators already computed for this bar series, reused by the factor
+  // scorers (they used to recompute RSI/BB/ATR/EMA independently).
+  const sharedIndicators: SharedIndicatorValues = {
+    rsiVals,
+    bbPercentB: bbTail.percentB,
+    bbWidth,
+    bbWidthAvg: bbTail.widthAvg,
+    atrVal,
+    atrAvg,
+    ema9: ema9Tail[1],
+    ema21: ema21Tail[1],
+    ema20,
+    ema50,
+  };
 
   // Daily price change detection (for overbought/oversold after big moves)
   const priceChange24h = closes.length >= 24
@@ -103,9 +130,9 @@ export function generateSignalV2(input: {
   );
 
   // ── LAYER 2: Score all 5 factors ───────────────────────
-  const trendFactor = scoreTrend(closes, adxResult);
-  const momentumFactor = scoreMomentum(closes);
-  const volatilityFactor = scoreVolatility(closes, highs, lows);
+  const trendFactor = scoreTrend(closes, adxResult, sharedIndicators);
+  const momentumFactor = scoreMomentum(closes, sharedIndicators);
+  const volatilityFactor = scoreVolatility(closes, highs, lows, sharedIndicators);
   const volumeFactor = scoreVolume(closes, volumes);
   const structureFactor = scoreStructure(closes, highs, lows);
 
@@ -147,18 +174,18 @@ export function generateSignalV2(input: {
   }
 
   // ── MA Cross Detection ──────────────────────────────────
-  const ema9 = last(ema(closes, 9));
-  const ema21 = last(ema(closes, 21));
-  const prevEma9 = closes.length > 10 ? ema(closes, 9)[closes.length - 2] : NaN;
-  const prevEma21 = closes.length > 22 ? ema(closes, 21)[closes.length - 2] : NaN;
+  const ema9 = ema9Tail[1];
+  const ema21 = ema21Tail[1];
+  const prevEma9 = closes.length > 10 ? ema9Tail[0] : NaN;
+  const prevEma21 = closes.length > 22 ? ema21Tail[0] : NaN;
   const bullishMACross = !isNaN(ema9) && !isNaN(ema21) && !isNaN(prevEma9) && !isNaN(prevEma21)
     && prevEma9 <= prevEma21 && ema9 > ema21;
   const bearishMACross = !isNaN(ema9) && !isNaN(ema21) && !isNaN(prevEma9) && !isNaN(prevEma21)
     && prevEma9 >= prevEma21 && ema9 < ema21;
 
   // Stoch RSI cross detection
-  const prevStochK = stochRSIResult.k.length > 2 ? stochRSIResult.k[stochRSIResult.k.length - 2] : NaN;
-  const prevStochD = stochRSIResult.d.length > 2 ? stochRSIResult.d[stochRSIResult.d.length - 2] : NaN;
+  const prevStochK = stoch.prevK;
+  const prevStochD = stoch.prevD;
   const stochBullishCross = !isNaN(stochK) && !isNaN(stochD) && !isNaN(prevStochK) && !isNaN(prevStochD)
     && prevStochK <= prevStochD && stochK > stochD;
   const stochBearishCross = !isNaN(stochK) && !isNaN(stochD) && !isNaN(prevStochK) && !isNaN(prevStochD)
@@ -284,7 +311,7 @@ export function generateSignalV2(input: {
   }
 
   // ── v3: SMC Analysis (Smart Money Concepts — OB, FVG, BOS, Sniper Entry) ──
-  const smc = analyzeSMC(klines);
+  const smc = analyzeSMC(klines, parsed);
   if (smc.orderBlocks.length > 0 || smc.fairValueGaps.length > 0 || smc.breaksOfStructure.length > 0) {
     factors.push({
       name: "SMC_STRUCTURE",
@@ -374,6 +401,7 @@ export function generateSignalV2(input: {
   const { dimensions, details: dimensionDetails } = buildDimensions(
     closes, snapshot, news, input.etfSummary, input.macroEvents,
     input.btcTreasuries, input.purchaseHistory, momentumFactor.score,
+    sharedIndicators,
   );
 
   // ── Build reasoning string ─────────────────────────────
@@ -433,7 +461,7 @@ export function generateSignalV2(input: {
 
   // ── Assemble result ────────────────────────────────────
   return {
-    id: `v2-${base.toLowerCase()}-${Date.now()}`,
+    id: `v2-${base.toLowerCase()}-${Date.now()}-${++signalSequence}`,
     pair,
     action,
     confidence,

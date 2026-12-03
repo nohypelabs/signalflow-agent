@@ -1,0 +1,40 @@
+{
+  "log": ".ci/logs/deadcode-gate-batch1.log",
+  "gatePassed": false,
+  "stages": [
+    "✖ typecheck failed (exit 2, 1796296128s)",
+    "✖ lint failed (exit 1, 1796296155s)",
+    "✖ tests failed (exit 1, 1796296158s)"
+  ],
+  "tsc": {
+    "total": 5,
+    "byArea": {
+      "scripts/": 1,
+      "tests/": 4
+    },
+    "srcErrors": []
+  },
+  "lint": {
+    "errorCount": 24,
+    "problemLine": "✖ 101 problems (24 errors, 77 warnings)",
+    "srcErrorFiles": [],
+    "allErrorFiles": {
+      "reports/invariants/probe1.ts": 1,
+      "reports/invariants/probe2.ts": 4,
+      "reports/invariants/probe3.ts": 7,
+      "reports/invariants/probe5.ts": 1,
+      "reports/invariants/probe6.ts": 2,
+      "reports/invariants/probe7.ts": 7,
+      "scripts/e2e/mock-upstream.cjs": 1,
+      "tests/invariants/paper-trading.test.ts": 1
+    }
+  },
+  "tests": {
+    "failingFiles": [
+      "tests/regression/routes-correlation-orderbook.test.ts",
+      "tests/regression/routes-fallback.test.ts"
+    ]
+  },
+  "deletedPathMentions": [],
+  "scopedVerdict": "SRC-CLEAN"
+}

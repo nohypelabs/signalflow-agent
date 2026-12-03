@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-12-03T11:20:47.616Z",
+  "method": "fast-check elevated runs; counterexamples shrunk by fast-check",
+  "results": [
+    {
+      "property": "guardrail is identity on classifySignal outputs",
+      "numRuns": 20000,
+      "result": "PASS",
+      "ms": 449
+    },
+    {
+      "property": "confluence identity round(sum(score*weight))",
+      "numRuns": 20000,
+      "result": "PASS",
+      "ms": 358
+    },
+    {
+      "property": "HOLD always passes passesFilter",
+      "numRuns": 20000,
+      "result": "PASS",
+      "ms": 363
+    },
+    {
+      "property": "rsi finite inputs stay in [0,100]",
+      "numRuns": 20000,
+      "result": "PASS",
+      "ms": 499
+    },
+    {
+      "property": "sma tail equals window mean",
+      "numRuns": 20000,
+      "result": "PASS",
+      "ms": 185
+    },
+    {
+      "property": "ema recurrence",
+      "numRuns": 20000,
+      "result": "PASS",
+      "ms": 149
+    },
+    {
+      "property": "TP/SL ordering for positive ATR",
+      "numRuns": 20000,
+      "result": "PASS",
+      "ms": 105
+    },
+    {
+      "property": "REFUTED: confluence is always in [0,100] (engine weight set)",
+      "numRuns": 20000,
+      "result": "COUNTEREXAMPLE",
+      "counterexample": "[[99,99,40,98,100,74,37,0]]",
+      "ms": 6
+    },
+    {
+      "property": "REFUTED: factor weights sum to 1",
+      "numRuns": 20000,
+      "result": "COUNTEREXAMPLE",
+      "counterexample": "[[{\"name\":\"TREND\",\"score\":0,\"weight\":0,\"detail\":\"0\",\"bullish\":false}]]",
+      "ms": 2
+    },
+    {
+      "property": "REFUTED: position-type R:R lies in documented [3,5]",
+      "numRuns": 20000,
+      "result": "COUNTEREXAMPLE",
+      "counterexample": "[0.01,0.0001,\"STRONG_LONG\"]",
+      "ms": 1
+    },
+    {
+      "property": "REFUTED: classifySignal output always passes passesFilter",
+      "numRuns": 20000,
+      "result": "COUNTEREXAMPLE",
+      "counterexample": "[[{\"name\":\"TREND\",\"score\":0,\"weight\":0,\"detail\":\"0\",\"bullish\":false},{\"name\":\"TREND\",\"score\":0,\"weight\":0,\"detail\":\"1\",\"bullish\":false}]]",
+      "ms": 1
+    }
+  ]
+}

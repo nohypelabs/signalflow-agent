@@ -1,0 +1,16 @@
+{
+  "id": "FACTOR-1",
+  "severity": "low",
+  "title": "RSI/STOCH_RSI factor.bullish contradicts the documented 'true if score > 50' contract",
+  "contract": "signal-engine-v2/types.ts: `bullish: boolean; // true if score > 50 (net bullish)`",
+  "counterexample": [
+    {
+      "name": "STOCH_RSI",
+      "score": 59,
+      "bullish": false,
+      "documentedExpectation": true
+    }
+  ],
+  "cause": "RSI factor sets bullish = (rsiValue < 50) and STOCH_RSI sets bullish = (stochK < 50) while their scores use different (inverted/neutral-zone) mappings",
+  "fixRisk": "low — flag is display-only today (lesson engine uses score, not flag)"
+}

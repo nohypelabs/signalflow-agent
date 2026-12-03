@@ -1,0 +1,29 @@
+{
+  "id": "CLASS-2",
+  "severity": "low (design: conflict gate)",
+  "title": "classification is not monotone in factor scores: +2 on one factor downgrades SHORT to WEAK_SHORT",
+  "before": {
+    "factorScores": [
+      64,
+      33,
+      30,
+      30,
+      30
+    ],
+    "confluence": 41,
+    "action": "SHORT"
+  },
+  "after": {
+    "factorScores": [
+      66,
+      33,
+      30,
+      30,
+      30
+    ],
+    "confluence": 42,
+    "action": "WEAK_SHORT"
+  },
+  "cause": "crossing 65 creates strongBullish>0 while strongBearish>0, enabling hasConflict and blocking the SHORT branch",
+  "fixRisk": "design behaviour — Lead decided not to fix"
+}

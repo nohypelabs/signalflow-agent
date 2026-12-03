@@ -1,0 +1,4502 @@
+{
+  "generatedAt": "2026-12-03T11:29:42.165Z",
+  "tool": "scripts/deadcode-final-check.mjs",
+  "baseline": {
+    "src_ts_files": 310,
+    "src_ts_lines": 48509
+  },
+  "deleted": {
+    "files": 93,
+    "lines": 19059,
+    "pct_of_baseline": 39.29,
+    "batches": [
+      {
+        "batch": 1,
+        "files": 15,
+        "lines": 7951,
+        "backupDir": ".ci/deadcode-backup/2026-12-03T11-08-35-302Z"
+      },
+      {
+        "batch": 2,
+        "files": 15,
+        "lines": 3799,
+        "backupDir": ".ci/deadcode-backup/2026-12-03T11-13-04-822Z"
+      },
+      {
+        "batch": 3,
+        "files": 15,
+        "lines": 2499,
+        "backupDir": ".ci/deadcode-backup/2026-12-03T11-13-56-626Z"
+      },
+      {
+        "batch": 4,
+        "files": 15,
+        "lines": 1571,
+        "backupDir": ".ci/deadcode-backup/2026-12-03T11-14-19-879Z"
+      },
+      {
+        "batch": 5,
+        "files": 15,
+        "lines": 1931,
+        "backupDir": ".ci/deadcode-backup/2026-12-03T11-14-45-030Z"
+      },
+      {
+        "batch": 6,
+        "files": 15,
+        "lines": 958,
+        "backupDir": ".ci/deadcode-backup/2026-12-03T11-15-23-191Z"
+      },
+      {
+        "batch": 7,
+        "files": 1,
+        "lines": 32,
+        "backupDir": ".ci/deadcode-backup/2026-12-03T11-19-19-507Z"
+      },
+      {
+        "batch": 8,
+        "files": 1,
+        "lines": 298,
+        "backupDir": ".ci/deadcode-backup/2026-12-03T11-24-35-085Z"
+      },
+      {
+        "batch": 9,
+        "files": 1,
+        "lines": 20,
+        "backupDir": ".ci/deadcode-backup/2026-12-03T11-27-43-441Z"
+      }
+    ],
+    "stillPresentOnDisk": []
+  },
+  "currentSrc": {
+    "files": 217,
+    "lines": 29816,
+    "deltaFiles": 93,
+    "deltaLines": 18693
+  },
+  "repoWideGrep": {
+    "method": "For each deleted module: exact 'Name.tsx' filename literal OR 'components/dir/Name' source-relative path, word-bounded, scanned over all repo text files excluding node_modules/.next/.git/.ci backup copies. Hits classified as RUNTIME IMPORT (import/export/require/dynamic-import line), MENTION (comments/string lists/tests asserting absence), CONFIG (config/public file), or DOC (*.md, docs/, reports/, .hermes/).",
+    "runtimeImportHits": [],
+    "mentionHits": [
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 483,
+        "needle": "DocsPage.tsx",
+        "deleted": "src/components/DocsPage.tsx",
+        "lineText": "'src/components/DocsPage.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 475,
+        "needle": "StrategyConfig.tsx",
+        "deleted": "src/components/StrategyConfig.tsx",
+        "lineText": "'src/components/StrategyConfig.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 480,
+        "needle": "PortfolioPage.tsx",
+        "deleted": "src/components/PortfolioPage.tsx",
+        "lineText": "'src/components/PortfolioPage.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 471,
+        "needle": "TradingPageContent.tsx",
+        "deleted": "src/components/TradingPageContent.tsx",
+        "lineText": "'src/components/TradingPageContent.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 473,
+        "needle": "PortfolioChart.tsx",
+        "deleted": "src/components/PortfolioChart.tsx",
+        "lineText": "'src/components/PortfolioChart.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 474,
+        "needle": "KPICards.tsx",
+        "deleted": "src/components/KPICards.tsx",
+        "lineText": "'src/components/KPICards.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 476,
+        "needle": "StrategySelectionModal.tsx",
+        "deleted": "src/components/StrategySelectionModal.tsx",
+        "lineText": "'src/components/StrategySelectionModal.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 491,
+        "needle": "FlowBackground.tsx",
+        "deleted": "src/components/layout/FlowBackground.tsx",
+        "lineText": "'src/components/layout/FlowBackground.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 478,
+        "needle": "OrderForm.tsx",
+        "deleted": "src/components/OrderForm.tsx",
+        "lineText": "'src/components/OrderForm.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 479,
+        "needle": "FuturesFundingPanel.tsx",
+        "deleted": "src/components/FuturesFundingPanel.tsx",
+        "lineText": "'src/components/FuturesFundingPanel.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 481,
+        "needle": "PaperTradingStats.tsx",
+        "deleted": "src/components/PaperTradingStats.tsx",
+        "lineText": "'src/components/PaperTradingStats.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 486,
+        "needle": "JournalPage.tsx",
+        "deleted": "src/components/JournalPage.tsx",
+        "lineText": "'src/components/JournalPage.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 477,
+        "needle": "TraderTypeModal.tsx",
+        "deleted": "src/components/TraderTypeModal.tsx",
+        "lineText": "'src/components/TraderTypeModal.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 472,
+        "needle": "OrderbookDepth.tsx",
+        "deleted": "src/components/OrderbookDepth.tsx",
+        "lineText": "'src/components/OrderbookDepth.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 482,
+        "needle": "PriceHeatmap.tsx",
+        "deleted": "src/components/PriceHeatmap.tsx",
+        "lineText": "'src/components/PriceHeatmap.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 484,
+        "needle": "JournalEditor.tsx",
+        "deleted": "src/components/JournalEditor.tsx",
+        "lineText": "'src/components/JournalEditor.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 485,
+        "needle": "JournalEntryCard.tsx",
+        "deleted": "src/components/JournalEntryCard.tsx",
+        "lineText": "'src/components/JournalEntryCard.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 488,
+        "needle": "useWallet.ts",
+        "deleted": "src/lib/hooks/useWallet.ts",
+        "lineText": "'src/lib/hooks/useWallet.ts',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 489,
+        "needle": "useWalletAutoReconnect.ts",
+        "deleted": "src/lib/hooks/useWalletAutoReconnect.ts",
+        "lineText": "'src/lib/hooks/useWalletAutoReconnect.ts',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 490,
+        "needle": "useDashboardMetrics.ts",
+        "deleted": "src/lib/hooks/useDashboardMetrics.ts",
+        "lineText": "'src/lib/hooks/useDashboardMetrics.ts',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 492,
+        "needle": "MobileBottomNav.tsx",
+        "deleted": "src/components/layout/MobileBottomNav.tsx",
+        "lineText": "'src/components/layout/MobileBottomNav.tsx',",
+        "runtimeImport": false
+      },
+      {
+        "file": "tests/regression/live-source-invariants.test.ts",
+        "line": 493,
+        "needle": "DashboardIntroGate.tsx",
+        "deleted": "src/components/layout/DashboardIntroGate.tsx",
+        "lineText": "'src/components/layout/DashboardIntroGate.tsx',",
+        "runtimeImport": false
+      }
+    ],
+    "docHits": [
+      {
+        "file": ".hermes/plans/trading-layout-fix.md",
+        "line": 11,
+        "needle": "TradingPageContent.tsx",
+        "deleted": "src/components/TradingPageContent.tsx",
+        "lineText": "File to modify: src/components/TradingPageContent.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": ".hermes/plans/trading-layout-fix.md",
+        "line": 12,
+        "needle": "OrderForm.tsx",
+        "deleted": "src/components/OrderForm.tsx",
+        "lineText": "Related components: src/components/TradingChart.tsx, src/components/OrderbookDepth.tsx, src/components/OrderForm.tsx, src/components/RecentTrades.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": ".hermes/plans/trading-layout-fix.md",
+        "line": 12,
+        "needle": "OrderbookDepth.tsx",
+        "deleted": "src/components/OrderbookDepth.tsx",
+        "lineText": "Related components: src/components/TradingChart.tsx, src/components/OrderbookDepth.tsx, src/components/OrderForm.tsx, src/components/RecentTrades.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": ".hermes/plans/trading-layout-fix.md",
+        "line": 12,
+        "needle": "RecentTrades.tsx",
+        "deleted": "src/components/RecentTrades.tsx",
+        "lineText": "Related components: src/components/TradingChart.tsx, src/components/OrderbookDepth.tsx, src/components/OrderForm.tsx, src/components/RecentTrades.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "AGENDA-GENERATE-SIGNAL-MODAL.md",
+        "line": 110,
+        "needle": "StrategySelectionModal.tsx",
+        "deleted": "src/components/StrategySelectionModal.tsx",
+        "lineText": "- `src/components/StrategySelectionModal.tsx` (baru)",
+        "runtimeImport": false
+      },
+      {
+        "file": "AGENDA-GENERATE-SIGNAL-MODAL.md",
+        "line": 166,
+        "needle": "AISignalGenerator.tsx",
+        "deleted": "src/components/AISignalGenerator.tsx",
+        "lineText": "- Update `AISignalGenerator.tsx` agar juga support modal ini (atau reuse).",
+        "runtimeImport": false
+      },
+      {
+        "file": "AGENTS.md",
+        "line": 14,
+        "needle": "TradingPageContent.tsx",
+        "deleted": "src/components/TradingPageContent.tsx",
+        "lineText": "Use TypeScript and existing 2-space indentation. Components, providers, and route files follow PascalCase exports where appropriate (`TradingPageContent.tsx`, `",
+        "runtimeImport": false
+      },
+      {
+        "file": "AGENTS.md",
+        "line": 14,
+        "needle": "SignalFlowRail.tsx",
+        "deleted": "src/components/dashboard/SignalFlowRail.tsx",
+        "lineText": "Use TypeScript and existing 2-space indentation. Components, providers, and route files follow PascalCase exports where appropriate (`TradingPageContent.tsx`, `",
+        "runtimeImport": false
+      },
+      {
+        "file": "AUDIT_REPORT.md",
+        "line": 89,
+        "needle": "DocsPage.tsx",
+        "deleted": "src/components/DocsPage.tsx",
+        "lineText": "Location: `src/components/DocsPage.tsx`, `src/components/TradingChart.tsx`, `src/components/PortfolioPage.tsx`, `src/components/PerformancePage.tsx`",
+        "runtimeImport": false
+      },
+      {
+        "file": "AUDIT_REPORT.md",
+        "line": 89,
+        "needle": "PortfolioPage.tsx",
+        "deleted": "src/components/PortfolioPage.tsx",
+        "lineText": "Location: `src/components/DocsPage.tsx`, `src/components/TradingChart.tsx`, `src/components/PortfolioPage.tsx`, `src/components/PerformancePage.tsx`",
+        "runtimeImport": false
+      },
+      {
+        "file": "AUDIT_REPORT.md",
+        "line": 99,
+        "needle": "CorrelationMatrix.tsx",
+        "deleted": "src/components/CorrelationMatrix.tsx",
+        "lineText": "Location: lint output for `src/app/api/correlation/route.ts:57`, `src/components/CorrelationMatrix.tsx:6`, `src/components/DynamicTitle.tsx:5`, `src/components/",
+        "runtimeImport": false
+      },
+      {
+        "file": "CLAUDE.md",
+        "line": 184,
+        "needle": "DocsPage.tsx",
+        "deleted": "src/components/DocsPage.tsx",
+        "lineText": "| `/docs` | `DocsPage.tsx` | In-app documentation |",
+        "runtimeImport": false
+      },
+      {
+        "file": "CLAUDE.md",
+        "line": 181,
+        "needle": "StrategyConfig.tsx",
+        "deleted": "src/components/StrategyConfig.tsx",
+        "lineText": "| `/strategy-config` | `StrategyConfig.tsx` | Per-type weight profiles |",
+        "runtimeImport": false
+      },
+      {
+        "file": "CLAUDE.md",
+        "line": 177,
+        "needle": "PortfolioPage.tsx",
+        "deleted": "src/components/PortfolioPage.tsx",
+        "lineText": "| `/portfolio` | `PortfolioPage.tsx` | Paper futures PnL + positions |",
+        "runtimeImport": false
+      },
+      {
+        "file": "CLAUDE.md",
+        "line": 176,
+        "needle": "TradingPageContent.tsx",
+        "deleted": "src/components/TradingPageContent.tsx",
+        "lineText": "| `/trading` | `TradingPageContent.tsx` | Trade form + chart + orders |",
+        "runtimeImport": false
+      },
+      {
+        "file": "CLAUDE.md",
+        "line": 122,
+        "needle": "TraderTypeModal.tsx",
+        "deleted": "src/components/TraderTypeModal.tsx",
+        "lineText": "- Onboarding modal (`TraderTypeModal.tsx`) on first visit to /signals",
+        "runtimeImport": false
+      },
+      {
+        "file": "FIX-CACHE-STALE-DATA.md",
+        "line": 31,
+        "needle": "TradeForm.tsx",
+        "deleted": "src/components/TradeForm.tsx",
+        "lineText": "- `src/components/TradeForm.tsx` — `cache: \"no-store\"` on balance fetch",
+        "runtimeImport": false
+      },
+      {
+        "file": "FIX-CACHE-STALE-DATA.md",
+        "line": 32,
+        "needle": "WalletDropdown.tsx",
+        "deleted": "src/components/layout/WalletDropdown.tsx",
+        "lineText": "- `src/components/layout/WalletDropdown.tsx` — `cache: \"no-store\"` on both balance fetches",
+        "runtimeImport": false
+      },
+      {
+        "file": "FIX-CACHE-STALE-DATA.md",
+        "line": 35,
+        "needle": "SignalList.tsx",
+        "deleted": "src/components/SignalList.tsx",
+        "lineText": "- `src/components/SignalList.tsx` — Removed mock fallback, shows \"Loading signals...\" when empty",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 166,
+        "needle": "StrategyConfig.tsx",
+        "deleted": "src/components/StrategyConfig.tsx",
+        "lineText": "| `StrategyConfig.tsx` | Modified — modal position |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 300,
+        "needle": "TradingPageContent.tsx",
+        "deleted": "src/components/TradingPageContent.tsx",
+        "lineText": "| `TradingPageContent.tsx` | Fix PnL: use signal price as fallback, reject when no price, move modal slightly above center |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 297,
+        "needle": "TradeForm.tsx",
+        "deleted": "src/components/TradeForm.tsx",
+        "lineText": "| `TradeForm.tsx` | Added Live/Paper mode switcher, paper balance display, paper trade execution |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 192,
+        "needle": "AlertPanel.tsx",
+        "deleted": "src/components/AlertPanel.tsx",
+        "lineText": "| `src/components/AlertPanel.tsx` | Created — Alert list + create form |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 217,
+        "needle": "JournalPage.tsx",
+        "deleted": "src/components/JournalPage.tsx",
+        "lineText": "| `src/components/JournalPage.tsx` | Created — Full journal page with stats bar, filters, search |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 106,
+        "needle": "SignalHistoryPanel.tsx",
+        "deleted": "src/components/SignalHistoryPanel.tsx",
+        "lineText": "- `SignalHistoryPanel.tsx` — compact 300px signal list with stats + filters",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 105,
+        "needle": "PriceHeatmap.tsx",
+        "deleted": "src/components/PriceHeatmap.tsx",
+        "lineText": "- `PriceHeatmap.tsx` — treemap with marketcap-based sizing, volume fallback",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 215,
+        "needle": "JournalEditor.tsx",
+        "deleted": "src/components/JournalEditor.tsx",
+        "lineText": "| `src/components/JournalEditor.tsx` | Created — Entry form with pair, side, prices, P&L, mood, tags, notes, lesson |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 216,
+        "needle": "JournalEntryCard.tsx",
+        "deleted": "src/components/JournalEntryCard.tsx",
+        "lineText": "| `src/components/JournalEntryCard.tsx` | Created — Expandable entry card with delete confirmation |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 214,
+        "needle": "useJournal.ts",
+        "deleted": "src/lib/hooks/useJournal.ts",
+        "lineText": "| `src/lib/hooks/useJournal.ts` | Created — localStorage CRUD, search, filter by tag/mood/pair |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 158,
+        "needle": "ScreenerTable.tsx",
+        "deleted": "src/components/ScreenerTable.tsx",
+        "lineText": "| `ScreenerTable.tsx` | Modified — simplified to 3-column layout, design tokens |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 159,
+        "needle": "CorrelationMatrix.tsx",
+        "deleted": "src/components/CorrelationMatrix.tsx",
+        "lineText": "| `CorrelationMatrix.tsx` | Modified — Lucide icons, design tokens, text size/contrast |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 241,
+        "needle": "AnalyticsDashboard.tsx",
+        "deleted": "src/components/AnalyticsDashboard.tsx",
+        "lineText": "| `src/components/AnalyticsDashboard.tsx` | Created — Main analytics page component |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 238,
+        "needle": "EquityCurve.tsx",
+        "deleted": "src/components/EquityCurve.tsx",
+        "lineText": "| `src/components/EquityCurve.tsx` | Created — SVG equity curve with benchmark overlay + hover tooltips |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 240,
+        "needle": "RiskMetrics.tsx",
+        "deleted": "src/components/RiskMetrics.tsx",
+        "lineText": "| `src/components/RiskMetrics.tsx` | Created — Risk metrics grid (8 KPIs + streak + win rate bar + per-type/per-pair) |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 239,
+        "needle": "DrawdownChart.tsx",
+        "deleted": "src/components/DrawdownChart.tsx",
+        "lineText": "| `src/components/DrawdownChart.tsx` | Created — SVG drawdown visualization |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 107,
+        "needle": "MarketOverviewPage.tsx",
+        "deleted": "src/components/MarketOverviewPage.tsx",
+        "lineText": "- `MarketOverviewPage.tsx` — tabbed wrapper (later removed, kept for reference)",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 237,
+        "needle": "analytics.ts",
+        "deleted": "src/lib/utils/analytics.ts",
+        "lineText": "| `src/lib/utils/analytics.ts` | Created — 12 pure analytics functions |",
+        "runtimeImport": false
+      },
+      {
+        "file": "PROGRESS.md",
+        "line": 213,
+        "needle": "journal.ts",
+        "deleted": "src/lib/types/journal.ts",
+        "lineText": "| `src/lib/types/journal.ts` | Created — Journal types, mood config, suggested tags |",
+        "runtimeImport": false
+      },
+      {
+        "file": "README.md",
+        "line": 363,
+        "needle": "StrategyConfig.tsx",
+        "deleted": "src/components/StrategyConfig.tsx",
+        "lineText": "│   ├── StrategyConfig.tsx       # Per-type weight profiles",
+        "runtimeImport": false
+      },
+      {
+        "file": "README.md",
+        "line": 362,
+        "needle": "PortfolioPage.tsx",
+        "deleted": "src/components/PortfolioPage.tsx",
+        "lineText": "│   ├── PortfolioPage.tsx        # Paper futures PnL page",
+        "runtimeImport": false
+      },
+      {
+        "file": "README.md",
+        "line": 367,
+        "needle": "NewsSentimentDashboard.tsx",
+        "deleted": "src/components/NewsSentimentDashboard.tsx",
+        "lineText": "│   ├── NewsSentimentDashboard.tsx # News sentiment analysis",
+        "runtimeImport": false
+      },
+      {
+        "file": "README.md",
+        "line": 359,
+        "needle": "OrderForm.tsx",
+        "deleted": "src/components/OrderForm.tsx",
+        "lineText": "│   ├── OrderForm.tsx            # Type-aware order form",
+        "runtimeImport": false
+      },
+      {
+        "file": "README.md",
+        "line": 361,
+        "needle": "PaperTradingStats.tsx",
+        "deleted": "src/components/PaperTradingStats.tsx",
+        "lineText": "│   ├── PaperTradingStats.tsx    # Per-type paper trading stats",
+        "runtimeImport": false
+      },
+      {
+        "file": "README.md",
+        "line": 357,
+        "needle": "TraderTypeModal.tsx",
+        "deleted": "src/components/TraderTypeModal.tsx",
+        "lineText": "│   ├── TraderTypeModal.tsx      # Trading style onboarding modal",
+        "runtimeImport": false
+      },
+      {
+        "file": "README.md",
+        "line": 358,
+        "needle": "TypeSwitcher.tsx",
+        "deleted": "src/components/TypeSwitcher.tsx",
+        "lineText": "│   ├── TypeSwitcher.tsx         # Type dropdown switcher",
+        "runtimeImport": false
+      },
+      {
+        "file": "README.md",
+        "line": 366,
+        "needle": "MacroCalendar.tsx",
+        "deleted": "src/components/MacroCalendar.tsx",
+        "lineText": "│   ├── MacroCalendar.tsx        # Macro events calendar",
+        "runtimeImport": false
+      },
+      {
+        "file": "README.md",
+        "line": 365,
+        "needle": "ETFFlowChart.tsx",
+        "deleted": "src/components/ETFFlowChart.tsx",
+        "lineText": "│   ├── ETFFlowChart.tsx         # ETF flow visualization",
+        "runtimeImport": false
+      },
+      {
+        "file": "README.md",
+        "line": 388,
+        "needle": "eip712.ts",
+        "deleted": "src/lib/eip712.ts",
+        "lineText": "│   ├── eip712.ts                # EIP-712 typed data signing",
+        "runtimeImport": false
+      },
+      {
+        "file": "REMAKE-KPICARDS.md",
+        "line": 38,
+        "needle": "useDashboardMetrics.ts",
+        "deleted": "src/lib/hooks/useDashboardMetrics.ts",
+        "lineText": "- lib/hooks/useDashboardMetrics.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "REMAKE-KPICARDS.md",
+        "line": 37,
+        "needle": "dashboard-metrics.ts",
+        "deleted": "src/lib/api/dashboard-metrics.ts",
+        "lineText": "- lib/api/dashboard-metrics.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "docs/INVARIANTS.md",
+        "line": 338,
+        "needle": "accuracy-tracker.ts",
+        "deleted": "src/lib/strategy/accuracy-tracker.ts",
+        "lineText": "- **Excluded — deleted as dead code** (confirmed zero importers; Lead approved deletion): `src/lib/strategy/accuracy-tracker.ts`, `src/lib/utils/risk.ts`, `src/",
+        "runtimeImport": false
+      },
+      {
+        "file": "docs/INVARIANTS.md",
+        "line": 338,
+        "needle": "eip712.ts",
+        "deleted": "src/lib/eip712.ts",
+        "lineText": "- **Excluded — deleted as dead code** (confirmed zero importers; Lead approved deletion): `src/lib/strategy/accuracy-tracker.ts`, `src/lib/utils/risk.ts`, `src/",
+        "runtimeImport": false
+      },
+      {
+        "file": "docs/INVARIANTS.md",
+        "line": 338,
+        "needle": "risk.ts",
+        "deleted": "src/lib/utils/risk.ts",
+        "lineText": "- **Excluded — deleted as dead code** (confirmed zero importers; Lead approved deletion): `src/lib/strategy/accuracy-tracker.ts`, `src/lib/utils/risk.ts`, `src/",
+        "runtimeImport": false
+      },
+      {
+        "file": "docs/INVARIANTS.md",
+        "line": 338,
+        "needle": "format.ts",
+        "deleted": "src/lib/utils/format.ts",
+        "lineText": "- **Excluded — deleted as dead code** (confirmed zero importers; Lead approved deletion): `src/lib/strategy/accuracy-tracker.ts`, `src/lib/utils/risk.ts`, `src/",
+        "runtimeImport": false
+      },
+      {
+        "file": "docs/ux-idea-trader-type-onboarding.md",
+        "line": 27,
+        "needle": "TraderTypeModal.tsx",
+        "deleted": "src/components/TraderTypeModal.tsx",
+        "lineText": "- Modal (`TraderTypeModal.tsx`) muncul hanya di `/signals` page",
+        "runtimeImport": false
+      },
+      {
+        "file": "remake_dashboard.md",
+        "line": 26,
+        "needle": "KPICards.tsx",
+        "deleted": "src/components/KPICards.tsx",
+        "lineText": "- `src/components/KPICards.tsx` was reframed from a generic KPI strip into a `Flow Summary` section.",
+        "runtimeImport": false
+      },
+      {
+        "file": "remake_dashboard.md",
+        "line": 14,
+        "needle": "CurrentDecisionPanel.tsx",
+        "deleted": "src/components/dashboard/CurrentDecisionPanel.tsx",
+        "lineText": "- Initial implementation added `src/components/dashboard/CurrentDecisionPanel.tsx`.",
+        "runtimeImport": false
+      },
+      {
+        "file": "remake_dashboard.md",
+        "line": 93,
+        "needle": "SignalList.tsx",
+        "deleted": "src/components/SignalList.tsx",
+        "lineText": "- `src/components/SignalList.tsx` - live signal feed.",
+        "runtimeImport": false
+      },
+      {
+        "file": "remake_dashboard.md",
+        "line": 13,
+        "needle": "SignalFlowRail.tsx",
+        "deleted": "src/components/dashboard/SignalFlowRail.tsx",
+        "lineText": "- Initial implementation added `src/components/dashboard/SignalFlowRail.tsx`.",
+        "runtimeImport": false
+      },
+      {
+        "file": "remake_dashboard.md",
+        "line": 97,
+        "needle": "useDashboardMetrics.ts",
+        "deleted": "src/lib/hooks/useDashboardMetrics.ts",
+        "lineText": "- `src/lib/hooks/useDashboardMetrics.ts` - KPI source data.",
+        "runtimeImport": false
+      },
+      {
+        "file": "remake_dashboard.md",
+        "line": 41,
+        "needle": "SignalThesisLayer.tsx",
+        "deleted": "src/components/dashboard/SignalThesisLayer.tsx",
+        "lineText": "- Added `src/components/dashboard/SignalThesisLayer.tsx` to connect technical generation, optional AI thesis, and explain/execution output into one visible flow",
+        "runtimeImport": false
+      },
+      {
+        "file": "remake_dashboard.md",
+        "line": 16,
+        "needle": "EvidenceFlow.tsx",
+        "deleted": "src/components/dashboard/EvidenceFlow.tsx",
+        "lineText": "- Initial implementation added `src/components/dashboard/EvidenceFlow.tsx`.",
+        "runtimeImport": false
+      },
+      {
+        "file": "remake_dashboard.md",
+        "line": 15,
+        "needle": "SignalStream.tsx",
+        "deleted": "src/components/dashboard/SignalStream.tsx",
+        "lineText": "- Initial implementation added `src/components/dashboard/SignalStream.tsx`.",
+        "runtimeImport": false
+      },
+      {
+        "file": "remake_dashboard.md",
+        "line": 94,
+        "needle": "AISignalGenerator.tsx",
+        "deleted": "src/components/AISignalGenerator.tsx",
+        "lineText": "- `src/components/AISignalGenerator.tsx` - generation controls and output.",
+        "runtimeImport": false
+      },
+      {
+        "file": "remake_dashboard.md",
+        "line": 95,
+        "needle": "AIReasoning.tsx",
+        "deleted": "src/components/AIReasoning.tsx",
+        "lineText": "- `src/components/AIReasoning.tsx` - explanation layer for selected/generated signal.",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/SUMMARY.md",
+        "line": 142,
+        "needle": "TypeSwitcher.tsx",
+        "deleted": "src/components/TypeSwitcher.tsx",
+        "lineText": "- 030 — dropdown component (`TypeSwitcher.tsx`) deleted + brand-icon restyle visual-only →",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/SUMMARY.md",
+        "line": 137,
+        "needle": "dashboard-metrics.ts",
+        "deleted": "src/lib/api/dashboard-metrics.ts",
+        "lineText": "- **3 superseded (006/007/086):** KPI/dashboard helper module (`src/lib/api/dashboard-metrics.ts`)",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 238,
+        "needle": "DocsPage.tsx",
+        "deleted": "src/components/DocsPage.tsx",
+        "lineText": "\"src/components/DocsPage.tsx\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 444,
+        "needle": "StrategyConfig.tsx",
+        "deleted": "src/components/StrategyConfig.tsx",
+        "lineText": "\"src/components/StrategyConfig.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 486,
+        "needle": "PortfolioPage.tsx",
+        "deleted": "src/components/PortfolioPage.tsx",
+        "lineText": "\"src/components/PortfolioPage.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 512,
+        "needle": "TradingPageContent.tsx",
+        "deleted": "src/components/TradingPageContent.tsx",
+        "lineText": "\"exclusionReason\": \"moot: production path removed in wave3 (deadcode deleted src/components/OrderbookDepth.tsx + src/components/TradingPageContent.tsx; see repo",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1571,
+        "needle": "SignalFlowTransparencyDashboard.tsx",
+        "deleted": "src/components/dashboard/SignalFlowTransparencyDashboard.tsx",
+        "lineText": "\"src/components/dashboard/SignalFlowTransparencyDashboard.tsx\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 178,
+        "needle": "TradeForm.tsx",
+        "deleted": "src/components/TradeForm.tsx",
+        "lineText": "\"src/components/TradeForm.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 85,
+        "needle": "PortfolioChart.tsx",
+        "deleted": "src/components/PortfolioChart.tsx",
+        "lineText": "\"src/components/PortfolioChart.tsx\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 67,
+        "needle": "KPICards.tsx",
+        "deleted": "src/components/KPICards.tsx",
+        "lineText": "\"src/components/KPICards.tsx\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 180,
+        "needle": "WalletDropdown.tsx",
+        "deleted": "src/components/layout/WalletDropdown.tsx",
+        "lineText": "\"src/components/layout/WalletDropdown.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1282,
+        "needle": "StrategySelectionModal.tsx",
+        "deleted": "src/components/StrategySelectionModal.tsx",
+        "lineText": "\"src/components/StrategySelectionModal.tsx\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1873,
+        "needle": "FlowBackground.tsx",
+        "deleted": "src/components/layout/FlowBackground.tsx",
+        "lineText": "\"src/components/layout/FlowBackground.tsx\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 327,
+        "needle": "NewsSentimentDashboard.tsx",
+        "deleted": "src/components/NewsSentimentDashboard.tsx",
+        "lineText": "\"src/components/NewsSentimentDashboard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 541,
+        "needle": "OrderForm.tsx",
+        "deleted": "src/components/OrderForm.tsx",
+        "lineText": "\"src/components/OrderForm.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1462,
+        "needle": "FuturesFundingPanel.tsx",
+        "deleted": "src/components/FuturesFundingPanel.tsx",
+        "lineText": "\"src/components/FuturesFundingPanel.tsx\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 485,
+        "needle": "PaperTradingStats.tsx",
+        "deleted": "src/components/PaperTradingStats.tsx",
+        "lineText": "\"src/components/PaperTradingStats.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 864,
+        "needle": "JournalPage.tsx",
+        "deleted": "src/components/JournalPage.tsx",
+        "lineText": "\"src/components/JournalPage.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 467,
+        "needle": "TraderTypeModal.tsx",
+        "deleted": "src/components/TraderTypeModal.tsx",
+        "lineText": "\"src/components/TraderTypeModal.tsx\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1737,
+        "needle": "MarketPressureCard.tsx",
+        "deleted": "src/components/dashboard/MarketPressureCard.tsx",
+        "lineText": "\"src/components/dashboard/MarketPressureCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 425,
+        "needle": "OrderbookDepth.tsx",
+        "deleted": "src/components/OrderbookDepth.tsx",
+        "lineText": "\"src/components/OrderbookDepth.tsx\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 616,
+        "needle": "TypeSwitcher.tsx",
+        "deleted": "src/components/TypeSwitcher.tsx",
+        "lineText": "\"src/components/TypeSwitcher.tsx\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 326,
+        "needle": "MacroCalendar.tsx",
+        "deleted": "src/components/MacroCalendar.tsx",
+        "lineText": "\"src/components/MacroCalendar.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 325,
+        "needle": "ETFFlowChart.tsx",
+        "deleted": "src/components/ETFFlowChart.tsx",
+        "lineText": "\"src/components/ETFFlowChart.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 698,
+        "needle": "MacroSurprise.tsx",
+        "deleted": "src/components/MacroSurprise.tsx",
+        "lineText": "\"src/components/MacroSurprise.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 828,
+        "needle": "PriceHeatmap.tsx",
+        "deleted": "src/components/PriceHeatmap.tsx",
+        "lineText": "\"src/components/PriceHeatmap.tsx\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 862,
+        "needle": "JournalEditor.tsx",
+        "deleted": "src/components/JournalEditor.tsx",
+        "lineText": "\"src/components/JournalEditor.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 863,
+        "needle": "JournalEntryCard.tsx",
+        "deleted": "src/components/JournalEntryCard.tsx",
+        "lineText": "\"src/components/JournalEntryCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 693,
+        "needle": "CompanyProfileCard.tsx",
+        "deleted": "src/components/CompanyProfileCard.tsx",
+        "lineText": "\"src/components/CompanyProfileCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 699,
+        "needle": "OrderBookAggregation.tsx",
+        "deleted": "src/components/OrderBookAggregation.tsx",
+        "lineText": "\"src/components/OrderBookAggregation.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 176,
+        "needle": "SignalList.tsx",
+        "deleted": "src/components/SignalList.tsx",
+        "lineText": "\"src/components/SignalList.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1739,
+        "needle": "SignalReliabilityCard.tsx",
+        "deleted": "src/components/dashboard/SignalReliabilityCard.tsx",
+        "lineText": "\"src/components/dashboard/SignalReliabilityCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1734,
+        "needle": "ExecutionReadinessCard.tsx",
+        "deleted": "src/components/dashboard/ExecutionReadinessCard.tsx",
+        "lineText": "\"src/components/dashboard/ExecutionReadinessCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 701,
+        "needle": "ScreenerTable.tsx",
+        "deleted": "src/components/ScreenerTable.tsx",
+        "lineText": "\"src/components/ScreenerTable.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1034,
+        "needle": "OpenOrders.tsx",
+        "deleted": "src/components/OpenOrders.tsx",
+        "lineText": "\"src/components/OpenOrders.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1736,
+        "needle": "MarketBreadthCard.tsx",
+        "deleted": "src/components/dashboard/MarketBreadthCard.tsx",
+        "lineText": "\"src/components/dashboard/MarketBreadthCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 970,
+        "needle": "useWallet.ts",
+        "deleted": "src/lib/hooks/useWallet.ts",
+        "lineText": "\"src/lib/hooks/useWallet.ts\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1499,
+        "needle": "useWalletAutoReconnect.ts",
+        "deleted": "src/lib/hooks/useWalletAutoReconnect.ts",
+        "lineText": "\"src/lib/hooks/useWalletAutoReconnect.ts\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 694,
+        "needle": "CorrelationMatrix.tsx",
+        "deleted": "src/components/CorrelationMatrix.tsx",
+        "lineText": "\"src/components/CorrelationMatrix.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1036,
+        "needle": "StrategySwitcher.tsx",
+        "deleted": "src/components/StrategySwitcher.tsx",
+        "lineText": "\"src/components/StrategySwitcher.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 140,
+        "needle": "useDashboardMetrics.ts",
+        "deleted": "src/lib/hooks/useDashboardMetrics.ts",
+        "lineText": "\"src/lib/hooks/useDashboardMetrics.ts\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1570,
+        "needle": "EvidenceFlow.tsx",
+        "deleted": "src/components/dashboard/EvidenceFlow.tsx",
+        "lineText": "\"src/components/dashboard/EvidenceFlow.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 700,
+        "needle": "RecentTradesList.tsx",
+        "deleted": "src/components/RecentTradesList.tsx",
+        "lineText": "\"src/components/RecentTradesList.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 714,
+        "needle": "useScreener.ts",
+        "deleted": "src/lib/hooks/useScreener.ts",
+        "lineText": "\"src/lib/hooks/useScreener.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1470,
+        "needle": "PerpsPositions.tsx",
+        "deleted": "src/components/PerpsPositions.tsx",
+        "lineText": "\"exclusionReason\": \"moot: production path removed in wave3 (deadcode deleted src/components/FuturesFundingPanel.tsx + src/components/PerpsPositions.tsx; see rep",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1498,
+        "needle": "ChartErrorBoundary.tsx",
+        "deleted": "src/components/ui/ChartErrorBoundary.tsx",
+        "lineText": "\"src/components/ui/ChartErrorBoundary.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1979,
+        "needle": "MobileBottomNav.tsx",
+        "deleted": "src/components/layout/MobileBottomNav.tsx",
+        "lineText": "\"src/components/layout/MobileBottomNav.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 713,
+        "needle": "useRecentTrades.ts",
+        "deleted": "src/lib/hooks/useRecentTrades.ts",
+        "lineText": "\"src/lib/hooks/useRecentTrades.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 711,
+        "needle": "useCorrelation.ts",
+        "deleted": "src/lib/hooks/useCorrelation.ts",
+        "lineText": "\"src/lib/hooks/useCorrelation.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1709,
+        "needle": "analytics.ts",
+        "deleted": "src/lib/utils/analytics.ts",
+        "lineText": "\"src/lib/utils/analytics.ts\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 695,
+        "needle": "HighLowRange.tsx",
+        "deleted": "src/components/HighLowRange.tsx",
+        "lineText": "\"src/components/HighLowRange.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 1047,
+        "needle": "useMarketaux.ts",
+        "deleted": "src/lib/hooks/useMarketaux.ts",
+        "lineText": "\"src/lib/hooks/useMarketaux.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 702,
+        "needle": "SpreadIndicator.tsx",
+        "deleted": "src/components/SpreadIndicator.tsx",
+        "lineText": "\"src/components/SpreadIndicator.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 754,
+        "needle": "DashboardIntroGate.tsx",
+        "deleted": "src/components/layout/DashboardIntroGate.tsx",
+        "lineText": "\"src/components/layout/DashboardIntroGate.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 865,
+        "needle": "journal.ts",
+        "deleted": "src/lib/types/journal.ts",
+        "lineText": "\"src/lib/types/journal.ts\"",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 330,
+        "needle": "useETFFlow.ts",
+        "deleted": "src/lib/hooks/useETFFlow.ts",
+        "lineText": "\"src/lib/hooks/useETFFlow.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 707,
+        "needle": "correlation.ts",
+        "deleted": "src/lib/api/correlation.ts",
+        "lineText": "\"src/lib/api/correlation.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 709,
+        "needle": "recent-trades.ts",
+        "deleted": "src/lib/api/recent-trades.ts",
+        "lineText": "\"src/lib/api/recent-trades.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/bugs/coverage.json",
+        "line": 127,
+        "needle": "dashboard-metrics.ts",
+        "deleted": "src/lib/api/dashboard-metrics.ts",
+        "lineText": "\"verification\": \"historical KPI surface no longer ships; the live dashboard aggregate path is covered by tests/regression/signals-route.test.ts (commits 111/112",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 50,
+        "needle": "DocsPage.tsx",
+        "deleted": "src/components/DocsPage.tsx",
+        "lineText": "| 1807 | `src/components/DocsPage.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 51,
+        "needle": "StrategyConfig.tsx",
+        "deleted": "src/components/StrategyConfig.tsx",
+        "lineText": "| 792 | `src/components/StrategyConfig.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 52,
+        "needle": "PortfolioPage.tsx",
+        "deleted": "src/components/PortfolioPage.tsx",
+        "lineText": "| 780 | `src/components/PortfolioPage.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 53,
+        "needle": "TradingPageContent.tsx",
+        "deleted": "src/components/TradingPageContent.tsx",
+        "lineText": "| 680 | `src/components/TradingPageContent.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 54,
+        "needle": "SignalFlowTransparencyDashboard.tsx",
+        "deleted": "src/components/dashboard/SignalFlowTransparencyDashboard.tsx",
+        "lineText": "| 613 | `src/components/dashboard/SignalFlowTransparencyDashboard.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 55,
+        "needle": "TradeForm.tsx",
+        "deleted": "src/components/TradeForm.tsx",
+        "lineText": "| 421 | `src/components/TradeForm.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 56,
+        "needle": "PortfolioChart.tsx",
+        "deleted": "src/components/PortfolioChart.tsx",
+        "lineText": "| 404 | `src/components/PortfolioChart.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 57,
+        "needle": "KPICards.tsx",
+        "deleted": "src/components/KPICards.tsx",
+        "lineText": "| 375 | `src/components/KPICards.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 58,
+        "needle": "AlertPanel.tsx",
+        "deleted": "src/components/AlertPanel.tsx",
+        "lineText": "| 341 | `src/components/AlertPanel.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 59,
+        "needle": "WalletDropdown.tsx",
+        "deleted": "src/components/layout/WalletDropdown.tsx",
+        "lineText": "| 341 | `src/components/layout/WalletDropdown.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 60,
+        "needle": "StrategySelectionModal.tsx",
+        "deleted": "src/components/StrategySelectionModal.tsx",
+        "lineText": "| 329 | `src/components/StrategySelectionModal.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 61,
+        "needle": "FlowBackground.tsx",
+        "deleted": "src/components/layout/FlowBackground.tsx",
+        "lineText": "| 297 | `src/components/layout/FlowBackground.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 62,
+        "needle": "MacroEventHistory.tsx",
+        "deleted": "src/components/MacroEventHistory.tsx",
+        "lineText": "| 275 | `src/components/MacroEventHistory.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 63,
+        "needle": "NewsSentimentDashboard.tsx",
+        "deleted": "src/components/NewsSentimentDashboard.tsx",
+        "lineText": "| 248 | `src/components/NewsSentimentDashboard.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 64,
+        "needle": "AccuracyDashboard.tsx",
+        "deleted": "src/components/signals/AccuracyDashboard.tsx",
+        "lineText": "| 248 | `src/components/signals/AccuracyDashboard.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 70,
+        "needle": "OrderForm.tsx",
+        "deleted": "src/components/OrderForm.tsx",
+        "lineText": "| 473 | `src/components/OrderForm.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 71,
+        "needle": "FuturesFundingPanel.tsx",
+        "deleted": "src/components/FuturesFundingPanel.tsx",
+        "lineText": "| 432 | `src/components/FuturesFundingPanel.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 72,
+        "needle": "accuracy-tracker.ts",
+        "deleted": "src/lib/strategy/accuracy-tracker.ts",
+        "lineText": "| 294 | `src/lib/strategy/accuracy-tracker.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 73,
+        "needle": "PaperTradingStats.tsx",
+        "deleted": "src/components/PaperTradingStats.tsx",
+        "lineText": "| 287 | `src/components/PaperTradingStats.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 74,
+        "needle": "JournalPage.tsx",
+        "deleted": "src/components/JournalPage.tsx",
+        "lineText": "| 244 | `src/components/JournalPage.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 75,
+        "needle": "TraderTypeModal.tsx",
+        "deleted": "src/components/TraderTypeModal.tsx",
+        "lineText": "| 238 | `src/components/TraderTypeModal.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 76,
+        "needle": "MarketPressureCard.tsx",
+        "deleted": "src/components/dashboard/MarketPressureCard.tsx",
+        "lineText": "| 231 | `src/components/dashboard/MarketPressureCard.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 77,
+        "needle": "OrderbookDepth.tsx",
+        "deleted": "src/components/OrderbookDepth.tsx",
+        "lineText": "| 222 | `src/components/OrderbookDepth.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 78,
+        "needle": "SignalHistoryPanel.tsx",
+        "deleted": "src/components/SignalHistoryPanel.tsx",
+        "lineText": "| 205 | `src/components/SignalHistoryPanel.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 79,
+        "needle": "TypeSwitcher.tsx",
+        "deleted": "src/components/TypeSwitcher.tsx",
+        "lineText": "| 205 | `src/components/TypeSwitcher.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 80,
+        "needle": "MacroCalendar.tsx",
+        "deleted": "src/components/MacroCalendar.tsx",
+        "lineText": "| 204 | `src/components/MacroCalendar.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 81,
+        "needle": "ETFFlowChart.tsx",
+        "deleted": "src/components/ETFFlowChart.tsx",
+        "lineText": "| 203 | `src/components/ETFFlowChart.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 82,
+        "needle": "MacroSurprise.tsx",
+        "deleted": "src/components/MacroSurprise.tsx",
+        "lineText": "| 195 | `src/components/MacroSurprise.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 83,
+        "needle": "PriceHeatmap.tsx",
+        "deleted": "src/components/PriceHeatmap.tsx",
+        "lineText": "| 183 | `src/components/PriceHeatmap.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 84,
+        "needle": "motion.tsx",
+        "deleted": "src/components/ui/motion.tsx",
+        "lineText": "| 183 | `src/components/ui/motion.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 90,
+        "needle": "JournalEditor.tsx",
+        "deleted": "src/components/JournalEditor.tsx",
+        "lineText": "| 267 | `src/components/JournalEditor.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 91,
+        "needle": "JournalEntryCard.tsx",
+        "deleted": "src/components/JournalEntryCard.tsx",
+        "lineText": "| 234 | `src/components/JournalEntryCard.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 92,
+        "needle": "RecentTrades.tsx",
+        "deleted": "src/components/RecentTrades.tsx",
+        "lineText": "| 178 | `src/components/RecentTrades.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 93,
+        "needle": "CompanyProfileCard.tsx",
+        "deleted": "src/components/CompanyProfileCard.tsx",
+        "lineText": "| 172 | `src/components/CompanyProfileCard.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 94,
+        "needle": "OrderBookAggregation.tsx",
+        "deleted": "src/components/OrderBookAggregation.tsx",
+        "lineText": "| 171 | `src/components/OrderBookAggregation.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 95,
+        "needle": "CurrentDecisionPanel.tsx",
+        "deleted": "src/components/dashboard/CurrentDecisionPanel.tsx",
+        "lineText": "| 170 | `src/components/dashboard/CurrentDecisionPanel.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 96,
+        "needle": "SignalList.tsx",
+        "deleted": "src/components/SignalList.tsx",
+        "lineText": "| 167 | `src/components/SignalList.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 97,
+        "needle": "SignalReliabilityCard.tsx",
+        "deleted": "src/components/dashboard/SignalReliabilityCard.tsx",
+        "lineText": "| 164 | `src/components/dashboard/SignalReliabilityCard.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 98,
+        "needle": "useJournal.ts",
+        "deleted": "src/lib/hooks/useJournal.ts",
+        "lineText": "| 150 | `src/lib/hooks/useJournal.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 99,
+        "needle": "ExecutionReadinessCard.tsx",
+        "deleted": "src/components/dashboard/ExecutionReadinessCard.tsx",
+        "lineText": "| 145 | `src/components/dashboard/ExecutionReadinessCard.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 100,
+        "needle": "SignalFlowRail.tsx",
+        "deleted": "src/components/dashboard/SignalFlowRail.tsx",
+        "lineText": "| 144 | `src/components/dashboard/SignalFlowRail.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 101,
+        "needle": "ScreenerTable.tsx",
+        "deleted": "src/components/ScreenerTable.tsx",
+        "lineText": "| 136 | `src/components/ScreenerTable.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 102,
+        "needle": "OpenOrders.tsx",
+        "deleted": "src/components/OpenOrders.tsx",
+        "lineText": "| 135 | `src/components/OpenOrders.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 103,
+        "needle": "MarketBreadthCard.tsx",
+        "deleted": "src/components/dashboard/MarketBreadthCard.tsx",
+        "lineText": "| 133 | `src/components/dashboard/MarketBreadthCard.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 104,
+        "needle": "useWallet.ts",
+        "deleted": "src/lib/hooks/useWallet.ts",
+        "lineText": "| 133 | `src/lib/hooks/useWallet.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 110,
+        "needle": "useWalletAutoReconnect.ts",
+        "deleted": "src/lib/hooks/useWalletAutoReconnect.ts",
+        "lineText": "| 127 | `src/lib/hooks/useWalletAutoReconnect.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 111,
+        "needle": "CorrelationMatrix.tsx",
+        "deleted": "src/components/CorrelationMatrix.tsx",
+        "lineText": "| 126 | `src/components/CorrelationMatrix.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 112,
+        "needle": "StrategySwitcher.tsx",
+        "deleted": "src/components/StrategySwitcher.tsx",
+        "lineText": "| 124 | `src/components/StrategySwitcher.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 113,
+        "needle": "Polish.tsx",
+        "deleted": "src/components/ui/Polish.tsx",
+        "lineText": "| 120 | `src/components/ui/Polish.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 114,
+        "needle": "AnalyticsDashboard.tsx",
+        "deleted": "src/components/AnalyticsDashboard.tsx",
+        "lineText": "| 116 | `src/components/AnalyticsDashboard.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 115,
+        "needle": "useDashboardMetrics.ts",
+        "deleted": "src/lib/hooks/useDashboardMetrics.ts",
+        "lineText": "| 116 | `src/lib/hooks/useDashboardMetrics.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 116,
+        "needle": "LiveOrderbookRow.tsx",
+        "deleted": "src/components/signals/LiveOrderbookRow.tsx",
+        "lineText": "| 114 | `src/components/signals/LiveOrderbookRow.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 117,
+        "needle": "PaperCapitalSetup.tsx",
+        "deleted": "src/components/PaperCapitalSetup.tsx",
+        "lineText": "| 107 | `src/components/PaperCapitalSetup.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 118,
+        "needle": "SignalThesisLayer.tsx",
+        "deleted": "src/components/dashboard/SignalThesisLayer.tsx",
+        "lineText": "| 103 | `src/components/dashboard/SignalThesisLayer.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 119,
+        "needle": "EvidenceFlow.tsx",
+        "deleted": "src/components/dashboard/EvidenceFlow.tsx",
+        "lineText": "| 100 | `src/components/dashboard/EvidenceFlow.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 120,
+        "needle": "ErrorBoundary.tsx",
+        "deleted": "src/components/ui/ErrorBoundary.tsx",
+        "lineText": "| 93 | `src/components/ui/ErrorBoundary.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 121,
+        "needle": "SignalStream.tsx",
+        "deleted": "src/components/dashboard/SignalStream.tsx",
+        "lineText": "| 88 | `src/components/dashboard/SignalStream.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 122,
+        "needle": "RecentTradesList.tsx",
+        "deleted": "src/components/RecentTradesList.tsx",
+        "lineText": "| 85 | `src/components/RecentTradesList.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 123,
+        "needle": "eip712.ts",
+        "deleted": "src/lib/eip712.ts",
+        "lineText": "| 84 | `src/lib/eip712.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 124,
+        "needle": "useScreener.ts",
+        "deleted": "src/lib/hooks/useScreener.ts",
+        "lineText": "| 68 | `src/lib/hooks/useScreener.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 130,
+        "needle": "AISignalGenerator.tsx",
+        "deleted": "src/components/AISignalGenerator.tsx",
+        "lineText": "| 371 | `src/components/AISignalGenerator.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 131,
+        "needle": "EquityCurve.tsx",
+        "deleted": "src/components/EquityCurve.tsx",
+        "lineText": "| 272 | `src/components/EquityCurve.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 132,
+        "needle": "AIReasoning.tsx",
+        "deleted": "src/components/AIReasoning.tsx",
+        "lineText": "| 245 | `src/components/AIReasoning.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 133,
+        "needle": "RiskMetrics.tsx",
+        "deleted": "src/components/RiskMetrics.tsx",
+        "lineText": "| 237 | `src/components/RiskMetrics.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 134,
+        "needle": "DrawdownChart.tsx",
+        "deleted": "src/components/DrawdownChart.tsx",
+        "lineText": "| 205 | `src/components/DrawdownChart.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 135,
+        "needle": "useLiveOrderbook.ts",
+        "deleted": "src/lib/hooks/useLiveOrderbook.ts",
+        "lineText": "| 125 | `src/lib/hooks/useLiveOrderbook.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 136,
+        "needle": "PerpsPositions.tsx",
+        "deleted": "src/components/PerpsPositions.tsx",
+        "lineText": "| 67 | `src/components/PerpsPositions.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 137,
+        "needle": "ChartErrorBoundary.tsx",
+        "deleted": "src/components/ui/ChartErrorBoundary.tsx",
+        "lineText": "| 66 | `src/components/ui/ChartErrorBoundary.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 138,
+        "needle": "useAISignal.ts",
+        "deleted": "src/lib/hooks/useAISignal.ts",
+        "lineText": "| 59 | `src/lib/hooks/useAISignal.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 139,
+        "needle": "TradeProfileBar.tsx",
+        "deleted": "src/components/TradeProfileBar.tsx",
+        "lineText": "| 53 | `src/components/TradeProfileBar.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 140,
+        "needle": "MobileBottomNav.tsx",
+        "deleted": "src/components/layout/MobileBottomNav.tsx",
+        "lineText": "| 49 | `src/components/layout/MobileBottomNav.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 141,
+        "needle": "FavoriteTickerBar.tsx",
+        "deleted": "src/components/layout/FavoriteTickerBar.tsx",
+        "lineText": "| 47 | `src/components/layout/FavoriteTickerBar.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 142,
+        "needle": "useRecentTrades.ts",
+        "deleted": "src/lib/hooks/useRecentTrades.ts",
+        "lineText": "| 47 | `src/lib/hooks/useRecentTrades.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 143,
+        "needle": "MarketOverviewPage.tsx",
+        "deleted": "src/components/MarketOverviewPage.tsx",
+        "lineText": "| 44 | `src/components/MarketOverviewPage.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 144,
+        "needle": "useCorrelation.ts",
+        "deleted": "src/lib/hooks/useCorrelation.ts",
+        "lineText": "| 44 | `src/lib/hooks/useCorrelation.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 150,
+        "needle": "analytics.ts",
+        "deleted": "src/lib/utils/analytics.ts",
+        "lineText": "| 361 | `src/lib/utils/analytics.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 151,
+        "needle": "useFavoriteTickers.ts",
+        "deleted": "src/lib/hooks/useFavoriteTickers.ts",
+        "lineText": "| 127 | `src/lib/hooks/useFavoriteTickers.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 152,
+        "needle": "ConfidenceGauge.tsx",
+        "deleted": "src/components/ui/ConfidenceGauge.tsx",
+        "lineText": "| 60 | `src/components/ui/ConfidenceGauge.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 153,
+        "needle": "useSodexPerpsPositions.ts",
+        "deleted": "src/lib/hooks/useSodexPerpsPositions.ts",
+        "lineText": "| 56 | `src/lib/hooks/useSodexPerpsPositions.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 154,
+        "needle": "HighLowRange.tsx",
+        "deleted": "src/components/HighLowRange.tsx",
+        "lineText": "| 40 | `src/components/HighLowRange.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 155,
+        "needle": "WelcomeMotionBackground.tsx",
+        "deleted": "src/components/layout/WelcomeMotionBackground.tsx",
+        "lineText": "| 39 | `src/components/layout/WelcomeMotionBackground.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 156,
+        "needle": "useMarketaux.ts",
+        "deleted": "src/lib/hooks/useMarketaux.ts",
+        "lineText": "| 38 | `src/lib/hooks/useMarketaux.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 157,
+        "needle": "risk.ts",
+        "deleted": "src/lib/utils/risk.ts",
+        "lineText": "| 36 | `src/lib/utils/risk.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 158,
+        "needle": "SectionCard.tsx",
+        "deleted": "src/components/shared/SectionCard.tsx",
+        "lineText": "| 35 | `src/components/shared/SectionCard.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 159,
+        "needle": "SpreadIndicator.tsx",
+        "deleted": "src/components/SpreadIndicator.tsx",
+        "lineText": "| 35 | `src/components/SpreadIndicator.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 160,
+        "needle": "DashboardIntroGate.tsx",
+        "deleted": "src/components/layout/DashboardIntroGate.tsx",
+        "lineText": "| 32 | `src/components/layout/DashboardIntroGate.tsx` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 161,
+        "needle": "journal.ts",
+        "deleted": "src/lib/types/journal.ts",
+        "lineText": "| 32 | `src/lib/types/journal.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 162,
+        "needle": "useETFFlow.ts",
+        "deleted": "src/lib/hooks/useETFFlow.ts",
+        "lineText": "| 31 | `src/lib/hooks/useETFFlow.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 163,
+        "needle": "correlation.ts",
+        "deleted": "src/lib/api/correlation.ts",
+        "lineText": "| 21 | `src/lib/api/correlation.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 164,
+        "needle": "recent-trades.ts",
+        "deleted": "src/lib/api/recent-trades.ts",
+        "lineText": "| 15 | `src/lib/api/recent-trades.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 170,
+        "needle": "format.ts",
+        "deleted": "src/lib/utils/format.ts",
+        "lineText": "| 32 | `src/lib/utils/format.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 176,
+        "needle": "dashboard-metrics.ts",
+        "deleted": "src/lib/api/dashboard-metrics.ts",
+        "lineText": "| 298 | `src/lib/api/dashboard-metrics.ts` |",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/SUMMARY.md",
+        "line": 210,
+        "needle": "PageHeader.tsx",
+        "deleted": "src/components/ui/PageHeader.tsx",
+        "lineText": "- Fresh analyzer after deletions: **218 files / 29836 lines**; 1 newly-unreachable file appeared after my batches (`src/components/ui/PageHeader.tsx`, 20 lines,",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 11,
+        "needle": "DocsPage.tsx",
+        "deleted": "src/components/DocsPage.tsx",
+        "lineText": "\"path\": \"src/components/DocsPage.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 16,
+        "needle": "StrategyConfig.tsx",
+        "deleted": "src/components/StrategyConfig.tsx",
+        "lineText": "\"path\": \"src/components/StrategyConfig.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 21,
+        "needle": "PortfolioPage.tsx",
+        "deleted": "src/components/PortfolioPage.tsx",
+        "lineText": "\"path\": \"src/components/PortfolioPage.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 26,
+        "needle": "TradingPageContent.tsx",
+        "deleted": "src/components/TradingPageContent.tsx",
+        "lineText": "\"path\": \"src/components/TradingPageContent.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 31,
+        "needle": "SignalFlowTransparencyDashboard.tsx",
+        "deleted": "src/components/dashboard/SignalFlowTransparencyDashboard.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/SignalFlowTransparencyDashboard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 36,
+        "needle": "TradeForm.tsx",
+        "deleted": "src/components/TradeForm.tsx",
+        "lineText": "\"path\": \"src/components/TradeForm.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 41,
+        "needle": "PortfolioChart.tsx",
+        "deleted": "src/components/PortfolioChart.tsx",
+        "lineText": "\"path\": \"src/components/PortfolioChart.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 46,
+        "needle": "KPICards.tsx",
+        "deleted": "src/components/KPICards.tsx",
+        "lineText": "\"path\": \"src/components/KPICards.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 51,
+        "needle": "AlertPanel.tsx",
+        "deleted": "src/components/AlertPanel.tsx",
+        "lineText": "\"path\": \"src/components/AlertPanel.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 56,
+        "needle": "WalletDropdown.tsx",
+        "deleted": "src/components/layout/WalletDropdown.tsx",
+        "lineText": "\"path\": \"src/components/layout/WalletDropdown.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 61,
+        "needle": "StrategySelectionModal.tsx",
+        "deleted": "src/components/StrategySelectionModal.tsx",
+        "lineText": "\"path\": \"src/components/StrategySelectionModal.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 66,
+        "needle": "FlowBackground.tsx",
+        "deleted": "src/components/layout/FlowBackground.tsx",
+        "lineText": "\"path\": \"src/components/layout/FlowBackground.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 71,
+        "needle": "MacroEventHistory.tsx",
+        "deleted": "src/components/MacroEventHistory.tsx",
+        "lineText": "\"path\": \"src/components/MacroEventHistory.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 76,
+        "needle": "NewsSentimentDashboard.tsx",
+        "deleted": "src/components/NewsSentimentDashboard.tsx",
+        "lineText": "\"path\": \"src/components/NewsSentimentDashboard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 81,
+        "needle": "AccuracyDashboard.tsx",
+        "deleted": "src/components/signals/AccuracyDashboard.tsx",
+        "lineText": "\"path\": \"src/components/signals/AccuracyDashboard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 95,
+        "needle": "OrderForm.tsx",
+        "deleted": "src/components/OrderForm.tsx",
+        "lineText": "\"path\": \"src/components/OrderForm.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 100,
+        "needle": "FuturesFundingPanel.tsx",
+        "deleted": "src/components/FuturesFundingPanel.tsx",
+        "lineText": "\"path\": \"src/components/FuturesFundingPanel.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 105,
+        "needle": "accuracy-tracker.ts",
+        "deleted": "src/lib/strategy/accuracy-tracker.ts",
+        "lineText": "\"path\": \"src/lib/strategy/accuracy-tracker.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 110,
+        "needle": "PaperTradingStats.tsx",
+        "deleted": "src/components/PaperTradingStats.tsx",
+        "lineText": "\"path\": \"src/components/PaperTradingStats.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 115,
+        "needle": "JournalPage.tsx",
+        "deleted": "src/components/JournalPage.tsx",
+        "lineText": "\"path\": \"src/components/JournalPage.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 120,
+        "needle": "TraderTypeModal.tsx",
+        "deleted": "src/components/TraderTypeModal.tsx",
+        "lineText": "\"path\": \"src/components/TraderTypeModal.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 125,
+        "needle": "MarketPressureCard.tsx",
+        "deleted": "src/components/dashboard/MarketPressureCard.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/MarketPressureCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 130,
+        "needle": "OrderbookDepth.tsx",
+        "deleted": "src/components/OrderbookDepth.tsx",
+        "lineText": "\"path\": \"src/components/OrderbookDepth.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 135,
+        "needle": "SignalHistoryPanel.tsx",
+        "deleted": "src/components/SignalHistoryPanel.tsx",
+        "lineText": "\"path\": \"src/components/SignalHistoryPanel.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 140,
+        "needle": "TypeSwitcher.tsx",
+        "deleted": "src/components/TypeSwitcher.tsx",
+        "lineText": "\"path\": \"src/components/TypeSwitcher.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 145,
+        "needle": "MacroCalendar.tsx",
+        "deleted": "src/components/MacroCalendar.tsx",
+        "lineText": "\"path\": \"src/components/MacroCalendar.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 150,
+        "needle": "ETFFlowChart.tsx",
+        "deleted": "src/components/ETFFlowChart.tsx",
+        "lineText": "\"path\": \"src/components/ETFFlowChart.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 155,
+        "needle": "MacroSurprise.tsx",
+        "deleted": "src/components/MacroSurprise.tsx",
+        "lineText": "\"path\": \"src/components/MacroSurprise.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 160,
+        "needle": "PriceHeatmap.tsx",
+        "deleted": "src/components/PriceHeatmap.tsx",
+        "lineText": "\"path\": \"src/components/PriceHeatmap.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 165,
+        "needle": "motion.tsx",
+        "deleted": "src/components/ui/motion.tsx",
+        "lineText": "\"path\": \"src/components/ui/motion.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 179,
+        "needle": "JournalEditor.tsx",
+        "deleted": "src/components/JournalEditor.tsx",
+        "lineText": "\"path\": \"src/components/JournalEditor.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 184,
+        "needle": "JournalEntryCard.tsx",
+        "deleted": "src/components/JournalEntryCard.tsx",
+        "lineText": "\"path\": \"src/components/JournalEntryCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 189,
+        "needle": "RecentTrades.tsx",
+        "deleted": "src/components/RecentTrades.tsx",
+        "lineText": "\"path\": \"src/components/RecentTrades.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 194,
+        "needle": "CompanyProfileCard.tsx",
+        "deleted": "src/components/CompanyProfileCard.tsx",
+        "lineText": "\"path\": \"src/components/CompanyProfileCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 199,
+        "needle": "OrderBookAggregation.tsx",
+        "deleted": "src/components/OrderBookAggregation.tsx",
+        "lineText": "\"path\": \"src/components/OrderBookAggregation.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 204,
+        "needle": "CurrentDecisionPanel.tsx",
+        "deleted": "src/components/dashboard/CurrentDecisionPanel.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/CurrentDecisionPanel.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 209,
+        "needle": "SignalList.tsx",
+        "deleted": "src/components/SignalList.tsx",
+        "lineText": "\"path\": \"src/components/SignalList.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 214,
+        "needle": "SignalReliabilityCard.tsx",
+        "deleted": "src/components/dashboard/SignalReliabilityCard.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/SignalReliabilityCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 219,
+        "needle": "useJournal.ts",
+        "deleted": "src/lib/hooks/useJournal.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useJournal.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 224,
+        "needle": "ExecutionReadinessCard.tsx",
+        "deleted": "src/components/dashboard/ExecutionReadinessCard.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/ExecutionReadinessCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 229,
+        "needle": "SignalFlowRail.tsx",
+        "deleted": "src/components/dashboard/SignalFlowRail.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/SignalFlowRail.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 234,
+        "needle": "ScreenerTable.tsx",
+        "deleted": "src/components/ScreenerTable.tsx",
+        "lineText": "\"path\": \"src/components/ScreenerTable.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 239,
+        "needle": "OpenOrders.tsx",
+        "deleted": "src/components/OpenOrders.tsx",
+        "lineText": "\"path\": \"src/components/OpenOrders.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 244,
+        "needle": "MarketBreadthCard.tsx",
+        "deleted": "src/components/dashboard/MarketBreadthCard.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/MarketBreadthCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 249,
+        "needle": "useWallet.ts",
+        "deleted": "src/lib/hooks/useWallet.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useWallet.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 263,
+        "needle": "useWalletAutoReconnect.ts",
+        "deleted": "src/lib/hooks/useWalletAutoReconnect.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useWalletAutoReconnect.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 268,
+        "needle": "CorrelationMatrix.tsx",
+        "deleted": "src/components/CorrelationMatrix.tsx",
+        "lineText": "\"path\": \"src/components/CorrelationMatrix.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 273,
+        "needle": "StrategySwitcher.tsx",
+        "deleted": "src/components/StrategySwitcher.tsx",
+        "lineText": "\"path\": \"src/components/StrategySwitcher.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 278,
+        "needle": "Polish.tsx",
+        "deleted": "src/components/ui/Polish.tsx",
+        "lineText": "\"path\": \"src/components/ui/Polish.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 283,
+        "needle": "AnalyticsDashboard.tsx",
+        "deleted": "src/components/AnalyticsDashboard.tsx",
+        "lineText": "\"path\": \"src/components/AnalyticsDashboard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 288,
+        "needle": "useDashboardMetrics.ts",
+        "deleted": "src/lib/hooks/useDashboardMetrics.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useDashboardMetrics.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 293,
+        "needle": "LiveOrderbookRow.tsx",
+        "deleted": "src/components/signals/LiveOrderbookRow.tsx",
+        "lineText": "\"path\": \"src/components/signals/LiveOrderbookRow.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 298,
+        "needle": "PaperCapitalSetup.tsx",
+        "deleted": "src/components/PaperCapitalSetup.tsx",
+        "lineText": "\"path\": \"src/components/PaperCapitalSetup.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 303,
+        "needle": "SignalThesisLayer.tsx",
+        "deleted": "src/components/dashboard/SignalThesisLayer.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/SignalThesisLayer.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 308,
+        "needle": "EvidenceFlow.tsx",
+        "deleted": "src/components/dashboard/EvidenceFlow.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/EvidenceFlow.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 313,
+        "needle": "ErrorBoundary.tsx",
+        "deleted": "src/components/ui/ErrorBoundary.tsx",
+        "lineText": "\"path\": \"src/components/ui/ErrorBoundary.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 318,
+        "needle": "SignalStream.tsx",
+        "deleted": "src/components/dashboard/SignalStream.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/SignalStream.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 323,
+        "needle": "RecentTradesList.tsx",
+        "deleted": "src/components/RecentTradesList.tsx",
+        "lineText": "\"path\": \"src/components/RecentTradesList.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 328,
+        "needle": "eip712.ts",
+        "deleted": "src/lib/eip712.ts",
+        "lineText": "\"path\": \"src/lib/eip712.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 333,
+        "needle": "useScreener.ts",
+        "deleted": "src/lib/hooks/useScreener.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useScreener.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 347,
+        "needle": "AISignalGenerator.tsx",
+        "deleted": "src/components/AISignalGenerator.tsx",
+        "lineText": "\"path\": \"src/components/AISignalGenerator.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 352,
+        "needle": "EquityCurve.tsx",
+        "deleted": "src/components/EquityCurve.tsx",
+        "lineText": "\"path\": \"src/components/EquityCurve.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 357,
+        "needle": "AIReasoning.tsx",
+        "deleted": "src/components/AIReasoning.tsx",
+        "lineText": "\"path\": \"src/components/AIReasoning.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 362,
+        "needle": "RiskMetrics.tsx",
+        "deleted": "src/components/RiskMetrics.tsx",
+        "lineText": "\"path\": \"src/components/RiskMetrics.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 367,
+        "needle": "DrawdownChart.tsx",
+        "deleted": "src/components/DrawdownChart.tsx",
+        "lineText": "\"path\": \"src/components/DrawdownChart.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 372,
+        "needle": "useLiveOrderbook.ts",
+        "deleted": "src/lib/hooks/useLiveOrderbook.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useLiveOrderbook.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 377,
+        "needle": "PerpsPositions.tsx",
+        "deleted": "src/components/PerpsPositions.tsx",
+        "lineText": "\"path\": \"src/components/PerpsPositions.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 382,
+        "needle": "ChartErrorBoundary.tsx",
+        "deleted": "src/components/ui/ChartErrorBoundary.tsx",
+        "lineText": "\"path\": \"src/components/ui/ChartErrorBoundary.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 387,
+        "needle": "useAISignal.ts",
+        "deleted": "src/lib/hooks/useAISignal.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useAISignal.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 392,
+        "needle": "TradeProfileBar.tsx",
+        "deleted": "src/components/TradeProfileBar.tsx",
+        "lineText": "\"path\": \"src/components/TradeProfileBar.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 397,
+        "needle": "MobileBottomNav.tsx",
+        "deleted": "src/components/layout/MobileBottomNav.tsx",
+        "lineText": "\"path\": \"src/components/layout/MobileBottomNav.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 402,
+        "needle": "FavoriteTickerBar.tsx",
+        "deleted": "src/components/layout/FavoriteTickerBar.tsx",
+        "lineText": "\"path\": \"src/components/layout/FavoriteTickerBar.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 407,
+        "needle": "useRecentTrades.ts",
+        "deleted": "src/lib/hooks/useRecentTrades.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useRecentTrades.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 412,
+        "needle": "MarketOverviewPage.tsx",
+        "deleted": "src/components/MarketOverviewPage.tsx",
+        "lineText": "\"path\": \"src/components/MarketOverviewPage.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 417,
+        "needle": "useCorrelation.ts",
+        "deleted": "src/lib/hooks/useCorrelation.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useCorrelation.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 431,
+        "needle": "analytics.ts",
+        "deleted": "src/lib/utils/analytics.ts",
+        "lineText": "\"path\": \"src/lib/utils/analytics.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 436,
+        "needle": "useFavoriteTickers.ts",
+        "deleted": "src/lib/hooks/useFavoriteTickers.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useFavoriteTickers.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 441,
+        "needle": "ConfidenceGauge.tsx",
+        "deleted": "src/components/ui/ConfidenceGauge.tsx",
+        "lineText": "\"path\": \"src/components/ui/ConfidenceGauge.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 446,
+        "needle": "useSodexPerpsPositions.ts",
+        "deleted": "src/lib/hooks/useSodexPerpsPositions.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useSodexPerpsPositions.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 451,
+        "needle": "HighLowRange.tsx",
+        "deleted": "src/components/HighLowRange.tsx",
+        "lineText": "\"path\": \"src/components/HighLowRange.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 456,
+        "needle": "WelcomeMotionBackground.tsx",
+        "deleted": "src/components/layout/WelcomeMotionBackground.tsx",
+        "lineText": "\"path\": \"src/components/layout/WelcomeMotionBackground.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 461,
+        "needle": "useMarketaux.ts",
+        "deleted": "src/lib/hooks/useMarketaux.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useMarketaux.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 466,
+        "needle": "risk.ts",
+        "deleted": "src/lib/utils/risk.ts",
+        "lineText": "\"path\": \"src/lib/utils/risk.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 471,
+        "needle": "SectionCard.tsx",
+        "deleted": "src/components/shared/SectionCard.tsx",
+        "lineText": "\"path\": \"src/components/shared/SectionCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 476,
+        "needle": "SpreadIndicator.tsx",
+        "deleted": "src/components/SpreadIndicator.tsx",
+        "lineText": "\"path\": \"src/components/SpreadIndicator.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 481,
+        "needle": "DashboardIntroGate.tsx",
+        "deleted": "src/components/layout/DashboardIntroGate.tsx",
+        "lineText": "\"path\": \"src/components/layout/DashboardIntroGate.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 486,
+        "needle": "journal.ts",
+        "deleted": "src/lib/types/journal.ts",
+        "lineText": "\"path\": \"src/lib/types/journal.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 491,
+        "needle": "useETFFlow.ts",
+        "deleted": "src/lib/hooks/useETFFlow.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useETFFlow.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 496,
+        "needle": "correlation.ts",
+        "deleted": "src/lib/api/correlation.ts",
+        "lineText": "\"path\": \"src/lib/api/correlation.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 501,
+        "needle": "recent-trades.ts",
+        "deleted": "src/lib/api/recent-trades.ts",
+        "lineText": "\"path\": \"src/lib/api/recent-trades.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 515,
+        "needle": "format.ts",
+        "deleted": "src/lib/utils/format.ts",
+        "lineText": "\"path\": \"src/lib/utils/format.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 529,
+        "needle": "dashboard-metrics.ts",
+        "deleted": "src/lib/api/dashboard-metrics.ts",
+        "lineText": "\"path\": \"src/lib/api/dashboard-metrics.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/deleted-manifest.json",
+        "line": 543,
+        "needle": "PageHeader.tsx",
+        "deleted": "src/components/ui/PageHeader.tsx",
+        "lineText": "\"path\": \"src/components/ui/PageHeader.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 77,
+        "needle": "DocsPage.tsx",
+        "deleted": "src/components/DocsPage.tsx",
+        "lineText": "\"needle\": \"DocsPage.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 85,
+        "needle": "StrategyConfig.tsx",
+        "deleted": "src/components/StrategyConfig.tsx",
+        "lineText": "\"needle\": \"StrategyConfig.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 93,
+        "needle": "PortfolioPage.tsx",
+        "deleted": "src/components/PortfolioPage.tsx",
+        "lineText": "\"needle\": \"PortfolioPage.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 101,
+        "needle": "TradingPageContent.tsx",
+        "deleted": "src/components/TradingPageContent.tsx",
+        "lineText": "\"needle\": \"TradingPageContent.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 823,
+        "needle": "SignalFlowTransparencyDashboard.tsx",
+        "deleted": "src/components/dashboard/SignalFlowTransparencyDashboard.tsx",
+        "lineText": "\"needle\": \"SignalFlowTransparencyDashboard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 383,
+        "needle": "TradeForm.tsx",
+        "deleted": "src/components/TradeForm.tsx",
+        "lineText": "\"needle\": \"TradeForm.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 109,
+        "needle": "PortfolioChart.tsx",
+        "deleted": "src/components/PortfolioChart.tsx",
+        "lineText": "\"needle\": \"PortfolioChart.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 117,
+        "needle": "KPICards.tsx",
+        "deleted": "src/components/KPICards.tsx",
+        "lineText": "\"needle\": \"KPICards.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 431,
+        "needle": "AlertPanel.tsx",
+        "deleted": "src/components/AlertPanel.tsx",
+        "lineText": "\"needle\": \"AlertPanel.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 391,
+        "needle": "WalletDropdown.tsx",
+        "deleted": "src/components/layout/WalletDropdown.tsx",
+        "lineText": "\"needle\": \"WalletDropdown.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 125,
+        "needle": "StrategySelectionModal.tsx",
+        "deleted": "src/components/StrategySelectionModal.tsx",
+        "lineText": "\"needle\": \"StrategySelectionModal.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 133,
+        "needle": "FlowBackground.tsx",
+        "deleted": "src/components/layout/FlowBackground.tsx",
+        "lineText": "\"needle\": \"FlowBackground.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1343,
+        "needle": "MacroEventHistory.tsx",
+        "deleted": "src/components/MacroEventHistory.tsx",
+        "lineText": "\"needle\": \"MacroEventHistory.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 575,
+        "needle": "NewsSentimentDashboard.tsx",
+        "deleted": "src/components/NewsSentimentDashboard.tsx",
+        "lineText": "\"needle\": \"NewsSentimentDashboard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1359,
+        "needle": "AccuracyDashboard.tsx",
+        "deleted": "src/components/signals/AccuracyDashboard.tsx",
+        "lineText": "\"needle\": \"AccuracyDashboard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 141,
+        "needle": "OrderForm.tsx",
+        "deleted": "src/components/OrderForm.tsx",
+        "lineText": "\"needle\": \"OrderForm.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 149,
+        "needle": "FuturesFundingPanel.tsx",
+        "deleted": "src/components/FuturesFundingPanel.tsx",
+        "lineText": "\"needle\": \"FuturesFundingPanel.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 655,
+        "needle": "accuracy-tracker.ts",
+        "deleted": "src/lib/strategy/accuracy-tracker.ts",
+        "lineText": "\"needle\": \"accuracy-tracker.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 157,
+        "needle": "PaperTradingStats.tsx",
+        "deleted": "src/components/PaperTradingStats.tsx",
+        "lineText": "\"needle\": \"PaperTradingStats.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 165,
+        "needle": "JournalPage.tsx",
+        "deleted": "src/components/JournalPage.tsx",
+        "lineText": "\"needle\": \"JournalPage.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 173,
+        "needle": "TraderTypeModal.tsx",
+        "deleted": "src/components/TraderTypeModal.tsx",
+        "lineText": "\"needle\": \"TraderTypeModal.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 927,
+        "needle": "MarketPressureCard.tsx",
+        "deleted": "src/components/dashboard/MarketPressureCard.tsx",
+        "lineText": "\"needle\": \"MarketPressureCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 181,
+        "needle": "OrderbookDepth.tsx",
+        "deleted": "src/components/OrderbookDepth.tsx",
+        "lineText": "\"needle\": \"OrderbookDepth.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 447,
+        "needle": "SignalHistoryPanel.tsx",
+        "deleted": "src/components/SignalHistoryPanel.tsx",
+        "lineText": "\"needle\": \"SignalHistoryPanel.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 607,
+        "needle": "TypeSwitcher.tsx",
+        "deleted": "src/components/TypeSwitcher.tsx",
+        "lineText": "\"needle\": \"TypeSwitcher.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 615,
+        "needle": "MacroCalendar.tsx",
+        "deleted": "src/components/MacroCalendar.tsx",
+        "lineText": "\"needle\": \"MacroCalendar.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 623,
+        "needle": "ETFFlowChart.tsx",
+        "deleted": "src/components/ETFFlowChart.tsx",
+        "lineText": "\"needle\": \"ETFFlowChart.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 967,
+        "needle": "MacroSurprise.tsx",
+        "deleted": "src/components/MacroSurprise.tsx",
+        "lineText": "\"needle\": \"MacroSurprise.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 189,
+        "needle": "PriceHeatmap.tsx",
+        "deleted": "src/components/PriceHeatmap.tsx",
+        "lineText": "\"needle\": \"PriceHeatmap.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1479,
+        "needle": "motion.tsx",
+        "deleted": "src/components/ui/motion.tsx",
+        "lineText": "\"needle\": \"motion.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 197,
+        "needle": "JournalEditor.tsx",
+        "deleted": "src/components/JournalEditor.tsx",
+        "lineText": "\"needle\": \"JournalEditor.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 205,
+        "needle": "JournalEntryCard.tsx",
+        "deleted": "src/components/JournalEntryCard.tsx",
+        "lineText": "\"needle\": \"JournalEntryCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 265,
+        "needle": "RecentTrades.tsx",
+        "deleted": "src/components/RecentTrades.tsx",
+        "lineText": "\"lineText\": \"Related components: src/components/TradingChart.tsx, src/components/OrderbookDepth.tsx, src/components/OrderForm.tsx, src/components/RecentTrades.t",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 999,
+        "needle": "CompanyProfileCard.tsx",
+        "deleted": "src/components/CompanyProfileCard.tsx",
+        "lineText": "\"needle\": \"CompanyProfileCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1007,
+        "needle": "OrderBookAggregation.tsx",
+        "deleted": "src/components/OrderBookAggregation.tsx",
+        "lineText": "\"needle\": \"OrderBookAggregation.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 703,
+        "needle": "CurrentDecisionPanel.tsx",
+        "deleted": "src/components/dashboard/CurrentDecisionPanel.tsx",
+        "lineText": "\"needle\": \"CurrentDecisionPanel.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 399,
+        "needle": "SignalList.tsx",
+        "deleted": "src/components/SignalList.tsx",
+        "lineText": "\"needle\": \"SignalList.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1023,
+        "needle": "SignalReliabilityCard.tsx",
+        "deleted": "src/components/dashboard/SignalReliabilityCard.tsx",
+        "lineText": "\"needle\": \"SignalReliabilityCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 479,
+        "needle": "useJournal.ts",
+        "deleted": "src/lib/hooks/useJournal.ts",
+        "lineText": "\"needle\": \"useJournal.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1031,
+        "needle": "ExecutionReadinessCard.tsx",
+        "deleted": "src/components/dashboard/ExecutionReadinessCard.tsx",
+        "lineText": "\"needle\": \"ExecutionReadinessCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 311,
+        "needle": "SignalFlowRail.tsx",
+        "deleted": "src/components/dashboard/SignalFlowRail.tsx",
+        "lineText": "\"needle\": \"SignalFlowRail.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 487,
+        "needle": "ScreenerTable.tsx",
+        "deleted": "src/components/ScreenerTable.tsx",
+        "lineText": "\"needle\": \"ScreenerTable.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1047,
+        "needle": "OpenOrders.tsx",
+        "deleted": "src/components/OpenOrders.tsx",
+        "lineText": "\"needle\": \"OpenOrders.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1055,
+        "needle": "MarketBreadthCard.tsx",
+        "deleted": "src/components/dashboard/MarketBreadthCard.tsx",
+        "lineText": "\"needle\": \"MarketBreadthCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 213,
+        "needle": "useWallet.ts",
+        "deleted": "src/lib/hooks/useWallet.ts",
+        "lineText": "\"needle\": \"useWallet.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 221,
+        "needle": "useWalletAutoReconnect.ts",
+        "deleted": "src/lib/hooks/useWalletAutoReconnect.ts",
+        "lineText": "\"needle\": \"useWalletAutoReconnect.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 335,
+        "needle": "CorrelationMatrix.tsx",
+        "deleted": "src/components/CorrelationMatrix.tsx",
+        "lineText": "\"needle\": \"CorrelationMatrix.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1087,
+        "needle": "StrategySwitcher.tsx",
+        "deleted": "src/components/StrategySwitcher.tsx",
+        "lineText": "\"needle\": \"StrategySwitcher.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1631,
+        "needle": "Polish.tsx",
+        "deleted": "src/components/ui/Polish.tsx",
+        "lineText": "\"needle\": \"Polish.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 503,
+        "needle": "AnalyticsDashboard.tsx",
+        "deleted": "src/components/AnalyticsDashboard.tsx",
+        "lineText": "\"needle\": \"AnalyticsDashboard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 229,
+        "needle": "useDashboardMetrics.ts",
+        "deleted": "src/lib/hooks/useDashboardMetrics.ts",
+        "lineText": "\"needle\": \"useDashboardMetrics.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1655,
+        "needle": "LiveOrderbookRow.tsx",
+        "deleted": "src/components/signals/LiveOrderbookRow.tsx",
+        "lineText": "\"needle\": \"LiveOrderbookRow.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1663,
+        "needle": "PaperCapitalSetup.tsx",
+        "deleted": "src/components/PaperCapitalSetup.tsx",
+        "lineText": "\"needle\": \"PaperCapitalSetup.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 735,
+        "needle": "SignalThesisLayer.tsx",
+        "deleted": "src/components/dashboard/SignalThesisLayer.tsx",
+        "lineText": "\"needle\": \"SignalThesisLayer.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 743,
+        "needle": "EvidenceFlow.tsx",
+        "deleted": "src/components/dashboard/EvidenceFlow.tsx",
+        "lineText": "\"needle\": \"EvidenceFlow.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1687,
+        "needle": "ErrorBoundary.tsx",
+        "deleted": "src/components/ui/ErrorBoundary.tsx",
+        "lineText": "\"needle\": \"ErrorBoundary.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 751,
+        "needle": "SignalStream.tsx",
+        "deleted": "src/components/dashboard/SignalStream.tsx",
+        "lineText": "\"needle\": \"SignalStream.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1111,
+        "needle": "RecentTradesList.tsx",
+        "deleted": "src/components/RecentTradesList.tsx",
+        "lineText": "\"needle\": \"RecentTradesList.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 631,
+        "needle": "eip712.ts",
+        "deleted": "src/lib/eip712.ts",
+        "lineText": "\"needle\": \"eip712.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1119,
+        "needle": "useScreener.ts",
+        "deleted": "src/lib/hooks/useScreener.ts",
+        "lineText": "\"needle\": \"useScreener.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 295,
+        "needle": "AISignalGenerator.tsx",
+        "deleted": "src/components/AISignalGenerator.tsx",
+        "lineText": "\"needle\": \"AISignalGenerator.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 511,
+        "needle": "EquityCurve.tsx",
+        "deleted": "src/components/EquityCurve.tsx",
+        "lineText": "\"needle\": \"EquityCurve.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 767,
+        "needle": "AIReasoning.tsx",
+        "deleted": "src/components/AIReasoning.tsx",
+        "lineText": "\"needle\": \"AIReasoning.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 519,
+        "needle": "RiskMetrics.tsx",
+        "deleted": "src/components/RiskMetrics.tsx",
+        "lineText": "\"needle\": \"RiskMetrics.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 527,
+        "needle": "DrawdownChart.tsx",
+        "deleted": "src/components/DrawdownChart.tsx",
+        "lineText": "\"needle\": \"DrawdownChart.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1767,
+        "needle": "useLiveOrderbook.ts",
+        "deleted": "src/lib/hooks/useLiveOrderbook.ts",
+        "lineText": "\"needle\": \"useLiveOrderbook.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1127,
+        "needle": "PerpsPositions.tsx",
+        "deleted": "src/components/PerpsPositions.tsx",
+        "lineText": "\"needle\": \"PerpsPositions.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1135,
+        "needle": "ChartErrorBoundary.tsx",
+        "deleted": "src/components/ui/ChartErrorBoundary.tsx",
+        "lineText": "\"needle\": \"ChartErrorBoundary.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1791,
+        "needle": "useAISignal.ts",
+        "deleted": "src/lib/hooks/useAISignal.ts",
+        "lineText": "\"needle\": \"useAISignal.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1799,
+        "needle": "TradeProfileBar.tsx",
+        "deleted": "src/components/TradeProfileBar.tsx",
+        "lineText": "\"needle\": \"TradeProfileBar.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 237,
+        "needle": "MobileBottomNav.tsx",
+        "deleted": "src/components/layout/MobileBottomNav.tsx",
+        "lineText": "\"needle\": \"MobileBottomNav.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1815,
+        "needle": "FavoriteTickerBar.tsx",
+        "deleted": "src/components/layout/FavoriteTickerBar.tsx",
+        "lineText": "\"needle\": \"FavoriteTickerBar.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1151,
+        "needle": "useRecentTrades.ts",
+        "deleted": "src/lib/hooks/useRecentTrades.ts",
+        "lineText": "\"needle\": \"useRecentTrades.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 535,
+        "needle": "MarketOverviewPage.tsx",
+        "deleted": "src/components/MarketOverviewPage.tsx",
+        "lineText": "\"needle\": \"MarketOverviewPage.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1159,
+        "needle": "useCorrelation.ts",
+        "deleted": "src/lib/hooks/useCorrelation.ts",
+        "lineText": "\"needle\": \"useCorrelation.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 543,
+        "needle": "analytics.ts",
+        "deleted": "src/lib/utils/analytics.ts",
+        "lineText": "\"needle\": \"analytics.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1855,
+        "needle": "useFavoriteTickers.ts",
+        "deleted": "src/lib/hooks/useFavoriteTickers.ts",
+        "lineText": "\"needle\": \"useFavoriteTickers.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1863,
+        "needle": "ConfidenceGauge.tsx",
+        "deleted": "src/components/ui/ConfidenceGauge.tsx",
+        "lineText": "\"needle\": \"ConfidenceGauge.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1871,
+        "needle": "useSodexPerpsPositions.ts",
+        "deleted": "src/lib/hooks/useSodexPerpsPositions.ts",
+        "lineText": "\"needle\": \"useSodexPerpsPositions.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1175,
+        "needle": "HighLowRange.tsx",
+        "deleted": "src/components/HighLowRange.tsx",
+        "lineText": "\"needle\": \"HighLowRange.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1887,
+        "needle": "WelcomeMotionBackground.tsx",
+        "deleted": "src/components/layout/WelcomeMotionBackground.tsx",
+        "lineText": "\"needle\": \"WelcomeMotionBackground.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1183,
+        "needle": "useMarketaux.ts",
+        "deleted": "src/lib/hooks/useMarketaux.ts",
+        "lineText": "\"needle\": \"useMarketaux.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 657,
+        "needle": "risk.ts",
+        "deleted": "src/lib/utils/risk.ts",
+        "lineText": "\"lineText\": \"- **Excluded — deleted as dead code** (confirmed zero importers; Lead approved deletion): `src/lib/strategy/accuracy-tracker.ts`, `src/lib/utils/ri",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1911,
+        "needle": "SectionCard.tsx",
+        "deleted": "src/components/shared/SectionCard.tsx",
+        "lineText": "\"needle\": \"SectionCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1191,
+        "needle": "SpreadIndicator.tsx",
+        "deleted": "src/components/SpreadIndicator.tsx",
+        "lineText": "\"needle\": \"SpreadIndicator.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 245,
+        "needle": "DashboardIntroGate.tsx",
+        "deleted": "src/components/layout/DashboardIntroGate.tsx",
+        "lineText": "\"needle\": \"DashboardIntroGate.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 551,
+        "needle": "journal.ts",
+        "deleted": "src/lib/types/journal.ts",
+        "lineText": "\"needle\": \"journal.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1215,
+        "needle": "useETFFlow.ts",
+        "deleted": "src/lib/hooks/useETFFlow.ts",
+        "lineText": "\"needle\": \"useETFFlow.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1223,
+        "needle": "correlation.ts",
+        "deleted": "src/lib/api/correlation.ts",
+        "lineText": "\"needle\": \"correlation.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 1231,
+        "needle": "recent-trades.ts",
+        "deleted": "src/lib/api/recent-trades.ts",
+        "lineText": "\"needle\": \"recent-trades.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 679,
+        "needle": "format.ts",
+        "deleted": "src/lib/utils/format.ts",
+        "lineText": "\"needle\": \"format.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 647,
+        "needle": "dashboard-metrics.ts",
+        "deleted": "src/lib/api/dashboard-metrics.ts",
+        "lineText": "\"needle\": \"dashboard-metrics.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/final-verification.json",
+        "line": 4427,
+        "needle": "PageHeader.tsx",
+        "deleted": "src/components/ui/PageHeader.tsx",
+        "lineText": "\"path\": \"src/components/ui/PageHeader.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/deadcode/holds.json",
+        "line": 2,
+        "needle": "dashboard-metrics.ts",
+        "deleted": "src/lib/api/dashboard-metrics.ts",
+        "lineText": "\"note\": \"No holds. dashboard-metrics.ts released by bugs (relays Lead review decision): test removed, zero importers; designated dead production code.\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 22,
+        "needle": "DocsPage.tsx",
+        "deleted": "src/components/DocsPage.tsx",
+        "lineText": "4\tsrc/components/DocsPage.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 37,
+        "needle": "StrategyConfig.tsx",
+        "deleted": "src/components/StrategyConfig.tsx",
+        "lineText": "3\tsrc/components/StrategyConfig.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 74,
+        "needle": "PortfolioPage.tsx",
+        "deleted": "src/components/PortfolioPage.tsx",
+        "lineText": "2\tsrc/components/PortfolioPage.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 17,
+        "needle": "TradingPageContent.tsx",
+        "deleted": "src/components/TradingPageContent.tsx",
+        "lineText": "5\tsrc/components/TradingPageContent.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 204,
+        "needle": "SignalFlowTransparencyDashboard.tsx",
+        "deleted": "src/components/dashboard/SignalFlowTransparencyDashboard.tsx",
+        "lineText": "1\tsrc/components/dashboard/SignalFlowTransparencyDashboard.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 112,
+        "needle": "TradeForm.tsx",
+        "deleted": "src/components/TradeForm.tsx",
+        "lineText": "1\tsrc/components/TradeForm.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 52,
+        "needle": "PortfolioChart.tsx",
+        "deleted": "src/components/PortfolioChart.tsx",
+        "lineText": "2\tsrc/components/PortfolioChart.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 19,
+        "needle": "KPICards.tsx",
+        "deleted": "src/components/KPICards.tsx",
+        "lineText": "4\tsrc/components/KPICards.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 61,
+        "needle": "WalletDropdown.tsx",
+        "deleted": "src/components/layout/WalletDropdown.tsx",
+        "lineText": "2\tsrc/components/layout/WalletDropdown.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 10,
+        "needle": "StrategySelectionModal.tsx",
+        "deleted": "src/components/StrategySelectionModal.tsx",
+        "lineText": "8\tsrc/components/StrategySelectionModal.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 221,
+        "needle": "FlowBackground.tsx",
+        "deleted": "src/components/layout/FlowBackground.tsx",
+        "lineText": "1\tsrc/components/layout/FlowBackground.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 70,
+        "needle": "NewsSentimentDashboard.tsx",
+        "deleted": "src/components/NewsSentimentDashboard.tsx",
+        "lineText": "2\tsrc/components/NewsSentimentDashboard.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 124,
+        "needle": "OrderForm.tsx",
+        "deleted": "src/components/OrderForm.tsx",
+        "lineText": "1\tsrc/components/OrderForm.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 201,
+        "needle": "FuturesFundingPanel.tsx",
+        "deleted": "src/components/FuturesFundingPanel.tsx",
+        "lineText": "1\tsrc/components/FuturesFundingPanel.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 122,
+        "needle": "PaperTradingStats.tsx",
+        "deleted": "src/components/PaperTradingStats.tsx",
+        "lineText": "1\tsrc/components/PaperTradingStats.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 151,
+        "needle": "JournalPage.tsx",
+        "deleted": "src/components/JournalPage.tsx",
+        "lineText": "1\tsrc/components/JournalPage.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 121,
+        "needle": "TraderTypeModal.tsx",
+        "deleted": "src/components/TraderTypeModal.tsx",
+        "lineText": "1\tsrc/components/TraderTypeModal.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 214,
+        "needle": "MarketPressureCard.tsx",
+        "deleted": "src/components/dashboard/MarketPressureCard.tsx",
+        "lineText": "1\tsrc/components/dashboard/MarketPressureCard.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 36,
+        "needle": "OrderbookDepth.tsx",
+        "deleted": "src/components/OrderbookDepth.tsx",
+        "lineText": "3\tsrc/components/OrderbookDepth.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 125,
+        "needle": "TypeSwitcher.tsx",
+        "deleted": "src/components/TypeSwitcher.tsx",
+        "lineText": "1\tsrc/components/TypeSwitcher.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 69,
+        "needle": "MacroCalendar.tsx",
+        "deleted": "src/components/MacroCalendar.tsx",
+        "lineText": "2\tsrc/components/MacroCalendar.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 68,
+        "needle": "ETFFlowChart.tsx",
+        "deleted": "src/components/ETFFlowChart.tsx",
+        "lineText": "2\tsrc/components/ETFFlowChart.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 77,
+        "needle": "MacroSurprise.tsx",
+        "deleted": "src/components/MacroSurprise.tsx",
+        "lineText": "2\tsrc/components/MacroSurprise.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 148,
+        "needle": "PriceHeatmap.tsx",
+        "deleted": "src/components/PriceHeatmap.tsx",
+        "lineText": "1\tsrc/components/PriceHeatmap.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 149,
+        "needle": "JournalEditor.tsx",
+        "deleted": "src/components/JournalEditor.tsx",
+        "lineText": "1\tsrc/components/JournalEditor.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 150,
+        "needle": "JournalEntryCard.tsx",
+        "deleted": "src/components/JournalEntryCard.tsx",
+        "lineText": "1\tsrc/components/JournalEntryCard.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 129,
+        "needle": "CompanyProfileCard.tsx",
+        "deleted": "src/components/CompanyProfileCard.tsx",
+        "lineText": "1\tsrc/components/CompanyProfileCard.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 131,
+        "needle": "OrderBookAggregation.tsx",
+        "deleted": "src/components/OrderBookAggregation.tsx",
+        "lineText": "1\tsrc/components/OrderBookAggregation.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 111,
+        "needle": "SignalList.tsx",
+        "deleted": "src/components/SignalList.tsx",
+        "lineText": "1\tsrc/components/SignalList.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 215,
+        "needle": "SignalReliabilityCard.tsx",
+        "deleted": "src/components/dashboard/SignalReliabilityCard.tsx",
+        "lineText": "1\tsrc/components/dashboard/SignalReliabilityCard.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 212,
+        "needle": "ExecutionReadinessCard.tsx",
+        "deleted": "src/components/dashboard/ExecutionReadinessCard.tsx",
+        "lineText": "1\tsrc/components/dashboard/ExecutionReadinessCard.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 133,
+        "needle": "ScreenerTable.tsx",
+        "deleted": "src/components/ScreenerTable.tsx",
+        "lineText": "1\tsrc/components/ScreenerTable.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 44,
+        "needle": "OpenOrders.tsx",
+        "deleted": "src/components/OpenOrders.tsx",
+        "lineText": "3\tsrc/components/OpenOrders.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 213,
+        "needle": "MarketBreadthCard.tsx",
+        "deleted": "src/components/dashboard/MarketBreadthCard.tsx",
+        "lineText": "1\tsrc/components/dashboard/MarketBreadthCard.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 26,
+        "needle": "useWallet.ts",
+        "deleted": "src/lib/hooks/useWallet.ts",
+        "lineText": "4\tsrc/lib/hooks/useWallet.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 96,
+        "needle": "useWalletAutoReconnect.ts",
+        "deleted": "src/lib/hooks/useWalletAutoReconnect.ts",
+        "lineText": "2\tsrc/lib/hooks/useWalletAutoReconnect.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 76,
+        "needle": "CorrelationMatrix.tsx",
+        "deleted": "src/components/CorrelationMatrix.tsx",
+        "lineText": "2\tsrc/components/CorrelationMatrix.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 156,
+        "needle": "StrategySwitcher.tsx",
+        "deleted": "src/components/StrategySwitcher.tsx",
+        "lineText": "1\tsrc/components/StrategySwitcher.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 55,
+        "needle": "useDashboardMetrics.ts",
+        "deleted": "src/lib/hooks/useDashboardMetrics.ts",
+        "lineText": "2\tsrc/lib/hooks/useDashboardMetrics.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 203,
+        "needle": "EvidenceFlow.tsx",
+        "deleted": "src/components/dashboard/EvidenceFlow.tsx",
+        "lineText": "1\tsrc/components/dashboard/EvidenceFlow.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 132,
+        "needle": "RecentTradesList.tsx",
+        "deleted": "src/components/RecentTradesList.tsx",
+        "lineText": "1\tsrc/components/RecentTradesList.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 140,
+        "needle": "useScreener.ts",
+        "deleted": "src/lib/hooks/useScreener.ts",
+        "lineText": "1\tsrc/lib/hooks/useScreener.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 202,
+        "needle": "ChartErrorBoundary.tsx",
+        "deleted": "src/components/ui/ChartErrorBoundary.tsx",
+        "lineText": "1\tsrc/components/ui/ChartErrorBoundary.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 222,
+        "needle": "MobileBottomNav.tsx",
+        "deleted": "src/components/layout/MobileBottomNav.tsx",
+        "lineText": "1\tsrc/components/layout/MobileBottomNav.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 78,
+        "needle": "useRecentTrades.ts",
+        "deleted": "src/lib/hooks/useRecentTrades.ts",
+        "lineText": "2\tsrc/lib/hooks/useRecentTrades.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 139,
+        "needle": "useCorrelation.ts",
+        "deleted": "src/lib/hooks/useCorrelation.ts",
+        "lineText": "1\tsrc/lib/hooks/useCorrelation.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 210,
+        "needle": "analytics.ts",
+        "deleted": "src/lib/utils/analytics.ts",
+        "lineText": "1\tsrc/lib/utils/analytics.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 130,
+        "needle": "HighLowRange.tsx",
+        "deleted": "src/components/HighLowRange.tsx",
+        "lineText": "1\tsrc/components/HighLowRange.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 159,
+        "needle": "useMarketaux.ts",
+        "deleted": "src/lib/hooks/useMarketaux.ts",
+        "lineText": "1\tsrc/lib/hooks/useMarketaux.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 134,
+        "needle": "SpreadIndicator.tsx",
+        "deleted": "src/components/SpreadIndicator.tsx",
+        "lineText": "1\tsrc/components/SpreadIndicator.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 145,
+        "needle": "DashboardIntroGate.tsx",
+        "deleted": "src/components/layout/DashboardIntroGate.tsx",
+        "lineText": "1\tsrc/components/layout/DashboardIntroGate.tsx",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 152,
+        "needle": "journal.ts",
+        "deleted": "src/lib/types/journal.ts",
+        "lineText": "1\tsrc/lib/types/journal.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 119,
+        "needle": "useETFFlow.ts",
+        "deleted": "src/lib/hooks/useETFFlow.ts",
+        "lineText": "1\tsrc/lib/hooks/useETFFlow.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 136,
+        "needle": "correlation.ts",
+        "deleted": "src/lib/api/correlation.ts",
+        "lineText": "1\tsrc/lib/api/correlation.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 137,
+        "needle": "recent-trades.ts",
+        "deleted": "src/lib/api/recent-trades.ts",
+        "lineText": "1\tsrc/lib/api/recent-trades.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits-by-file.md",
+        "line": 54,
+        "needle": "dashboard-metrics.ts",
+        "deleted": "src/lib/api/dashboard-metrics.ts",
+        "lineText": "2\tsrc/lib/api/dashboard-metrics.ts",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 342,
+        "needle": "DocsPage.tsx",
+        "deleted": "src/components/DocsPage.tsx",
+        "lineText": "\"path\": \"src/components/DocsPage.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 637,
+        "needle": "StrategyConfig.tsx",
+        "deleted": "src/components/StrategyConfig.tsx",
+        "lineText": "\"path\": \"src/components/StrategyConfig.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 690,
+        "needle": "PortfolioPage.tsx",
+        "deleted": "src/components/PortfolioPage.tsx",
+        "lineText": "\"path\": \"src/components/PortfolioPage.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 728,
+        "needle": "TradingPageContent.tsx",
+        "deleted": "src/components/TradingPageContent.tsx",
+        "lineText": "\"path\": \"src/components/TradingPageContent.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 2227,
+        "needle": "SignalFlowTransparencyDashboard.tsx",
+        "deleted": "src/components/dashboard/SignalFlowTransparencyDashboard.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/SignalFlowTransparencyDashboard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 265,
+        "needle": "TradeForm.tsx",
+        "deleted": "src/components/TradeForm.tsx",
+        "lineText": "\"path\": \"src/components/TradeForm.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 79,
+        "needle": "PortfolioChart.tsx",
+        "deleted": "src/components/PortfolioChart.tsx",
+        "lineText": "\"path\": \"src/components/PortfolioChart.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 60,
+        "needle": "KPICards.tsx",
+        "deleted": "src/components/KPICards.tsx",
+        "lineText": "\"path\": \"src/components/KPICards.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 275,
+        "needle": "WalletDropdown.tsx",
+        "deleted": "src/components/layout/WalletDropdown.tsx",
+        "lineText": "\"path\": \"src/components/layout/WalletDropdown.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1953,
+        "needle": "StrategySelectionModal.tsx",
+        "deleted": "src/components/StrategySelectionModal.tsx",
+        "lineText": "\"path\": \"src/components/StrategySelectionModal.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 2723,
+        "needle": "FlowBackground.tsx",
+        "deleted": "src/components/layout/FlowBackground.tsx",
+        "lineText": "\"path\": \"src/components/layout/FlowBackground.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 488,
+        "needle": "NewsSentimentDashboard.tsx",
+        "deleted": "src/components/NewsSentimentDashboard.tsx",
+        "lineText": "\"path\": \"src/components/NewsSentimentDashboard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 742,
+        "needle": "OrderForm.tsx",
+        "deleted": "src/components/OrderForm.tsx",
+        "lineText": "\"path\": \"src/components/OrderForm.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 2123,
+        "needle": "FuturesFundingPanel.tsx",
+        "deleted": "src/components/FuturesFundingPanel.tsx",
+        "lineText": "\"path\": \"src/components/FuturesFundingPanel.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 685,
+        "needle": "PaperTradingStats.tsx",
+        "deleted": "src/components/PaperTradingStats.tsx",
+        "lineText": "\"path\": \"src/components/PaperTradingStats.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1196,
+        "needle": "JournalPage.tsx",
+        "deleted": "src/components/JournalPage.tsx",
+        "lineText": "\"path\": \"src/components/JournalPage.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 671,
+        "needle": "TraderTypeModal.tsx",
+        "deleted": "src/components/TraderTypeModal.tsx",
+        "lineText": "\"path\": \"src/components/TraderTypeModal.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 2550,
+        "needle": "MarketPressureCard.tsx",
+        "deleted": "src/components/dashboard/MarketPressureCard.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/MarketPressureCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 613,
+        "needle": "OrderbookDepth.tsx",
+        "deleted": "src/components/OrderbookDepth.tsx",
+        "lineText": "\"path\": \"src/components/OrderbookDepth.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 813,
+        "needle": "TypeSwitcher.tsx",
+        "deleted": "src/components/TypeSwitcher.tsx",
+        "lineText": "\"path\": \"src/components/TypeSwitcher.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 483,
+        "needle": "MacroCalendar.tsx",
+        "deleted": "src/components/MacroCalendar.tsx",
+        "lineText": "\"path\": \"src/components/MacroCalendar.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 478,
+        "needle": "ETFFlowChart.tsx",
+        "deleted": "src/components/ETFFlowChart.tsx",
+        "lineText": "\"path\": \"src/components/ETFFlowChart.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 939,
+        "needle": "MacroSurprise.tsx",
+        "deleted": "src/components/MacroSurprise.tsx",
+        "lineText": "\"path\": \"src/components/MacroSurprise.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1158,
+        "needle": "PriceHeatmap.tsx",
+        "deleted": "src/components/PriceHeatmap.tsx",
+        "lineText": "\"path\": \"src/components/PriceHeatmap.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1186,
+        "needle": "JournalEditor.tsx",
+        "deleted": "src/components/JournalEditor.tsx",
+        "lineText": "\"path\": \"src/components/JournalEditor.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1191,
+        "needle": "JournalEntryCard.tsx",
+        "deleted": "src/components/JournalEntryCard.tsx",
+        "lineText": "\"path\": \"src/components/JournalEntryCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 914,
+        "needle": "CompanyProfileCard.tsx",
+        "deleted": "src/components/CompanyProfileCard.tsx",
+        "lineText": "\"path\": \"src/components/CompanyProfileCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 944,
+        "needle": "OrderBookAggregation.tsx",
+        "deleted": "src/components/OrderBookAggregation.tsx",
+        "lineText": "\"path\": \"src/components/OrderBookAggregation.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 255,
+        "needle": "SignalList.tsx",
+        "deleted": "src/components/SignalList.tsx",
+        "lineText": "\"path\": \"src/components/SignalList.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 2560,
+        "needle": "SignalReliabilityCard.tsx",
+        "deleted": "src/components/dashboard/SignalReliabilityCard.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/SignalReliabilityCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 2535,
+        "needle": "ExecutionReadinessCard.tsx",
+        "deleted": "src/components/dashboard/ExecutionReadinessCard.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/ExecutionReadinessCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 954,
+        "needle": "ScreenerTable.tsx",
+        "deleted": "src/components/ScreenerTable.tsx",
+        "lineText": "\"path\": \"src/components/ScreenerTable.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1397,
+        "needle": "OpenOrders.tsx",
+        "deleted": "src/components/OpenOrders.tsx",
+        "lineText": "\"path\": \"src/components/OpenOrders.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 2545,
+        "needle": "MarketBreadthCard.tsx",
+        "deleted": "src/components/dashboard/MarketBreadthCard.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/MarketBreadthCard.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1290,
+        "needle": "useWallet.ts",
+        "deleted": "src/lib/hooks/useWallet.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useWallet.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 2148,
+        "needle": "useWalletAutoReconnect.ts",
+        "deleted": "src/lib/hooks/useWalletAutoReconnect.ts",
+        "lineText": "\"body\": \"Security hardening — addresses audit issues 17, error recovery:\\n\\nError Message Sanitization:\\n- /api/signals/analyze: log full error server-side, ret",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 919,
+        "needle": "CorrelationMatrix.tsx",
+        "deleted": "src/components/CorrelationMatrix.tsx",
+        "lineText": "\"path\": \"src/components/CorrelationMatrix.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1407,
+        "needle": "StrategySwitcher.tsx",
+        "deleted": "src/components/StrategySwitcher.tsx",
+        "lineText": "\"path\": \"src/components/StrategySwitcher.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 118,
+        "needle": "useDashboardMetrics.ts",
+        "deleted": "src/lib/hooks/useDashboardMetrics.ts",
+        "lineText": "\"body\": \"- New lib/api/dashboard-metrics.ts: validation helpers (parseNumber, formatUsd, formatPercent, isFresh) + KPI computation functions (compute24hVolume, ",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 2222,
+        "needle": "EvidenceFlow.tsx",
+        "deleted": "src/components/dashboard/EvidenceFlow.tsx",
+        "lineText": "\"path\": \"src/components/dashboard/EvidenceFlow.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 949,
+        "needle": "RecentTradesList.tsx",
+        "deleted": "src/components/RecentTradesList.tsx",
+        "lineText": "\"path\": \"src/components/RecentTradesList.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1019,
+        "needle": "useScreener.ts",
+        "deleted": "src/lib/hooks/useScreener.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useScreener.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 2148,
+        "needle": "ChartErrorBoundary.tsx",
+        "deleted": "src/components/ui/ChartErrorBoundary.tsx",
+        "lineText": "\"body\": \"Security hardening — addresses audit issues 17, error recovery:\\n\\nError Message Sanitization:\\n- /api/signals/analyze: log full error server-side, ret",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 2893,
+        "needle": "MobileBottomNav.tsx",
+        "deleted": "src/components/layout/MobileBottomNav.tsx",
+        "lineText": "\"path\": \"src/components/layout/MobileBottomNav.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1014,
+        "needle": "useRecentTrades.ts",
+        "deleted": "src/lib/hooks/useRecentTrades.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useRecentTrades.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1004,
+        "needle": "useCorrelation.ts",
+        "deleted": "src/lib/hooks/useCorrelation.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useCorrelation.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 2481,
+        "needle": "analytics.ts",
+        "deleted": "src/lib/utils/analytics.ts",
+        "lineText": "\"path\": \"src/lib/utils/analytics.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 924,
+        "needle": "HighLowRange.tsx",
+        "deleted": "src/components/HighLowRange.tsx",
+        "lineText": "\"path\": \"src/components/HighLowRange.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1462,
+        "needle": "useMarketaux.ts",
+        "deleted": "src/lib/hooks/useMarketaux.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useMarketaux.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 959,
+        "needle": "SpreadIndicator.tsx",
+        "deleted": "src/components/SpreadIndicator.tsx",
+        "lineText": "\"path\": \"src/components/SpreadIndicator.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1082,
+        "needle": "DashboardIntroGate.tsx",
+        "deleted": "src/components/layout/DashboardIntroGate.tsx",
+        "lineText": "\"path\": \"src/components/layout/DashboardIntroGate.tsx\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 1201,
+        "needle": "journal.ts",
+        "deleted": "src/lib/types/journal.ts",
+        "lineText": "\"path\": \"src/lib/types/journal.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 503,
+        "needle": "useETFFlow.ts",
+        "deleted": "src/lib/hooks/useETFFlow.ts",
+        "lineText": "\"path\": \"src/lib/hooks/useETFFlow.ts\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 876,
+        "needle": "correlation.ts",
+        "deleted": "src/lib/api/correlation.ts",
+        "lineText": "\"body\": \"API Layer:\\n- Add getRecentTrades() to SoDEX client + /api/trades/recent route\\n- Add /api/screener route (enriched pair screener with marketcap/rank)\\",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 876,
+        "needle": "recent-trades.ts",
+        "deleted": "src/lib/api/recent-trades.ts",
+        "lineText": "\"body\": \"API Layer:\\n- Add getRecentTrades() to SoDEX client + /api/trades/recent route\\n- Add /api/screener route (enriched pair screener with marketcap/rank)\\",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/history/fix-commits.json",
+        "line": 118,
+        "needle": "dashboard-metrics.ts",
+        "deleted": "src/lib/api/dashboard-metrics.ts",
+        "lineText": "\"body\": \"- New lib/api/dashboard-metrics.ts: validation helpers (parseNumber, formatUsd, formatPercent, isFresh) + KPI computation functions (compute24hVolume, ",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/invariants/SUMMARY.md",
+        "line": 87,
+        "needle": "accuracy-tracker.ts",
+        "deleted": "src/lib/strategy/accuracy-tracker.ts",
+        "lineText": "4. Dead-code exclusions: `accuracy-tracker.ts`, `utils/risk.ts`, `utils/format.ts` deleted by the deadcode workstream with Lead approval; their invariants are u",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/invariants/SUMMARY.md",
+        "line": 87,
+        "needle": "risk.ts",
+        "deleted": "src/lib/utils/risk.ts",
+        "lineText": "4. Dead-code exclusions: `accuracy-tracker.ts`, `utils/risk.ts`, `utils/format.ts` deleted by the deadcode workstream with Lead approval; their invariants are u",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/invariants/SUMMARY.md",
+        "line": 87,
+        "needle": "format.ts",
+        "deleted": "src/lib/utils/format.ts",
+        "lineText": "4. Dead-code exclusions: `accuracy-tracker.ts`, `utils/risk.ts`, `utils/format.ts` deleted by the deadcode workstream with Lead approval; their invariants are u",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/invariants/counterexamples/paper-trading-math.json",
+        "line": 12,
+        "needle": "OrderForm.tsx",
+        "deleted": "src/components/OrderForm.tsx",
+        "lineText": "\"engineRule\": \"lev = clamp(1, 100, requested) only; OrderForm.tsx caps in the UI, openTrade does not\",",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/invariants/tools/generate-docs.py",
+        "line": 338,
+        "needle": "accuracy-tracker.ts",
+        "deleted": "src/lib/strategy/accuracy-tracker.ts",
+        "lineText": "w(\"- **Excluded — deleted as dead code** (confirmed zero importers; Lead approved deletion): `src/lib/strategy/accuracy-tracker.ts`, `src/lib/utils/risk.ts`, `s",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/invariants/tools/generate-docs.py",
+        "line": 338,
+        "needle": "eip712.ts",
+        "deleted": "src/lib/eip712.ts",
+        "lineText": "w(\"- **Excluded — deleted as dead code** (confirmed zero importers; Lead approved deletion): `src/lib/strategy/accuracy-tracker.ts`, `src/lib/utils/risk.ts`, `s",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/invariants/tools/generate-docs.py",
+        "line": 338,
+        "needle": "risk.ts",
+        "deleted": "src/lib/utils/risk.ts",
+        "lineText": "w(\"- **Excluded — deleted as dead code** (confirmed zero importers; Lead approved deletion): `src/lib/strategy/accuracy-tracker.ts`, `src/lib/utils/risk.ts`, `s",
+        "runtimeImport": false
+      },
+      {
+        "file": "reports/invariants/tools/generate-docs.py",
+        "line": 338,
+        "needle": "format.ts",
+        "deleted": "src/lib/utils/format.ts",
+        "lineText": "w(\"- **Excluded — deleted as dead code** (confirmed zero importers; Lead approved deletion): `src/lib/strategy/accuracy-tracker.ts`, `src/lib/utils/risk.ts`, `s",
+        "runtimeImport": false
+      }
+    ],
+    "configHits": [],
+    "verdict": "ZERO-RUNTIME-REFERENCES"
+  },
+  "reachability": {
+    "remainingDead": [],
+    "testOnlyHeld": [],
+    "typeOnlyHeld": [
+      {
+        "path": "src/lib/api-auth/context.ts",
+        "lines": 38
+      },
+      {
+        "path": "src/lib/api/screener.ts",
+        "lines": 45
+      },
+      {
+        "path": "src/lib/dashboard/types.ts",
+        "lines": 105
+      },
+      {
+        "path": "src/lib/sodex-types.ts",
+        "lines": 15
+      },
+      {
+        "path": "src/lib/strategy/signal-engine-v2/types.ts",
+        "lines": 107
+      },
+      {
+        "path": "src/lib/types/alert.ts",
+        "lines": 41
+      },
+      {
+        "path": "src/lib/types/datasource.ts",
+        "lines": 43
+      },
+      {
+        "path": "src/lib/types/signal.ts",
+        "lines": 193
+      },
+      {
+        "path": "src/lib/types/trade.ts",
+        "lines": 86
+      }
+    ],
+    "reachableFiles": 208,
+    "reachableLines": 29143,
+    "entrypoints": 65
+  },
+  "holds": [],
+  "leftoverDeletionPlan": 0,
+  "finalGate": "see .ci/logs/deadcode-gate-final.log + reports/deadcode/gate-attribution-final.json"
+}

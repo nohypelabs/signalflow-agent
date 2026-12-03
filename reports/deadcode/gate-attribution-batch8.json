@@ -1,0 +1,29 @@
+{
+  "log": ".ci/logs/deadcode-gate-final3.log",
+  "gatePassed": false,
+  "stages": [
+    "✔ typecheck (1796297088s)",
+    "✖ lint failed (exit 1, 1796297104s)",
+    "✖ tests failed (exit 1, 1796297109s)"
+  ],
+  "tsc": {
+    "total": 0,
+    "byArea": {},
+    "srcErrors": []
+  },
+  "lint": {
+    "errorCount": 1,
+    "problemLine": "✖ 47 problems (1 error, 46 warnings)",
+    "srcErrorFiles": [],
+    "allErrorFiles": {
+      "scripts/e2e/mock-upstream.cjs": 1
+    }
+  },
+  "tests": {
+    "failingFiles": [
+      "tests/regression/live-source-invariants.test.ts"
+    ]
+  },
+  "deletedPathMentions": [],
+  "scopedVerdict": "SRC-CLEAN"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ID-1",
+  "severity": "medium (Lead shortlisted fix)",
+  "title": "signal id Date.now() collisions — FIXED (monotonic sequence suffix)",
+  "frozenClockMs": 1700000000000,
+  "first": "v2-btc-1700000000000",
+  "second": "v2-btc-1700000000000",
+  "collide": true,
+  "realClockExample": "v2-btc-1796296593490",
+  "proposedFix": "append a monotonic counter or crypto.randomUUID() suffix; keep the readable prefix",
+  "fixRisk": "low — additive id suffix only",
+  "status": "FIXED",
+  "fixedOn": "2026-12-03",
+  "fixedIn": "TRNG-ID-FIX (commit hash in docs/INVARIANTS.md §9)",
+  "newFormat": "v2-<base>-<Date.now()>-<module-level monotonic sequence>",
+  "postFixVerification": {
+    "frozenClockMs": 1700000000000,
+    "idsUnderFrozenClock": [
+      "v2-btc-1700000000000-1",
+      "v2-btc-1700000000000-2",
+      "v2-btc-1700000000000-3",
+      "v2-btc-1700000000000-4",
+      "v2-btc-1700000000000-5"
+    ],
+    "allUniqueUnderFrozenClock": true,
+    "realClockSampleIds": [
+      "v2-btc-1796297526972-6",
+      "v2-btc-1796297526973-7",
+      "v2-btc-1796297526975-8",
+      "v2-btc-1796297526976-9",
+      "v2-btc-1796297526977-10"
+    ],
+    "allUniqueUnderRealClock": true,
+    "regressionTest": "tests/invariants/signal-builder.test.ts :: I-BUILD-ID-UNIQUE, I-BUILD-ID-FORMAT"
+  },
+  "oldFormat": "id is the primary key for signal history / paper-trade signalId linkage"
+}

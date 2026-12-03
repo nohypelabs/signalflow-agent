@@ -1,0 +1,13 @@
+{
+  "id": "GUARD-1",
+  "severity": "none (harmless dead path)",
+  "title": "applyCoverageGuardrail is a no-op on every classifySignal output",
+  "algebraicProof": [
+    "guardrail maps HOLD -> WEAK_LONG only when score>=56 && bullishCount>=2 && bearishCount===0",
+    "classifySignal already returns WEAK_LONG whenever score>54 && bullishCount>=2 (earlier branch), so a HOLD with score>=56 && bullishCount>=2 is unreachable",
+    "symmetric for WEAK_SHORT (guardrail needs score<=44 && bearishCount>=2; classify needs score<46 && bearishCount>=2)",
+    "therefore guardrail(confluence, classifySignal(confluence)) === classifySignal(confluence) for all inputs"
+  ],
+  "empiricalCover": "property test: tests/invariants/signal-scoring.test.ts :: I-GUARDRAIL-IDEMPOTENT (fast-check over random factor sets)",
+  "fixRisk": "none — leave as documented dead path or delete"
+}

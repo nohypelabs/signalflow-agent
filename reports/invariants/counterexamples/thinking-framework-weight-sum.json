@@ -1,0 +1,54 @@
+{
+  "id": "TF-1",
+  "severity": "medium (product decision required)",
+  "title": "applyThinkingFramework's 'Re-normalizes weights to ~100' contract fails for custom profiles because final safety clamps run after renormalisation",
+  "contracts": [
+    "thinking-framework.ts: '// Re-normalizes weights to ~100'",
+    "thinking-framework.ts Principle 3: 'No individual factor may exceed ~45%'"
+  ],
+  "counterexamples": [
+    {
+      "type": "position",
+      "input": {
+        "trend": 0,
+        "momentum": 60,
+        "volatility": 60,
+        "volume": 60,
+        "structure": 60
+      },
+      "output": {
+        "trend": 35,
+        "momentum": 25,
+        "volatility": 8,
+        "volume": 25,
+        "structure": 25
+      },
+      "weightSum": 118
+    },
+    {
+      "type": "scalping",
+      "input": {
+        "trend": 60,
+        "momentum": 0,
+        "volatility": 60,
+        "volume": 60,
+        "structure": 60
+      },
+      "output": {
+        "trend": 25,
+        "momentum": 30,
+        "volatility": 25,
+        "volume": 25,
+        "structure": 10
+      },
+      "weightSum": 115
+    }
+  ],
+  "alsoRefuted": {
+    "cap45": "default position profile under TRENDING_UP yields trend=47 (>45)",
+    "sanitizeDoesNotNormalise": "sanitizeStrategyConfig clamps each weight to [0,60] only, e.g. all-60 profile keeps sum 300"
+  },
+  "downstreamScale": "custom 118-pt profile passed via typeProfiles multiplies the 5 base factor contribution by 1.18 (total weight sum 1.57 vs 1.39 default on the measured battery)",
+  "quantifiedImpactFile": "reports/invariants/custom-profile-impact.json",
+  "fixRisk": "product decision — affects all classification thresholds"
+}

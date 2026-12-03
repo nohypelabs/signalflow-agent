@@ -56,6 +56,35 @@ export interface SMCAnalysis {
   smcDetail: string;
 }
 
+/**
+ * OHLC parsed once from the raw SoDEX string fields. Internal helpers all take
+ * this shape so a full SMC analysis performs exactly one parse pass over the
+ * klines (previously each helper re-parsed the fields it needed: 11 arrays per
+ * call instead of 4).
+ */
+export interface ParsedKlines {
+  opens: number[];
+  highs: number[];
+  lows: number[];
+  closes: number[];
+}
+
+export function parseKlines(klines: SoDEXKline[]): ParsedKlines {
+  const n = klines.length;
+  const opens = new Array<number>(n);
+  const highs = new Array<number>(n);
+  const lows = new Array<number>(n);
+  const closes = new Array<number>(n);
+  for (let i = 0; i < n; i++) {
+    const kline = klines[i];
+    opens[i] = parseFloat(kline.o);
+    highs[i] = parseFloat(kline.h);
+    lows[i] = parseFloat(kline.l);
+    closes[i] = parseFloat(kline.c);
+  }
+  return { opens, highs, lows, closes };
+}
+
 function findSwingHighs(lows: number[], highs: number[], lookback: number): number[] {
   const swings: number[] = [];
   for (let i = lookback; i < highs.length - lookback; i++) {
@@ -86,16 +115,14 @@ function findSwingLows(lows: number[], highs: number[], lookback: number): numbe
   return swings;
 }
 
-function detectOrderBlocks(klines: SoDEXKline[], swingHighs: number[], swingLows: number[]): OrderBlock[] {
+function detectOrderBlocks(bars: ParsedKlines, swingHighs: number[], swingLows: number[]): OrderBlock[] {
   const obs: OrderBlock[] = [];
-  const closes = klines.map(k => parseFloat(k.c));
-  const highs = klines.map(k => parseFloat(k.h));
-  const lows = klines.map(k => parseFloat(k.l));
-  const opens = klines.map(k => parseFloat(k.o));
+  const { opens, highs, lows, closes } = bars;
+  const barCount = closes.length;
 
   // Bullish OB: bearish candle before strong bullish move
   for (const swingIdx of swingLows) {
-    if (swingIdx < 2 || swingIdx >= klines.length - 1) continue;
+    if (swingIdx < 2 || swingIdx >= barCount - 1) continue;
 
     const prevCandle = { open: opens[swingIdx - 1], close: closes[swingIdx - 1], high: highs[swingIdx - 1], low: lows[swingIdx - 1] };
     const swingCandle = { open: opens[swingIdx], close: closes[swingIdx], high: highs[swingIdx], low: lows[swingIdx] };
@@ -125,7 +152,7 @@ function detectOrderBlocks(klines: SoDEXKline[], swingHighs: number[], swingLows
 
   // Bearish OB: bullish candle before strong bearish move
   for (const swingIdx of swingHighs) {
-    if (swingIdx < 2 || swingIdx >= klines.length - 1) continue;
+    if (swingIdx < 2 || swingIdx >= barCount - 1) continue;
 
     const prevCandle = { open: opens[swingIdx - 1], close: closes[swingIdx - 1], high: highs[swingIdx - 1], low: lows[swingIdx - 1] };
     const swingCandle = { open: opens[swingIdx], close: closes[swingIdx], high: highs[swingIdx], low: lows[swingIdx] };
@@ -155,13 +182,12 @@ function detectOrderBlocks(klines: SoDEXKline[], swingHighs: number[], swingLows
   return obs.slice(-5);
 }
 
-function detectFairValueGaps(klines: SoDEXKline[]): FairValueGap[] {
+function detectFairValueGaps(bars: ParsedKlines): FairValueGap[] {
   const fvgs: FairValueGap[] = [];
-  const highs = klines.map(k => parseFloat(k.h));
-  const lows = klines.map(k => parseFloat(k.l));
-  const closes = klines.map(k => parseFloat(k.c));
+  const { highs, lows, closes } = bars;
+  const barCount = closes.length;
 
-  for (let i = 2; i < klines.length; i++) {
+  for (let i = 2; i < barCount; i++) {
     const candle0 = { high: highs[i - 2], low: lows[i - 2] };
     const candle1 = { high: highs[i - 1], low: lows[i - 1] };
     const candle2 = { high: highs[i], low: lows[i] };
@@ -177,7 +203,7 @@ function detectFairValueGaps(klines: SoDEXKline[]): FairValueGap[] {
       // Check fill percentage
       let fillPercentage = 0;
       let filled = false;
-      for (let j = i + 1; j < klines.length; j++) {
+      for (let j = i + 1; j < barCount; j++) {
         if (lows[j] <= midpoint) {
           fillPercentage = 100;
           filled = true;
@@ -207,7 +233,7 @@ function detectFairValueGaps(klines: SoDEXKline[]): FairValueGap[] {
 
       let fillPercentage = 0;
       let filled = false;
-      for (let j = i + 1; j < klines.length; j++) {
+      for (let j = i + 1; j < barCount; j++) {
         if (highs[j] >= midpoint) {
           fillPercentage = 100;
           filled = true;
@@ -306,12 +332,12 @@ function detectLiquiditySweeps(highs: number[], lows: number[], swingHighs: numb
 }
 
 function findSniperEntry(
-  klines: SoDEXKline[],
+  bars: ParsedKlines,
   orderBlocks: OrderBlock[],
   fvgs: FairValueGap[],
   bos: BreakOfStructure[],
 ): SniperEntry | null {
-  const closes = klines.map(k => parseFloat(k.c));
+  const closes = bars.closes;
   const currentPrice = closes[closes.length - 1];
   const confluences: string[] = [];
   let direction: "long" | "short" | null = null;
@@ -379,8 +405,9 @@ function findSniperEntry(
   };
 }
 
-export function analyzeSMC(klines: SoDEXKline[]): SMCAnalysis {
-  if (klines.length < 20) {
+export function analyzeSMC(klines: SoDEXKline[], prepared?: ParsedKlines): SMCAnalysis {
+  const bars = prepared ?? parseKlines(klines);
+  if (bars.closes.length < 20) {
     return {
       orderBlocks: [],
       fairValueGaps: [],
@@ -393,18 +420,16 @@ export function analyzeSMC(klines: SoDEXKline[]): SMCAnalysis {
     };
   }
 
-  const closes = klines.map(k => parseFloat(k.c));
-  const highs = klines.map(k => parseFloat(k.h));
-  const lows = klines.map(k => parseFloat(k.l));
+  const { highs, lows } = bars;
 
   const swingHighs = findSwingHighs(lows, highs, 3);
   const swingLows = findSwingLows(lows, highs, 3);
 
-  const orderBlocks = detectOrderBlocks(klines, swingHighs, swingLows);
-  const fairValueGaps = detectFairValueGaps(klines);
+  const orderBlocks = detectOrderBlocks(bars, swingHighs, swingLows);
+  const fairValueGaps = detectFairValueGaps(bars);
   const breaksOfStructure = detectBreakOfStructure(highs, lows, swingHighs, swingLows);
   const liquiditySweeps = detectLiquiditySweeps(highs, lows, swingHighs, swingLows);
-  const sniperEntry = findSniperEntry(klines, orderBlocks, fairValueGaps, breaksOfStructure);
+  const sniperEntry = findSniperEntry(bars, orderBlocks, fairValueGaps, breaksOfStructure);
 
   // Calculate SMC score
   let score = 50;

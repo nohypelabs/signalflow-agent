@@ -1,0 +1,20 @@
+{
+  "id": "RSI-2",
+  "severity": "low",
+  "title": "rsi() bounds are [0,100] inclusive; exactly 100 is reachable in floating point",
+  "minimalRepro": {
+    "period": 2,
+    "closes": [
+      0.010000000000000002,
+      0.01,
+      0.0344140625
+    ]
+  },
+  "value": 100,
+  "why": "avgLoss is a tiny positive number, so rs overflows; 100 - 100/(1+rs) rounds to exactly 100 in double precision",
+  "relatedFlatQuirk": {
+    "closes": "40 x 100",
+    "valueAtFloor": 99.00990099009901,
+    "note": "flat series hits the avgLoss===0 -> rs=100 sentinel path, so RSI = 99.0099 (overbought-ish) instead of 50/undefined"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-12-03T11:15:53.512Z",
+  "method": "applyThinkingFramework({position: counterexample profile}) output passed as typeProfiles; compare paired signals vs default position profile. Only the 5 base factor weights are overridden by typeProfiles; the extra factors keep fixed weights, so the scale factor is (sum base + extras)/(1 + extras).",
+  "counterexampleProfile": {
+    "weights": {
+      "trend": 35,
+      "momentum": 25,
+      "volatility": 8,
+      "volume": 25,
+      "structure": 25
+    }
+  },
+  "profileWeightSum": 118,
+  "battery": {
+    "runs": 80
+  },
+  "confluence": {
+    "meanDelta": 8.51,
+    "minDelta": 1,
+    "maxDelta": 17,
+    "meanWeightSumCustom": 1.568,
+    "meanWeightSumBaseline": 1.389
+  },
+  "actionChanges": 2,
+  "confidence": {
+    "meanDelta": 7.03,
+    "maxDelta": 16
+  },
+  "examples": [
+    {
+      "seed": 0,
+      "type": "position",
+      "before": {
+        "action": "HOLD",
+        "confluence": 48
+      },
+      "after": {
+        "action": "WEAK_LONG",
+        "confluence": 60
+      }
+    },
+    {
+      "seed": 66,
+      "type": "position",
+      "before": {
+        "action": "HOLD",
+        "confluence": 47
+      },
+      "after": {
+        "action": "WEAK_LONG",
+        "confluence": 59
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ATR-1",
+  "severity": "low (Lead shortlisted fix)",
+  "title": "atr(period=1) returned all-NaN — FIXED (explicit TR passthrough branch)",
+  "minimalRepro": {
+    "bars": 20,
+    "period": 1
+  },
+  "values": [
+    "NaN",
+    "NaN",
+    "NaN",
+    "NaN",
+    "NaN"
+  ],
+  "rootCause": "i===0 is handled first (pushes NaN result), so the seed branch i===period-1 never runs for period=1; the recursion then propagates NaN",
+  "expectedByContract": "ATR(period=1) should equal each bar's true range",
+  "fixRisk": "low — engine only uses period 14; special-case period===1 to push the raw TR",
+  "status": "FIXED",
+  "fixedOn": "2026-12-03",
+  "fixedIn": "TRNG-ATR-FIX (commit hash in docs/INVARIANTS.md §9)",
+  "postFixVerification": {
+    "reproCandles": {
+      "highs": [
+        10,
+        12,
+        11
+      ],
+      "lows": [
+        9,
+        11,
+        9
+      ],
+      "closes": [
+        9.5,
+        11.5,
+        10
+      ]
+    },
+    "atrPeriod1": [
+      1,
+      2.5,
+      2.5
+    ],
+    "trueRange": [
+      1,
+      2.5,
+      2.5
+    ],
+    "equal": true,
+    "regressionTest": "tests/invariants/indicators.test.ts :: I-ATR-PERIOD1"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ADX-1",
+  "severity": "high",
+  "title": "adx() returned all-NaN for every input — FIXED (seed now [0])",
+  "rootCause": "Step-2 seed at i=period-1 sums plusDM/minusDM from j=0, but plusDM[0]=minusDM[0]=NaN are placeholders; smoothedPDM/smoothedMDM (and every later Wilder recursion) are therefore NaN forever. +DI/-DI/ADX never become finite.",
+  "witness": {
+    "inputBars": 120,
+    "inputKind": "monotone uptrend highs=101+i lows=99+i closes=100+i",
+    "finiteAdxValues": 0,
+    "finitePlusDIValues": 0,
+    "finiteMinusDIValues": 0,
+    "period": 14
+  },
+  "algebraicWitness": {
+    "plusDMSeedSumOverJ0To13": "NaN",
+    "isNaN": true
+  },
+  "proposedFix": {
+    "file": "src/lib/strategy/signal-engine-v2/indicator-engine.ts",
+    "diff": "-  const plusDM: number[] = [NaN];\n-  const minusDM: number[] = [NaN];\n+  const plusDM: number[] = [0];\n+  const minusDM: number[] = [0];",
+    "notes": "Minimal 2-line change. With this seed, DI first becomes finite at i=period-1 (13) and ADX at i=2*(period-1) (26), matching the module's documented alignment. Alternative (seed loop from j=1) shifts both by one bar.",
+    "testsToUpdate": [
+      "tests/invariants/indicators.test.ts :: I-ADX-NEVER-FINITE-REFUTED (delete once fixed)",
+      "tests/invariants/indicators.test.ts :: I-ADX-ALIGN-REFUTED (delete once fixed)",
+      "tests/invariants/indicators.test.ts :: I-ADX-FIX-PENDING (flip it.fails -> it)"
+    ]
+  },
+  "downstreamImpact": [
+    "scoreTrend's ADX block (±20 points) is unreachable (guarded by isNaN), so TREND is EMA-only",
+    "detectRegime always receives the isNaN fallback adxVal=20",
+    "factor detail strings always say 'ADX N/A'"
+  ],
+  "quantifiedDeltaFile": "reports/invariants/adx-fix-delta.json",
+  "status": "FIXED",
+  "fixedOn": "2026-12-03",
+  "fixedIn": "TRNG-ADX-FIX (commit hash in docs/INVARIANTS.md §9)",
+  "postFixVerification": {
+    "monotoneTrend": {
+      "period": 14,
+      "firstFinitePlusDI": 13,
+      "firstFiniteMinusDI": 13,
+      "firstFiniteAdx": 26,
+      "adxAtBar30": 100,
+      "adxAtLastBar": 100,
+      "plusDIAtBar30": 48.98678327187497,
+      "minusDIAtBar30": 0,
+      "allFiniteAfterWarmup": true
+    },
+    "randomWalk": {
+      "finiteAdxCount": 94,
+      "minAdx": 6.206584198360076,
+      "maxAdx": 11.12874286586963
+    },
+    "regressionTest": "tests/invariants/indicators.test.ts :: I-ADX-CONTRACT, I-ADX-TREND"
+  }
+}

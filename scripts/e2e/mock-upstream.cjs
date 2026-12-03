@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 /**
  * Preload module for the end-to-end route benchmark.
  *
@@ -136,7 +137,7 @@ function ok(data) {
   return { code: 0, data };
 }
 
-function pickJson(url, init) {
+function pickJson(url) {
   const u = new URL(url);
   const host = u.hostname;
   const path = u.pathname;
@@ -256,12 +257,13 @@ function pickJson(url, init) {
   return null;
 }
 
-globalThis.fetch = async function mockFetch(input, init) {
+globalThis.fetch = async function mockFetch(input) {
   const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
   let body;
   try {
-    body = pickJson(url, init);
-  } catch (err) {
+    body = pickJson(url);
+  } catch {
+
     body = null;
   }
   if (body === null) return realFetch(input, init);

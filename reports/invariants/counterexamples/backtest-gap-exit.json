@@ -1,0 +1,37 @@
+{
+  "id": "BT-1",
+  "severity": "high (win-rate integrity)",
+  "title": "gap through the stop produces outcome=LOSS with positive PnL; blocked-quality signals are also counted as tradable",
+  "minimalRepro": {
+    "series": "helpers.backtestGapSeries(854, 73) — deterministic mulberry32 generator, 73 bars",
+    "options": {
+      "lookback": 60,
+      "step": 4,
+      "resolution": 12
+    },
+    "generatedSignal": {
+      "index": 60,
+      "action": "WEAK_LONG",
+      "entry": 82.45655240961078,
+      "takeProfit": 85.463346,
+      "stopLoss": 82.64808,
+      "confidence": 42
+    },
+    "outcome": {
+      "exitReason": "STOP_LOSS",
+      "outcome": "LOSS",
+      "pnlPercent": 0.132,
+      "exitPrice": 82.64808,
+      "directionCorrect": true
+    }
+  },
+  "invariantViolations": [
+    "outcome === 'LOSS' but pnlPercent > 0 (+0.132%) because the signal's SL (82.648) sat ABOVE the entry (82.4566) after a gap-down",
+    "directionCorrect (true) !== (outcome === 'WIN') (false)",
+    "winRate=0 despite the only trade being profitable",
+    "qualityStatus='blocked' signal is still counted in wins/losses (actionable), and separately in blockedSignals"
+  ],
+  "fixRisk": "product decision (gap accounting); Lead shortlisted 'blocked-signal win-rate double count' separately",
+  "reverifiedAfterFixesOn": "2026-12-03",
+  "postFixStatus": "still reproduces (ADX/ATR/id fixes do not affect gap accounting)"
+}

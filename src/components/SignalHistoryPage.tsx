@@ -3,8 +3,8 @@
 import { useState, useEffect, useMemo } from "react";
 import Card from "@/components/ui/Card";
 import Skeleton from "@/components/ui/Skeleton";
-import PageHeader from "@/components/ui/PageHeader";
 import { parseApiResponse } from "@/lib/api/client";
+import type { RecordedSignal } from "@/lib/types/signal";
 
 interface SignalRecord {
   id: string;
@@ -48,6 +48,57 @@ function fmtTimeAgo(ts: number): string {
   const hours = Math.floor(mins / 60);
   if (hours < 24) return `${hours}h ago`;
   return `${Math.floor(hours / 24)}d ago`;
+}
+
+// Recorded real signal history lives in localStorage (written by useSignalHistory
+// as the engine emits signals and resolves them after the selected window).
+const RECORDED_SIGNALS_KEY = "signalflow_signal_history";
+
+function loadRecordedSignals(): RecordedSignal[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(RECORDED_SIGNALS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? (parsed as RecordedSignal[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function normalizedAction(action: RecordedSignal["action"]): SignalRecord["action"] {
+  if (typeof action === "string" && action.includes("LONG")) return "LONG";
+  if (typeof action === "string" && action.includes("SHORT")) return "SHORT";
+  return "HOLD";
+}
+
+// Realized PnL of a recorded signal, in percent of the entry price. Only called
+// for resolved records (there is no synthetic outcome anywhere on this page).
+function realizedPnlPercent(record: RecordedSignal): number | undefined {
+  if (!record.resolved) return undefined;
+  const entry = record.execution?.entry ?? record.price;
+  if (!Number.isFinite(entry) || entry <= 0 || !Number.isFinite(record.resolved.finalPrice)) return undefined;
+  const action = normalizedAction(record.action);
+  const raw = action === "LONG"
+    ? ((record.resolved.finalPrice - entry) / entry) * 100
+    : action === "SHORT"
+      ? ((entry - record.resolved.finalPrice) / entry) * 100
+      : 0;
+  return Number.isFinite(raw) ? parseFloat(raw.toFixed(2)) : undefined;
+}
+
+function mapRecordedSignal(record: RecordedSignal): SignalRecord {
+  return {
+    id: record.id,
+    pair: record.pair,
+    action: normalizedAction(record.action),
+    confidence: record.confidence,
+    price: record.price,
+    change24h: 0,
+    reasoning: record.reasoning ?? record.setup?.thesis ?? "Recorded live signal",
+    timestamp: record.timestamp,
+    outcome: record.resolved ? (record.resolved.correct ? "win" : "loss") : "pending",
+    pnlPercent: realizedPnlPercent(record),
+  };
 }
 
 function SignalRow({ signal }: { signal: SignalRecord }) {
@@ -211,48 +262,37 @@ export default function SignalHistoryPage() {
   const [outcomeFilter, setOutcomeFilter] = useState<"all" | "win" | "loss" | "pending">("all");
 
   useEffect(() => {
-    // Generate mock signal history from current signals
+    // Real data only: live engine signals (pending) + locally recorded history
+    // (which the engine resolves after its window). No synthetic records.
     async function fetchHistory() {
       try {
+        const recorded = loadRecordedSignals().map(mapRecordedSignal);
+
         const res = await fetch("/api/signals");
-        const data = await parseApiResponse<{ signals?: SignalRecord[] }>(res);
-
-        // Convert current signals to history format + generate synthetic history
-        const currentSignals: SignalRecord[] = (data.signals ?? []).map((s: SignalRecord) => ({
-          ...s,
-          timestamp: Date.now() - Math.random() * 3600000,
-          outcome: "pending" as const,
-        }));
-
-        // Generate synthetic historical signals for backtest demo
-        const historicalSignals: SignalRecord[] = [];
-        const pairs = ["BTC/USDC", "ETH/USDC", "SOL/USDC"];
-        const actions = ["LONG", "SHORT", "HOLD"] as const;
-        const outcomes = ["win", "loss"] as const;
-
-        for (let i = 0; i < 50; i++) {
-          const pair = pairs[Math.floor(Math.random() * pairs.length)];
-          const action = actions[Math.floor(Math.random() * 3)];
-          const confidence = 40 + Math.floor(Math.random() * 55);
-          const basePrice = pair.startsWith("BTC") ? 105000 : pair.startsWith("ETH") ? 2500 : 165;
-          const outcome = outcomes[Math.floor(Math.random() * 2)];
-          const pnl = outcome === "win" ? Math.random() * 8 + 0.5 : -(Math.random() * 5 + 0.5);
-
-          historicalSignals.push({
-            id: `hist-${i}`,
-            pair,
+        const data = await parseApiResponse<{ signals?: Array<Record<string, unknown>> }>(res);
+        const liveNow = Date.now();
+        const liveSignals: SignalRecord[] = (data.signals ?? []).map((raw) => {
+          const signal = raw as {
+            id?: unknown; pair?: unknown; action?: unknown; confidence?: unknown;
+            price?: unknown; change24h?: unknown; reasoning?: unknown; timestamp?: unknown;
+          };
+          const action = normalizedAction(typeof signal.action === "string" ? signal.action as RecordedSignal["action"] : "HOLD");
+          return {
+            id: `live-${String(signal.id ?? `${String(signal.pair)}-${liveNow}`)}`,
+            pair: String(signal.pair ?? "—"),
             action,
-            confidence,
-            price: basePrice * (0.95 + Math.random() * 0.1),
-            change24h: (Math.random() - 0.5) * 10,
-            reasoning: `Historical signal #${i + 1}`,
-            timestamp: Date.now() - (i + 1) * 3600000 * (1 + Math.random() * 4),
-            outcome,
-            pnlPercent: parseFloat(pnl.toFixed(2)),
-          });
-        }
+            confidence: Number(signal.confidence ?? 0),
+            price: Number(signal.price ?? 0),
+            change24h: Number(signal.change24h ?? 0),
+            reasoning: String(signal.reasoning ?? "Live engine signal"),
+            timestamp: liveNow,
+            outcome: "pending" as const,
+          };
+        });
 
-        setSignals([...currentSignals, ...historicalSignals]);
+        // Recorded entries first: they carry the resolved outcomes/stats.
+        const seen = new Set(recorded.map((r) => r.id));
+        setSignals([...recorded, ...liveSignals.filter((s) => !seen.has(s.id))]);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load signal history");
       } finally {
@@ -326,6 +366,10 @@ export default function SignalHistoryPage() {
         outcomeFilter={outcomeFilter}
         setOutcomeFilter={setOutcomeFilter}
       />
+      <p className="text-[10px] text-txt-faint">
+        Win rate and PnL are computed only from real signals recorded by this browser and resolved
+        after their window. Live engine signals appear as pending. No simulated history is shown.
+      </p>
 
       {/* Signal List */}
       <div data-tour="history-list"><Card padding="none" className="overflow-hidden">
@@ -366,7 +410,11 @@ export default function SignalHistoryPage() {
         </div>
         {filteredSignals.length === 0 && (
           <div className="px-4 py-8 text-center">
-            <p className="text-xs text-txt-muted">No signals match the selected filters</p>
+            <p className="text-xs text-txt-muted">
+              {signals.length === 0
+                ? "No real signals recorded yet — history builds automatically as the live engine emits and resolves signals."
+                : "No signals match the selected filters"}
+            </p>
           </div>
         )}
       </Card></div>

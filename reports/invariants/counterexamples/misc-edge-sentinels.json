@@ -1,0 +1,33 @@
+{
+  "id": "MISC-1",
+  "severity": "low",
+  "title": "collection of edge-case sentinel behaviours pinned by the suite",
+  "items": {
+    "findSupportResistanceEmptyInput": {
+      "supports": [
+        "Infinity"
+      ],
+      "resistances": [
+        "-Infinity"
+      ],
+      "note": "no guard for empty arrays (engine requires >=60 bars, so unreachable there)"
+    },
+    "obvEmptyInput": {
+      "result": [
+        0
+      ],
+      "note": "obv() always seeds [0], so empty input returns [0] instead of []"
+    },
+    "smaNegativePeriod": {
+      "result": "all -0",
+      "note": "period<0 yields empty-window/negative = -0; period=0 yields all-NaN"
+    },
+    "candleCountAsymmetry": {
+      "forward": 2,
+      "backward": 1,
+      "note": "Math.round tie-breaking makes half-interval spans direction-dependent"
+    },
+    "drawingIdUniqueness": "generateDrawingId collides deterministically under frozen Date.now+Math.random (format only); no probabilistic-uniqueness invariant asserted"
+  },
+  "note": "formatNonFinite removed: src/lib/utils/format.ts was deleted by the deadcode workstream (Lead-approved), invariants unenforced by design"
+}

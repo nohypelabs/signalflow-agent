@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-03T11:32:06.991Z",
+  "status": "all three semantic fixes applied on 2026-12-03 after perf parity lock",
+  "fixes": [
+    {
+      "id": "ADX-1",
+      "change": "plusDM/minusDM seeded [0] instead of [NaN]",
+      "files": [
+        "src/lib/strategy/signal-engine-v2/indicator-engine.ts"
+      ],
+      "testsFlipped": [
+        "I-ADX-FIX-PENDING -> I-ADX-CONTRACT",
+        "I-ADX-NEVER-FINITE-REFUTED removed",
+        "I-ADX-ALIGN-REFUTED removed"
+      ],
+      "newTests": [
+        "I-ADX-TREND",
+        "I-TREND-ADX-CONTRIBUTION now asserts live reachability"
+      ],
+      "measuredDeltaBeforeFix": "8/160 actions, 8/160 regimes, confidence -35..+38"
+    },
+    {
+      "id": "ATR-1",
+      "change": "explicit period===1 true-range passthrough",
+      "files": [
+        "src/lib/strategy/indicators.ts"
+      ],
+      "testsFlipped": [
+        "I-ATR-PERIOD1-REFUTED -> I-ATR-PERIOD1"
+      ]
+    },
+    {
+      "id": "ID-1",
+      "change": "module-level monotonic sequence appended to Date.now() id",
+      "files": [
+        "src/lib/strategy/signal-engine-v2/signal-builder.ts"
+      ],
+      "testsFlipped": [
+        "I-BUILD-ID-DETERMINISM-REFUTED -> I-BUILD-ID-UNIQUE"
+      ],
+      "newFormat": "v2-<base>-<ms>-<seq>"
+    }
+  ],
+  "commit": "pending exact hash from Lead (docs/INVARIANTS.md §9)"
+}

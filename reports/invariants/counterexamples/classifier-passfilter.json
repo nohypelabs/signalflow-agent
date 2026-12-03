@@ -1,0 +1,38 @@
+{
+  "id": "CLASS-1",
+  "severity": "medium (internally masked by builder fallback)",
+  "title": "classifySignal can emit a directional action that passesFilter rejects",
+  "inputFactors": [
+    [
+      "TREND",
+      90,
+      0.3
+    ],
+    [
+      "MOMENTUM",
+      90,
+      0.25
+    ],
+    [
+      "VOLATILITY",
+      90,
+      0.15
+    ],
+    [
+      "VOLUME",
+      37,
+      0.15
+    ],
+    [
+      "STRUCTURE",
+      37,
+      0.15
+    ]
+  ],
+  "confluence": 74,
+  "bullishCount": 3,
+  "bearishCount": 2,
+  "classified": "LONG",
+  "passesFilter": false,
+  "effect": "signal-builder silently downgrades the action to HOLD; the classifier/filter pair disagree about what a valid LONG is"
+}

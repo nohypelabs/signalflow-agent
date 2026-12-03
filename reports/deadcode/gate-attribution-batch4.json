@@ -1,0 +1,32 @@
+{
+  "log": ".ci/logs/deadcode-gate-batch4.log",
+  "gatePassed": false,
+  "stages": [
+    "✖ typecheck failed (exit 2, 1796296464s)",
+    "✖ lint failed (exit 1, 1796296478s)",
+    "✖ tests failed (exit 1, 1796296484s)"
+  ],
+  "tsc": {
+    "total": 6,
+    "byArea": {
+      "tests/": 6
+    },
+    "srcErrors": []
+  },
+  "lint": {
+    "errorCount": 2,
+    "problemLine": "✖ 52 problems (2 errors, 50 warnings)",
+    "srcErrorFiles": [],
+    "allErrorFiles": {
+      "scripts/e2e/mock-upstream.cjs": 1,
+      "tests/invariants/paper-trading.test.ts": 1
+    }
+  },
+  "tests": {
+    "failingFiles": [
+      "tests/invariants/misc-math.test.ts"
+    ]
+  },
+  "deletedPathMentions": [],
+  "scopedVerdict": "SRC-CLEAN"
+}

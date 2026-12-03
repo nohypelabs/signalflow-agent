@@ -1,0 +1,21 @@
+{
+  "id": "STOCH-REFUTED",
+  "severity": "none",
+  "title": "stochRSI alignment/NaN/causality suspicion REFUTED",
+  "claimsTested": [
+    "k and d have same length as input",
+    "d has no look-ahead: prefix invariance over 39 cuts -> 0 differences",
+    "d equals the dSmooth-SMA of the emitted k where the window is contiguous -> 0 misalignments",
+    "the 'ki >= kSmooth' mapping with dSmooth is correct because the NaN prefixes from sma() consume the offset",
+    "zero-range windows map to 50; empty/short input -> all NaN"
+  ],
+  "result": {
+    "nonCausal": 0,
+    "misaligned": 0,
+    "lengths": [
+      40,
+      40
+    ]
+  },
+  "onlyRealIssue": "local `const d: number[] = []` in stochRSI() is written to but never read (dead code, lint warning)"
+}

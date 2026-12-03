@@ -1,0 +1,41 @@
+{
+  "id": "RSI-1",
+  "severity": "medium (documented comment vs implementation)",
+  "title": "rsi() is Cutler-style rolling SMA, not Wilder-smoothed",
+  "minimalRepro": {
+    "period": 14,
+    "closes": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "atBar15": {
+    "cutler": 99.00990099009901,
+    "wilder": 0,
+    "absoluteGap": 99.00990099009901
+  },
+  "alsoAtBar14": {
+    "cutler": 0,
+    "wilder": 0,
+    "note": "both share the SMA seed; divergence starts at bar period+1"
+  },
+  "longerSeries": {
+    "maxAbsDiff": 5.679047820706494,
+    "meanAbsDiff": 2.893615847113659
+  },
+  "classification": "design choice per Lead decision — do not fix; document that the 'Smoothed' comment is aspirational"
+}
