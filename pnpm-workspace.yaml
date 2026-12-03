@@ -1,6 +1,7 @@
 allowBuilds:
   '@prisma/engines': true
   '@reown/appkit': true
+  esbuild: true
   prisma: true
   sharp: true
   unrs-resolver: true

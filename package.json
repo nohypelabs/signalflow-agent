@@ -7,6 +7,10 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench": "tsx benchmarks/run.ts",
+    "gate": "bash scripts/gate.sh",
     "ci": "bash scripts/ci.sh",
     "ci:hooks": "bash scripts/install-git-hooks.sh",
     "db:generate": "prisma generate",
@@ -43,8 +47,12 @@
     "@types/three": "^0.184.1",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
+    "fast-check": "^4.11.0",
+    "knip": "^6.50.0",
     "prisma": "^7.8.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

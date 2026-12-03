@@ -1,0 +1,3290 @@
+{
+  "generatedAt": "2026-12-03T11:00:13.833Z",
+  "totalCommits": 540,
+  "selectedCommits": 117,
+  "commits": [
+    {
+      "hash": "010e7adfa33f60fa9f0b10e60db2817779e5fa99",
+      "date": "2026-05-24",
+      "subject": "Fix SoSoValue Index module — use correct ticker ssimag7",
+      "body": "Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/app/api/sources/route.ts",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/sosovalue.ts",
+          "added": 6,
+          "deleted": 3
+        }
+      ],
+      "changedLines": 11
+    },
+    {
+      "hash": "d5df86ac0cd69d00cc3d40b74b9018bf5e43310b",
+      "date": "2026-05-24",
+      "subject": "Fix disconnect to revoke MetaMask permissions for wallet choice",
+      "body": "On disconnect, calls wallet_revokePermissions to force MetaMask\nto show the full account picker on next connect instead of\nauto-approving the previously authorized account.\n\nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/lib/use-wallet.ts",
+          "added": 20,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 20
+    },
+    {
+      "hash": "683fee79f6d895065018f0cd73b9ab2323dfa49f",
+      "date": "2026-05-24",
+      "subject": "Fix wrong network buttons overflowing on mobile",
+      "body": "Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/components/WalletButton.tsx",
+          "added": 16,
+          "deleted": 14
+        }
+      ],
+      "changedLines": 30
+    },
+    {
+      "hash": "b13199a20978dc020933a85129d791e7062af4ee",
+      "date": "2026-05-24",
+      "subject": "Fix SoDEX label from Testnet to Mainnet in KPICards",
+      "body": "Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/components/KPICards.tsx",
+          "added": 1,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 2
+    },
+    {
+      "hash": "89a15b82e2bc2324db8e264dd10d1dc6c6a7fcb4",
+      "date": "2026-05-24",
+      "subject": "Fix chart showing stale kline close instead of live ticker price",
+      "body": "Appends current ticker price as final chart data point so the\nPortfolioChart line always extends to the real-time price.\n\nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/app/page.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/PortfolioChart.tsx",
+          "added": 3,
+          "deleted": 2
+        }
+      ],
+      "changedLines": 7
+    },
+    {
+      "hash": "c3f56c15fe5c1c22385ee1fb1556468ea7473308",
+      "date": "2026-05-24",
+      "subject": "Fix crash when currentPrice extends values beyond klines array bounds",
+      "body": "Time labels were indexing klines with values.length - 1, which\nis out of bounds when currentPrice appends an extra data point.\nNow uses klines-based indices and adds a \"Now\" label for the\nlive price point.\n\nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/components/PortfolioChart.tsx",
+          "added": 12,
+          "deleted": 4
+        }
+      ],
+      "changedLines": 16
+    },
+    {
+      "hash": "09785d7eb94bd757408e09a270674dfa835820b9",
+      "date": "2026-05-26",
+      "subject": "fix wrong login in KPI card top mover",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/KPICards.tsx",
+          "added": 53,
+          "deleted": 11
+        }
+      ],
+      "changedLines": 64
+    },
+    {
+      "hash": "9d11676d287c3ace8e9c9d194fa85bcca0f584ee",
+      "date": "2026-05-26",
+      "subject": "feat: KPI cards driven by real data, remove all hardcoded metrics",
+      "body": "- New lib/api/dashboard-metrics.ts: validation helpers (parseNumber, formatUsd, formatPercent, isFresh) + KPI computation functions (compute24hVolume, computeActivePairs, computeSignalBreakdown, computeTopGainer) with inline test cases\n- New lib/hooks/useDashboardMetrics.ts: hook computes all 4 metrics from live tickers/signals, returns status (live/stale/error/loading), source label, lastUpdated timestamp\n- Rewrite KPICards.tsx: 4 cards (24H Volume, Live Signals, Avg Confidence, Top 24H Gainer) all from real data, StatusBadge per card, source+freshness footer, no mock-data import\n- Update dashboard/page.tsx: useDashboardMetrics hook passes metrics prop to KPICards\n- Debug logging in dev mode: [KPI] name, source, rawCount, value, computedAt\n- Top 24H Gainer: positive-only filter, no Math.abs, fallback \"Market broadly negative\"\n- BUY/HOLD/SELL breakdown: \"3 BUY · 2 HOLD · 2 SELL\" instead of \"3B·2H·2S\"\n\nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": ".gitignore",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/(dashboard)/dashboard/page.tsx",
+          "added": 4,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/KPICards.tsx",
+          "added": 106,
+          "deleted": 91
+        },
+        {
+          "path": "src/lib/api/dashboard-metrics.ts",
+          "added": 256,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/hooks/useDashboardMetrics.ts",
+          "added": 106,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 565
+    },
+    {
+      "hash": "1894f7f37d1ddf266c95d94dc847c921d24babfa",
+      "date": "2026-05-26",
+      "subject": "fix some error with PWA Service Worker :   Root causes fixed:   1. Service worker — sw.js was doing cache-first on ALL requests. Replaced with self-unregistering script + ServiceWorkerCleanup component that clears all SWs and caches on startup.   2. No cache headers — Zero API routes had force-dynamic or Cache-Control. Added both to all 9 routes via shared jsonNoCache() helper.   3. Client fetches — Zero fetch() calls used cache: no-store. Added to all 11 GET fetches across 6 files.   4. Mock data fallbacks — 5 components were rendering mock data when live data wasn't ready. All now show loading/empty state instead.   5. Version-based cache bust — New CacheBuster component detects version changes in localStorage and clears stale data automatically.",
+      "body": "New files: ServiceWorkerCleanup.tsx, CacheBuster.tsx, lib/api/no-cache.ts\n  Deleted: PWARegister.tsx\n  Modified: 25 files total",
+      "files": [
+        {
+          "path": "FIX-CACHE-STALE-DATA.md",
+          "added": 79,
+          "deleted": 0
+        },
+        {
+          "path": "next.config.ts",
+          "added": 10,
+          "deleted": 1
+        },
+        {
+          "path": "public/sw.js",
+          "added": 11,
+          "deleted": 18
+        },
+        {
+          "path": "src/app/(dashboard)/signals/page.tsx",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/(dashboard)/trade-history/page.tsx",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/(dashboard)/trading/page.tsx",
+          "added": 4,
+          "deleted": 2
+        },
+        {
+          "path": "src/app/api/balance/route.ts",
+          "added": 7,
+          "deleted": 4
+        },
+        {
+          "path": "src/app/api/market/[type]/route.ts",
+          "added": 10,
+          "deleted": 7
+        },
+        {
+          "path": "src/app/api/orders/[id]/route.ts",
+          "added": 6,
+          "deleted": 3
+        },
+        {
+          "path": "src/app/api/orders/route.ts",
+          "added": 8,
+          "deleted": 5
+        },
+        {
+          "path": "src/app/api/performance/route.ts",
+          "added": 6,
+          "deleted": 4
+        },
+        {
+          "path": "src/app/api/signals/analyze/route.ts",
+          "added": 7,
+          "deleted": 4
+        },
+        {
+          "path": "src/app/api/signals/route.ts",
+          "added": 6,
+          "deleted": 4
+        },
+        {
+          "path": "src/app/api/sources/route.ts",
+          "added": 5,
+          "deleted": 3
+        },
+        {
+          "path": "src/app/api/status/route.ts",
+          "added": 4,
+          "deleted": 2
+        },
+        {
+          "path": "src/app/layout.tsx",
+          "added": 5,
+          "deleted": 6
+        },
+        {
+          "path": "src/components/CacheBuster.tsx",
+          "added": 49,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/MarketTickerTape.tsx",
+          "added": 4,
+          "deleted": 13
+        },
+        {
+          "path": "src/components/PWARegister.tsx",
+          "added": 0,
+          "deleted": 14
+        },
+        {
+          "path": "src/components/ServiceWorkerCleanup.tsx",
+          "added": 31,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/SignalList.tsx",
+          "added": 7,
+          "deleted": 3
+        },
+        {
+          "path": "src/components/SignalsPage.tsx",
+          "added": 9,
+          "deleted": 3
+        },
+        {
+          "path": "src/components/TradeForm.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/TradeHistory.tsx",
+          "added": 12,
+          "deleted": 5
+        },
+        {
+          "path": "src/components/layout/WalletDropdown.tsx",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "src/lib/api/datasources.ts",
+          "added": 5,
+          "deleted": 4
+        },
+        {
+          "path": "src/lib/api/no-cache.ts",
+          "added": 17,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api/signals.ts",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/api/trades.ts",
+          "added": 1,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 419
+    },
+    {
+      "hash": "a38295542c82d835c3c84fea104d2bb2ffbe0932",
+      "date": "2026-05-27",
+      "subject": "Audit and harden TradingChart — remove all mock data fallbacks",
+      "body": "Remove mock-data.ts and all its imports from the codebase (PortfolioChart, TradeForm, AppShell). PortfolioChart now shows a loading skeleton and empty state when SoDEX klines are unavailable instead of falling back to fake data. TradingChart was hardened against the audit checklist: added isValidCandle() to validate OHLCV integrity (rejects NaN, negative prices, high < low), added normalizeKlines() for ascending sort, dedup per timestamp, and filtering invalid candles, fixed signal marker placement from using Date.now() to using the latest kline timestamp, added error state tracking for fetch failures, and added empty/error overlay in the chart container when data is missing or fetch fails. Moved Signal type imports from mock-data to types/signal. All components now use 100% real data from SoDEX and SoSoValue with zero mock fallbacks.",
+      "files": [
+        {
+          "path": "src/components/TradingChart.tsx",
+          "added": 67,
+          "deleted": 8
+        },
+        {
+          "path": "src/lib/mock-data.ts",
+          "added": 0,
+          "deleted": 147
+        }
+      ],
+      "changedLines": 222
+    },
+    {
+      "hash": "f4056e0c1cf6598bcc58ecf1e7f43ca6fed60d99",
+      "date": "2026-05-27",
+      "subject": "PortfolioChart udah ada sort ascending, aman. Fix summary:",
+      "body": "Root cause: SoDEX API returns klines in descending order (newest first). Lightweight-charts strictly requires ascending order.\n\n    Fix applied:\n    1. initialKlines dari props sekarang lewat normalizeKlines() sebelum masuk state\n    2. Safety sort sebelum semua setData() calls (candles, volumes, line data)\n    3. normalizeKlines() sorts ascending + dedup + filter invalid candles",
+      "files": [
+        {
+          "path": "src/components/TradingChart.tsx",
+          "added": 10,
+          "deleted": 4
+        }
+      ],
+      "changedLines": 14
+    },
+    {
+      "hash": "43d12b657a986eb742edffe2b7f0dd893f4a0f12",
+      "date": "2026-05-27",
+      "subject": "fix some eror and miss leading in doc pages",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/DocsPage.tsx",
+          "added": 69,
+          "deleted": 36
+        }
+      ],
+      "changedLines": 105
+    },
+    {
+      "hash": "515725f861ca36d2b685cf4065160c84cda24e35",
+      "date": "2026-05-27",
+      "subject": "fix some bug in doc page",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/DocsPage.tsx",
+          "added": 145,
+          "deleted": 76
+        }
+      ],
+      "changedLines": 221
+    },
+    {
+      "hash": "6059d5a22f377ae906e17e1ddf0e31561f970ef8",
+      "date": "2026-05-27",
+      "subject": "fix ai agent connection",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/api/balance/route.ts",
+          "added": 6,
+          "deleted": 1
+        },
+        {
+          "path": "src/app/api/orders/[id]/route.ts",
+          "added": 7,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/orders/route.ts",
+          "added": 18,
+          "deleted": 8
+        },
+        {
+          "path": "src/app/api/signals/analyze/route.ts",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/app/api/status/route.ts",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/ai-providers.ts",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/deepseek.ts",
+          "added": 20,
+          "deleted": 8
+        }
+      ],
+      "changedLines": 74
+    },
+    {
+      "hash": "b176ee7e20b04ffc2c34cf7c318d39dea38f510b",
+      "date": "2026-05-27",
+      "subject": "fix xioami mimo model error for reasoning signal",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/api/signals/analyze/route.ts",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/ai/providerErrors.ts",
+          "added": 9,
+          "deleted": 3
+        },
+        {
+          "path": "src/lib/deepseek.ts",
+          "added": 84,
+          "deleted": 12
+        },
+        {
+          "path": "src/lib/hooks/useSignalGeneration.ts",
+          "added": 3,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 112
+    },
+    {
+      "hash": "55635159108d4af5323044b4c56404f8831954fe",
+      "date": "2026-05-27",
+      "subject": "feat: deepen SoSoValue/SoDEX API integration for Wave 2 buildathon",
+      "body": "Phase 1 - Bug fixes & deduplication:\n- Fix SOL weights bug (was using capped instead of weights)\n- Deduplicate scoring functions from route.ts into signal-engine.ts\n- Export dynamicWeightScore from signal-engine for reuse\n\nPhase 2 - Deepen API usage:\n- Add BTC treasury per-ticker purchase history analysis (30-day window)\n- Integrate SoSoValue index snapshots (BTC, ETH) into signal response\n- Add getMacroEventHistory API function for actual/forecast/previous data\n- Pass purchaseHistory through signal engine for enhanced treasury scoring\n\nPhase 3 - New feature components:\n- ETFFlowChart: Interactive bar chart showing daily ETF net inflows/outflows\n  with tooltip, weekly flow, cumulative, AUM stats\n- MacroCalendar: Economic event calendar with importance color coding,\n  today/upcoming filters, Fed/CPI/GDP event icons\n- NewsSentimentDashboard: Real-time sentiment gauge (bullish/bearish/neutral),\n  top mentioned coins, hot topics, latest headlines\n- SignalHistoryPage: Backtest performance panel (win rate, avg PnL, Sharpe,\n  profit factor), signal history list with filters\n\nPhase 4 - Integration:\n- Add 3 new API routes: /api/etf-flow, /api/macro, /api/news\n- Add /signal-history page with sidebar navigation\n- Integrate ETFFlowChart, MacroCalendar, NewsSentimentDashboard into dashboard\n- Update DataSources with new module list (13 SoSoValue + 4 SoDEX modules)",
+      "files": [
+        {
+          "path": "src/app/(dashboard)/dashboard/page.tsx",
+          "added": 10,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/(dashboard)/signal-history/page.tsx",
+          "added": 7,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/etf-flow/route.ts",
+          "added": 33,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/macro/route.ts",
+          "added": 40,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/news/route.ts",
+          "added": 84,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/signals/route.ts",
+          "added": 37,
+          "deleted": 144
+        },
+        {
+          "path": "src/components/DataSources.tsx",
+          "added": 4,
+          "deleted": 4
+        },
+        {
+          "path": "src/components/ETFFlowChart.tsx",
+          "added": 184,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/MacroCalendar.tsx",
+          "added": 174,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/NewsSentimentDashboard.tsx",
+          "added": 229,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/SignalHistoryPage.tsx",
+          "added": 333,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/layout/Sidebar.tsx",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/hooks/useETFFlow.ts",
+          "added": 39,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/sosovalue.ts",
+          "added": 6,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/strategy/signal-engine.ts",
+          "added": 117,
+          "deleted": 11
+        }
+      ],
+      "changedLines": 1457
+    },
+    {
+      "hash": "722727b7339e8bd93a7d20905c7c0a4ae3fc1339",
+      "date": "2026-05-27",
+      "subject": "fix: graceful fallback for new API routes when SoSoValue API unavailable",
+      "body": "- etf-flow, macro, news routes now return empty data with 200 instead of 502\n- All SoSoValue API calls use .catch() fallback like /api/signals does\n- ETFFlowChart, MacroCalendar, NewsSentimentDashboard show empty state UI\n  instead of red error when data is empty\n- Components show 'Data will appear when SoSoValue API is connected' hint",
+      "files": [
+        {
+          "path": "src/app/api/etf-flow/route.ts",
+          "added": 11,
+          "deleted": 20
+        },
+        {
+          "path": "src/app/api/macro/route.ts",
+          "added": 17,
+          "deleted": 25
+        },
+        {
+          "path": "src/app/api/news/route.ts",
+          "added": 63,
+          "deleted": 61
+        },
+        {
+          "path": "src/components/ETFFlowChart.tsx",
+          "added": 17,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/MacroCalendar.tsx",
+          "added": 17,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/NewsSentimentDashboard.tsx",
+          "added": 17,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 248
+    },
+    {
+      "hash": "1ffff64588f2e477bd0ff5b130db3d742659c6e5",
+      "date": "2026-05-27",
+      "subject": "fix: show HOLD instead of N/A on trading page execute button",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/(dashboard)/trading/page.tsx",
+          "added": 1,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 2
+    },
+    {
+      "hash": "447d2730b270c8130c6c18f463b048e910308951",
+      "date": "2026-05-27",
+      "subject": "fix: give trading chart explicit height on trading page",
+      "body": "Chart container needs defined height (400px) since trading page uses\nspace-y layout instead of flex row like dashboard.",
+      "files": [
+        {
+          "path": "src/app/(dashboard)/trading/page.tsx",
+          "added": 15,
+          "deleted": 13
+        }
+      ],
+      "changedLines": 28
+    },
+    {
+      "hash": "7c58c1a3a9067f65c5e83dda79c2ae29fd4bdcd6",
+      "date": "2026-05-28",
+      "subject": "fix: chart wrapper needs flex-col for TradingChart flex-1 to work",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/(dashboard)/trading/page.tsx",
+          "added": 1,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 2
+    },
+    {
+      "hash": "52ceebfab8832597397781097030700c0718113b",
+      "date": "2026-05-28",
+      "subject": "perf: orderbook dedicated route + 2s server cache + no loading flicker",
+      "body": "- New /api/orderbook route (bypasses [type] dynamic route overhead)\n- 2s in-memory server cache — stale-while-revalidate on error\n- Component: no loading spinner on re-fetch (only initial load)\n- Prevent concurrent fetches with ref guard\n- 3s polling interval (was 5s)",
+      "files": [
+        {
+          "path": "src/app/api/orderbook/route.ts",
+          "added": 36,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/OrderbookDepth.tsx",
+          "added": 32,
+          "deleted": 35
+        }
+      ],
+      "changedLines": 103
+    },
+    {
+      "hash": "ba5f84c1974f45a9b2084c5da9cad6f84307b06d",
+      "date": "2026-05-28",
+      "subject": "feat: per-type weight adjustment and TP/SL tuning in signal engine",
+      "body": "Signal engine v2 now adapts dynamically based on trading type:\n\nPer-type weight adjustment:\n- Signal engine accepts tradingType parameter and overrides confluence factor weights after scoring\n- Scalping prioritizes momentum (40%) and volatility (25%), position prioritizes trend (45%) and structure (30%)\n- Weights blend naturally with existing 5-factor confluence calculation\n- API route accepts ?type= query parameter to generate type-specific signals\n- fetchSignals() and useSignals() hook pass trading type through the stack\n\nPer-type TP/SL tuning:\n- calculateTPSL() uses type-specific ATR multiplier ranges instead of fixed regime multipliers\n- Regime factor blends with type range: trending/breakout uses max of type range, ranging uses min, volatile uses mid\n- Scalping: tight targets (TP 1.0-1.5x, SL 0.5-0.8x ATR)\n- Position: wide targets (TP 4.0-6.0x, SL 1.5-2.0x ATR)\n\nUX enhancements:\n- Regime-based type recommendation banner on signals page when no type selected\n- Strategy Config page shows per-type weight profiles with visual bars\n- tradingType field added to Signal and SignalV2 type definitions",
+      "files": [
+        {
+          "path": "src/app/api/signals/route.ts",
+          "added": 12,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/SignalsPage.tsx",
+          "added": 33,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/StrategyConfig.tsx",
+          "added": 50,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api/signals.ts",
+          "added": 6,
+          "deleted": 2
+        },
+        {
+          "path": "src/lib/hooks/useSignals.ts",
+          "added": 4,
+          "deleted": 3
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2.ts",
+          "added": 54,
+          "deleted": 8
+        },
+        {
+          "path": "src/lib/types/signal.ts",
+          "added": 3,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 177
+    },
+    {
+      "hash": "dac4d7de1d21815e339263eefc79976a5a037f06",
+      "date": "2026-05-28",
+      "subject": "fix: trader type modal position and solid dark backdrop",
+      "body": "- Move modal content higher with items-start + pt-[8vh] instead of items-center\n- Replace transparent bg-bg-primary/95 with solid bg-[#070b14] backdrop\n- Remove backdrop-blur-xl that caused see-through effect",
+      "files": [
+        {
+          "path": "src/components/TraderTypeModal.tsx",
+          "added": 3,
+          "deleted": 3
+        }
+      ],
+      "changedLines": 6
+    },
+    {
+      "hash": "210deafd90766c3e351050a4481badefaf046b90",
+      "date": "2026-05-28",
+      "subject": "fix: paper futures unrealized P&L not updating with price movements",
+      "body": "Bug: open positions showed no P&L movement — balance stayed static regardless\nof price changes. When closing, value was unchanged from entry.\n\nRoot cause:\n1. unrealizedPnl was hardcoded to 0 in balance calculation\n2. checkTpSl tracked maxPnl/minPnl but never updated currentPnl on the trade\n3. Balance total only counted closed trades, ignoring open position P&L\n\nFix:\n- Add currentPnl field to PaperTrade interface for real-time unrealized P&L\n- checkTpSl now updates currentPnl on every price tick along with maxPnl/minPnl\n- Balance calculation includes unrealizedPnl from open positions\n- total = initialBalance + closedTradesPnl + unrealizedPnl\n- PositionRow in PaperTradingStats and PortfolioPage uses trade.currentPnl\n- PaperTradingStats shows Unrealized P&L instead of static Total P&L",
+      "files": [
+        {
+          "path": "src/components/PaperTradingStats.tsx",
+          "added": 7,
+          "deleted": 4
+        },
+        {
+          "path": "src/components/PortfolioPage.tsx",
+          "added": 4,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/hooks/usePaperTrading.ts",
+          "added": 8,
+          "deleted": 5
+        }
+      ],
+      "changedLines": 29
+    },
+    {
+      "hash": "1503969ffde3b987c9ceb55a944fd906539f9621",
+      "date": "2026-05-29",
+      "subject": "Make orderbook fill full column height matching chart",
+      "body": "Remove max-h-48 cap on asks and bids sections. Orderbook now uses\nflex-1 on both asks and bids to split available space evenly, with\nh-full flex flex-col on the outer Card container. Header, spread,\ncolumn headers, and mid price are shrink-0 fixed elements.",
+      "files": [
+        {
+          "path": "src/components/OrderbookDepth.tsx",
+          "added": 9,
+          "deleted": 9
+        }
+      ],
+      "changedLines": 18
+    },
+    {
+      "hash": "f5a9c41e6950494d59a0db24a4faabcea188c7d6",
+      "date": "2026-05-29",
+      "subject": "Constrain 3-column row height, fix chart/scroll issue",
+      "body": "Add overflow-hidden to the 3-column flex row so all columns are\nconstrained to the same height. Orderbook uses flex-1 for asks/bids\nto fill available space. Order form scrolls independently via\noverflow-y-auto. Chart no longer stretches beyond viewport.",
+      "files": [
+        {
+          "path": "src/components/OrderbookDepth.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/TradingPageContent.tsx",
+          "added": 1,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 4
+    },
+    {
+      "hash": "e200ab98636f5934eed5774811827125a6f809eb",
+      "date": "2026-05-29",
+      "subject": "Fix chart pair sync, add Isolated/Cross margin mode selector",
+      "body": "1. Isolated/Cross margin mode: dropdown in leverage row now functional.\n   Clicking opens a popover with Isolated and Cross options. Selection\n   updates the state and persists in the form.\n\n2. TP/SL percentage: already implemented (price + percentage inputs\n   with auto-calculation). No changes needed.\n\n3. Chart pair sync: add useEffect to sync TradingChart internal pair\n   state when the symbol prop changes. Fixes the bug where selecting\n   a market from the modal (e.g., XLM) didn't update the chart.",
+      "files": [
+        {
+          "path": "src/components/OrderForm.tsx",
+          "added": 18,
+          "deleted": 3
+        },
+        {
+          "path": "src/components/TradingChart.tsx",
+          "added": 5,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 26
+    },
+    {
+      "hash": "631cc6bd9c2101389cd744ad7765c0f391d57054",
+      "date": "2026-05-29",
+      "subject": "Fix chart not updating when selecting non-hardcoded pairs (XLM, etc)",
+      "body": "The pairToSodexSymbol function only mapped 9 hardcoded pairs (BTC, ETH,\nSOL, AVAX, LINK, DOGE, ADA, XRP, BNB). Selecting any other pair like\nXLM returned empty string, causing both chart klines fetch and orderbook\nto silently fail.\n\nFix: derive SoDEX symbol dynamically as v{BASE}_vUSDC instead of relying\non the hardcoded map. This works for all 34 symbols in the SoDEX API.",
+      "files": [
+        {
+          "path": "src/components/TradingChart.tsx",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "src/components/TradingPageContent.tsx",
+          "added": 1,
+          "deleted": 2
+        }
+      ],
+      "changedLines": 7
+    },
+    {
+      "hash": "78b25ac1614e9b9e879af69011f815be2d4bddad",
+      "date": "2026-05-29",
+      "subject": "Add fullscreen toggle button for chart",
+      "body": "Add a fullscreen button (expand/collapse icons) in the chart toolbar\nthat toggles the chart to fill the entire viewport.\n\n- Button uses expand/collapse SVG icons (not emoji)\n- Fullscreen mode: fixed inset-0 z-40, covers orderbook + bottom panel\n- Escape key exits fullscreen\n- All chart features work in fullscreen (timeframe, toggles, drawings)\n- Chart header (pair selector, price, toggles) visible in fullscreen",
+      "files": [
+        {
+          "path": "src/components/TradingChart.tsx",
+          "added": 27,
+          "deleted": 3
+        }
+      ],
+      "changedLines": 30
+    },
+    {
+      "hash": "6fe010e63d729bc82ae62b0b279344f570822148",
+      "date": "2026-05-29",
+      "subject": "Fix market stats labels: remove uppercase, OI → Open Interest",
+      "body": "Labels now use normal case: Mark, Oracle, 24h Change, 24h Volume,\nOpen Interest. Removed uppercase CSS class from all stat labels.",
+      "files": [
+        {
+          "path": "src/components/TradingChart.tsx",
+          "added": 5,
+          "deleted": 5
+        }
+      ],
+      "changedLines": 10
+    },
+    {
+      "hash": "b87ae45723df2a45a003f1ad6f8b8099206e7dc7",
+      "date": "2026-05-29",
+      "subject": "Fix signal type dropdown overflow and refine topbar brand icon",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/TopBar.tsx",
+          "added": 4,
+          "deleted": 11
+        },
+        {
+          "path": "src/components/TypeSwitcher.tsx",
+          "added": 18,
+          "deleted": 2
+        }
+      ],
+      "changedLines": 35
+    },
+    {
+      "hash": "8b28da93d263c852373fdfa3f17fcdf4832e9935",
+      "date": "2026-05-29",
+      "subject": "Fix chart height: use fixed h instead of min-h, add scroll to panels",
+      "body": "- All 3 panels: min-h-[280px] → h-[280px] (fixed height)\n- Panel component: wrap children in overflow-y-auto for scroll\n- DecisionPanel content now scrolls internally when overflowing",
+      "files": [
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 8,
+          "deleted": 6
+        }
+      ],
+      "changedLines": 14
+    },
+    {
+      "hash": "403005af97bab448de3cfd299105d01bcdee5114",
+      "date": "2026-05-30",
+      "subject": "fix: clean up unused import, simplify pair derivation from context",
+      "body": "- Remove unused pairToSodexSymbol import from layout.tsx\n- Use selectedPairDisplay directly instead of manual SoDEX→display conversion\n- Adjust panel heights to 544px for consistency\n- Add inline footer to command center",
+      "files": [
+        {
+          "path": "src/app/(dashboard)/layout.tsx",
+          "added": 0,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 19,
+          "deleted": 7
+        }
+      ],
+      "changedLines": 27
+    },
+    {
+      "hash": "274a430059ec935f9a7ed6cbfe8d1309da37d9ed",
+      "date": "2026-05-30",
+      "subject": "Revert \"fix: clean up unused import, simplify pair derivation from context\"",
+      "body": "This reverts commit 403005af97bab448de3cfd299105d01bcdee5114.",
+      "files": [
+        {
+          "path": "src/app/(dashboard)/layout.tsx",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 7,
+          "deleted": 19
+        }
+      ],
+      "changedLines": 27
+    },
+    {
+      "hash": "0a0e6b8287142f8fb977acf0fb83de88d52d6617",
+      "date": "2026-05-30",
+      "subject": "feat: maximize SoSoValue + SoDEX API integration, fix signal disconnect",
+      "body": "API Layer:\n- Add getRecentTrades() to SoDEX client + /api/trades/recent route\n- Add /api/screener route (enriched pair screener with marketcap/rank)\n- Add /api/correlation route (pair correlation matrix computation)\n- Extend /api/market/[type] with trades case\n- Extend /api/performance with volatility7d, maxDrawdown, sharpeRatio\n\nNew Components (10):\n- CompanyProfileCard: market cap, ATH, 24h range, spread\n- ScreenerTable: full pair screener with category filters + sortable columns\n- RecentTradesList: live market trades with 5s polling\n- CorrelationMatrix: heatmap with timeframe selector\n- OrderBookAggregation: aggregated depth at configurable price levels\n- SpreadIndicator: bid/ask spread percentage\n- MacroSurprise: actual vs forecast macro events\n- BTCTreasuryDashboard: company BTC holdings + acquisitions\n- IndexROIDashboard: MAG7/DeFi/Meme/Stable index performance\n- HighLowRange: 24h price range bar with position marker\n\nEnhanced Components:\n- KPICards: added Top Loser card (replaced Data Freshness)\n- TradingPageContent: added SpreadIndicator, HighLowRange, Live Trades tab\n- SignalFlowCommandCenter: added IndexROI, BTCTreasury, MacroSurprise sections\n- TopBar: added Screener to Overview navigation\n\nBug Fixes:\n- SignalTypeBadge: fix BUY/SELL vs LONG/SHORT key mismatch (badge showed NO TRADE for all V2 signals)\n- DecisionPanel: use actionV2 for granular scoring, lower threshold from ±12 to ±8 (dashboard now aligns with signals page)\n\nCleanup:\n- Remove unused ETFSnapshot type from sosovalue.ts\n- Replace unused getAccountState with getRecentTrades in sodex.ts\n- Add SoDEXTrade type to trade types\n- New hooks: useScreener, useCorrelation, useRecentTrades\n- New API helpers: screener.ts, correlation.ts, recent-trades.ts\n- New /screener page with ScreenerTable + CorrelationMatrix",
+      "files": [
+        {
+          "path": "src/app/(dashboard)/screener/page.tsx",
+          "added": 13,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/correlation/route.ts",
+          "added": 94,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/market/[type]/route.ts",
+          "added": 8,
+          "deleted": 1
+        },
+        {
+          "path": "src/app/api/performance/route.ts",
+          "added": 32,
+          "deleted": 4
+        },
+        {
+          "path": "src/app/api/screener/route.ts",
+          "added": 154,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/trades/recent/route.ts",
+          "added": 23,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/BTCTreasuryDashboard.tsx",
+          "added": 147,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/CompanyProfileCard.tsx",
+          "added": 170,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/CorrelationMatrix.tsx",
+          "added": 125,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/HighLowRange.tsx",
+          "added": 40,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/IndexROIDashboard.tsx",
+          "added": 117,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/KPICards.tsx",
+          "added": 29,
+          "deleted": 15
+        },
+        {
+          "path": "src/components/MacroSurprise.tsx",
+          "added": 109,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/OrderBookAggregation.tsx",
+          "added": 169,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/RecentTradesList.tsx",
+          "added": 85,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/ScreenerTable.tsx",
+          "added": 162,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/SpreadIndicator.tsx",
+          "added": 35,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/TopBar.tsx",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/TradingPageContent.tsx",
+          "added": 12,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 22,
+          "deleted": 4
+        },
+        {
+          "path": "src/components/signals/SignalTypeBadge.tsx",
+          "added": 58,
+          "deleted": 42
+        },
+        {
+          "path": "src/lib/api/correlation.ts",
+          "added": 22,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api/dashboard-metrics.ts",
+          "added": 42,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api/recent-trades.ts",
+          "added": 17,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api/screener.ts",
+          "added": 46,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/hooks/useCorrelation.ts",
+          "added": 53,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/hooks/useDashboardMetrics.ts",
+          "added": 11,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/hooks/useRecentTrades.ts",
+          "added": 45,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/hooks/useScreener.ts",
+          "added": 71,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/sodex-types.ts",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/sodex.ts",
+          "added": 6,
+          "deleted": 2
+        },
+        {
+          "path": "src/lib/sosovalue.ts",
+          "added": 0,
+          "deleted": 12
+        },
+        {
+          "path": "src/lib/types/datasource.ts",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/types/trade.ts",
+          "added": 9,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 2012
+    },
+    {
+      "hash": "f389902f05d1d8fe0026380ee21e9e50e1f46223",
+      "date": "2026-05-31",
+      "subject": "fix: resolve all TypeScript type errors for Vercel build",
+      "body": "- Fix TradingTypeConfig.icon type: React.ElementType → React.ComponentType with proper props\n- Add @types/three devDependency for Three.js type declarations\n- Fixes pre-existing StrategyConfig, TraderTypeModal, TradingTypeIcon type errors",
+      "files": [
+        {
+          "path": "package.json",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/types/trading-type.ts",
+          "added": 1,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 6
+    },
+    {
+      "hash": "f9cf9a4a8a06667264b7e58341f8d95e0eb0f3b8",
+      "date": "2026-05-31",
+      "subject": "perf: optimize 3D intro scene + update source labels to match engine",
+      "body": "Labels: FUNDAMENTALS, TECHNICALS, ORDERBOOK, STRUCTURE, AI REASONING\nPerformance: reduced particles 120→50/source, stars 300→150, grid step 0.6→1.2,\nremoved hex wireframe, scan line, trail points. Fewer segments in geometries.",
+      "files": [
+        {
+          "path": "src/components/layout/DashboardIntroGate.tsx",
+          "added": 5,
+          "deleted": 5
+        },
+        {
+          "path": "src/components/layout/SignalFlow3DScene.tsx",
+          "added": 102,
+          "deleted": 291
+        }
+      ],
+      "changedLines": 403
+    },
+    {
+      "hash": "7b6e9ad949a985f8a438b151a185073f545319a8",
+      "date": "2026-06-02",
+      "subject": "Fix welcome dashboard routing",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/welcome/page.tsx",
+          "added": 0,
+          "deleted": 3
+        },
+        {
+          "path": "src/app/welcomw/page.tsx",
+          "added": 5,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/layout/WelcomeExperience.tsx",
+          "added": 7,
+          "deleted": 7
+        }
+      ],
+      "changedLines": 22
+    },
+    {
+      "hash": "6a5252597bfb134de8862ed7bfc698031ac6ad1b",
+      "date": "2026-06-02",
+      "subject": "Fix tooltip clipping on execute button in live decision score",
+      "body": "Added relative z-10 and overflow-visible to prevent tooltip from being\nclipped by the chart panel above.\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 3,
+          "deleted": 3
+        }
+      ],
+      "changedLines": 6
+    },
+    {
+      "hash": "375e1bbfcde70c78bae9b35520f1d1f3e6de0a9f",
+      "date": "2026-06-02",
+      "subject": "Fix timeout issues in signal generation flow",
+      "body": "- Client: add 90s AbortController timeout to fetchAISignal()\n- Server: add 15s withTimeout wrapper to gatherMarketData() for all\n  external API calls (SoSoValue + SoDEX)\n- Add maxDuration=60s for Vercel Pro function timeout\n\nFixes:\n- Client no longer hangs indefinitely on slow server responses\n- External API calls (7 parallel) no longer block indefinitely\n- Vercel function timeout aligned with AI 60s timeout\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/app/api/signals/analyze/route.ts",
+          "added": 36,
+          "deleted": 12
+        },
+        {
+          "path": "src/lib/api/signals.ts",
+          "added": 19,
+          "deleted": 6
+        }
+      ],
+      "changedLines": 73
+    },
+    {
+      "hash": "79aa94a5b772acaeeefc6e0a10085b249f033a5b",
+      "date": "2026-06-02",
+      "subject": "Fix heatmap not showing — use volume as marketcap fallback",
+      "body": "Problem: screener API returns marketcap=0 for most crypto pairs (BTC,\nETH, BNB, XRP, DOGE, etc.), so the filter excluded them entirely.\n\nFix: use quoteVolume24h * 1000 as size proxy when marketcap is 0.\nAll crypto pairs now show in the heatmap, sized by available data.\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/components/PriceHeatmap.tsx",
+          "added": 12,
+          "deleted": 8
+        }
+      ],
+      "changedLines": 20
+    },
+    {
+      "hash": "534b192f26f1d9454d0aff6c042caeadba2390e7",
+      "date": "2026-06-02",
+      "subject": "Document 2026-06-02 progress: dashboard polish & UX overhaul",
+      "body": "29 commits covering:\n- Command Center live decision score fixes\n- Signal generation timeout fixes (critical)\n- Market Screener full redesign → 3-panel layout\n- Performance page restructure\n- Strategy config modal positioning\n- Sidebar cleanup\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "PROGRESS.md",
+          "added": 120,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 120
+    },
+    {
+      "hash": "5a83b85b51f08a9b117a16b9f12592d95c25277b",
+      "date": "2026-06-03",
+      "subject": "Improve mood UX: full text labels with colored dots, narrower P&L field",
+      "body": "- Mood indicators now show full label (Confident, Neutral, etc.) with colored dot\n- P&L field reduced to fixed 128px width, mood gets remaining space\n- Better readability for mood selection in journal editor and cards\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/components/JournalEditor.tsx",
+          "added": 5,
+          "deleted": 5
+        },
+        {
+          "path": "src/components/JournalEntryCard.tsx",
+          "added": 5,
+          "deleted": 5
+        },
+        {
+          "path": "src/components/JournalPage.tsx",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "src/lib/types/journal.ts",
+          "added": 6,
+          "deleted": 6
+        }
+      ],
+      "changedLines": 36
+    },
+    {
+      "hash": "61cdca688a45ef7d7585c2da7e0ed6ee64a04e44",
+      "date": "2026-06-03",
+      "subject": "Fix mobile header overflow — compact wallet button, hide brand text, tighter gaps",
+      "body": "- WalletButton: shorter text on mobile ('Connect' vs 'Connect Wallet')\n- WalletButton: hide address on mobile, show only status dot + chevron\n- TopBar: hide 'SignalFlow' text on mobile, smaller logo\n- TopBar: hide divider on mobile, tighter right-side gaps\n- No desktop layout changes\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/components/TopBar.tsx",
+          "added": 4,
+          "deleted": 4
+        },
+        {
+          "path": "src/components/WalletButton.tsx",
+          "added": 5,
+          "deleted": 4
+        }
+      ],
+      "changedLines": 17
+    },
+    {
+      "hash": "125cd42e2213464150281b1da3b9148a135c04be",
+      "date": "2026-06-03",
+      "subject": "Fix paper trade PnL: use signal price as fallback, reject when no price",
+      "body": "- Entry price now falls back to signal price when ticker unavailable\n- Reject trade with error notice when price data is completely missing\n- Prevents creating trades with /bin/bash entry price (which caused /bin/bash PnL)\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/components/TradingPageContent.tsx",
+          "added": 12,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 13
+    },
+    {
+      "hash": "783a1f4e0d40c94100f7ecc730d88ccdd05e1c23",
+      "date": "2026-06-03",
+      "subject": "Fix TopBar mobile layout: shift dropdown and nav buttons left, center logo",
+      "body": "- Dropdown: ml-[-23%] on mobile\n- Signal/Trading nav: ml-[-15%] on mobile\n- Logo: absolute center on mobile (lg:hidden), inline on desktop\n- All changes mobile-only, desktop layout unchanged",
+      "files": [
+        {
+          "path": "src/components/TopBar.tsx",
+          "added": 23,
+          "deleted": 5
+        }
+      ],
+      "changedLines": 28
+    },
+    {
+      "hash": "c0cca44caabc9a7745ff48c0127a34194f61f6ad",
+      "date": "2026-06-04",
+      "subject": "fix: switch /api/balance from spot to perp endpoint",
+      "body": "Spot API was returning 502 for wallet with perp-only positions.\nNow uses getPerpsPositions from sodex-perps.ts.\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/app/api/balance/route.ts",
+          "added": 9,
+          "deleted": 11
+        }
+      ],
+      "changedLines": 20
+    },
+    {
+      "hash": "44dfddc632bbb31bae4ac2ecb042c09f1e753ade",
+      "date": "2026-06-04",
+      "subject": "fix: disable wagmi auto-reconnect to allow wallet switching",
+      "body": "reconnectOnMount: false — users must click Connect Wallet each time\nand see the wallet selection modal. Previously wagmi auto-reconnected\nfrom localStorage, making it impossible to switch wallets.\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/lib/wallet-config.ts",
+          "added": 4,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 4
+    },
+    {
+      "hash": "576197a1ba4fd4efb3a42370e3829e1679daca88",
+      "date": "2026-06-04",
+      "subject": "fix: clear wagmi localStorage on disconnect to force wallet modal",
+      "body": "reconnectOnMount alone wasn't enough — wagmi still read cached\nconnection state. Now clears all wagmi/wc keys on disconnect.\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/lib/hooks/useWallet.ts",
+          "added": 13,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 13
+    },
+    {
+      "hash": "8d36d1da27d4a7525e1bf493019765cf6ce909b0",
+      "date": "2026-06-04",
+      "subject": "fix: add 8s timeout to all SoDEX fetch calls",
+      "body": "Prevents requests from hanging indefinitely when API is slow.\nUses AbortController with 8s timeout on both spot and perps clients.\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/lib/sodex-perps.ts",
+          "added": 5,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/sodex.ts",
+          "added": 6,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 13
+    },
+    {
+      "hash": "412bad586d2ed6191495ebfcf3c1a2e50ea31696",
+      "date": "2026-06-04",
+      "subject": "fix: GET /api/orders no longer requires auth, returns perp positions",
+      "body": "Was returning 401 because client doesn't send x-wallet-address header.\nNow read-only: returns perp positions for UI compatibility.\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": "src/app/api/orders/route.ts",
+          "added": 12,
+          "deleted": 3
+        }
+      ],
+      "changedLines": 15
+    },
+    {
+      "hash": "c52024fdf59d8a45562a4842190a4ed505f9ee25",
+      "date": "2026-06-05",
+      "subject": "feat: major dashboard UI/UX overhaul + strategy enhancements",
+      "body": "- Swap positions: Index Performance ↔ Market Pressure (now in wider slot for maximized content)\n- Market Pressure card overhaul: 7 movers per side, high volume movers section, live signal correlation badges + counts, new side-by-side pressure distribution bars visual, volume data, tighter layout to fill space\n- Optimize Index Performance card: real-time polling, single batched fetch, richer rows with prices/deltas, leader highlighting, defensive data handling\n- Hydration fixes (WalletButton/StatusDot, mounted guards, suppressHydrationWarning)\n- BTC Treasury: runtime number normalization from external API to prevent .toFixed crashes\n- Wallet config: fix reconnectOnMount placement, safer connector creation\n- Add Marketaux integration (new hook, API route, component usage)\n- Strategy improvements: signal engine v2 updates, thinking framework, config, score engine\n- Various: trading execution, signal history, OpenOrders, TradeHistory, TopBar, Docs, globals, providers, wallet fixes, etc.\n- New files: StrategySwitcher, marketaux lib/hook, thinking-framework, API marketaux route\n\nIncludes all user changes and recent agent work. Ready for push.",
+      "files": [
+        {
+          "path": ".env.example",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "README.md",
+          "added": 16,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/marketaux/route.ts",
+          "added": 30,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/orders/route.ts",
+          "added": 6,
+          "deleted": 4
+        },
+        {
+          "path": "src/app/api/signals/route.ts",
+          "added": 6,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/globals.css",
+          "added": 41,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/layout.tsx",
+          "added": 4,
+          "deleted": 1
+        },
+        {
+          "path": "src/app/providers.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/BTCTreasuryDashboard.tsx",
+          "added": 16,
+          "deleted": 7
+        },
+        {
+          "path": "src/components/DocsPage.tsx",
+          "added": 14,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/IndexROIDashboard.tsx",
+          "added": 108,
+          "deleted": 58
+        },
+        {
+          "path": "src/components/MacroSurprise.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/OpenOrders.tsx",
+          "added": 14,
+          "deleted": 12
+        },
+        {
+          "path": "src/components/StrategyConfig.tsx",
+          "added": 182,
+          "deleted": 82
+        },
+        {
+          "path": "src/components/StrategySwitcher.tsx",
+          "added": 130,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/TopBar.tsx",
+          "added": 6,
+          "deleted": 5
+        },
+        {
+          "path": "src/components/TradeHistory.tsx",
+          "added": 5,
+          "deleted": 4
+        },
+        {
+          "path": "src/components/TradingChart.tsx",
+          "added": 436,
+          "deleted": 222
+        },
+        {
+          "path": "src/components/WalletButton.tsx",
+          "added": 2,
+          "deleted": 7
+        },
+        {
+          "path": "src/components/charts/ChartDrawingToolbar.tsx",
+          "added": 12,
+          "deleted": 11
+        },
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 434,
+          "deleted": 258
+        },
+        {
+          "path": "src/components/signals/SignalAnalysisDrawer.tsx",
+          "added": 12,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/signals/SignalCard.tsx",
+          "added": 6,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/dashboard/SignalProvider.tsx",
+          "added": 10,
+          "deleted": 4
+        },
+        {
+          "path": "src/lib/dashboard/TradingProvider.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/hooks/useMarketaux.ts",
+          "added": 38,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/hooks/useSignalHistory.ts",
+          "added": 28,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/hooks/useTradeExecution.ts",
+          "added": 11,
+          "deleted": 5
+        },
+        {
+          "path": "src/lib/hooks/useWallet.ts",
+          "added": 9,
+          "deleted": 2
+        },
+        {
+          "path": "src/lib/marketaux.ts",
+          "added": 204,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/sosovalue.ts",
+          "added": 47,
+          "deleted": 13
+        },
+        {
+          "path": "src/lib/strategy/config.ts",
+          "added": 86,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2.ts",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2/score-engine.ts",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2/signal-builder.ts",
+          "added": 24,
+          "deleted": 7
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2/types.ts",
+          "added": 6,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/strategy/signal-engine.ts",
+          "added": 3,
+          "deleted": 3
+        },
+        {
+          "path": "src/lib/strategy/thinking-framework.ts",
+          "added": 256,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/types/signal.ts",
+          "added": 7,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/wallet-config.ts",
+          "added": 1,
+          "deleted": 5
+        }
+      ],
+      "changedLines": 2934
+    },
+    {
+      "hash": "c35b794ed3ddaeda1810bfd2cabb989cfaa9de76",
+      "date": "2026-06-05",
+      "subject": "fix: sync live decision score TP/SL cards and chart to use real execution data from aiSignal (generated) or live currentSignal",
+      "body": "- Bottom TP/SL now prefer aiSignal?.execution for takeProfit/stopLoss/riskReward when available (so Generate Signal updates display)\n- Dynamic bar widths and % from entry calculated from actual dispTP/dispSL distances (removed last static 65%/35% mocks)\n- TradingChart now accepts aiSignal prop and prefers it for latestSignal entry/TP/SL price lines (sync with decision cards)\n- Updated comments for clarity\n- No more hardcoded mock values leaking into live decision score or chart",
+      "files": [
+        {
+          "path": "src/components/TradingChart.tsx",
+          "added": 10,
+          "deleted": 2
+        },
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 29,
+          "deleted": 10
+        }
+      ],
+      "changedLines": 51
+    },
+    {
+      "hash": "b7ea6f9b17dcf32968c733ca3760adaf210e2090",
+      "date": "2026-06-06",
+      "subject": "fix(signals): relax V2 confluence engine for more decisive trend signals",
+      "body": "- Regime detection now triggers TRENDING on moderate ADX (>18-20) + partial EMA/price alignment (was strict >25 + full 20>50>200 stack). Fixes 'trending market but RANGING' problem.\n- classifyTradeSetup now accepts trend_continuation with supportCount >=2 (was >=3). Relaxed early no_edge guard.\n- classifySignal + passesFilter give more credit to high-confluence cases even with 1-2 strong factors.\n- Lowered default minConfidence 70→62, per-type mins, and lesson minConfs for trend setups (58). no_edge is now 'watch' not blocked.\n- Softened external policy blending so neutral news/ETF don't drag down strong TA signals as hard.\n- Richer reasoning on HOLD/WEAK cases + new 'Why neutral:' diagnostic box in Command Center LIVE DECISION SCORE.\n- Updated baseline lessons and guardrails.\n\nResult: clearer directional bias (WEAK_LONG/LONG) when market is actually trending instead of defaulting to neutral/HOLD.",
+      "files": [
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 13,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/strategy/config.ts",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "src/lib/strategy/policy-engine.ts",
+          "added": 3,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2/lesson-engine.ts",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2/regime-engine.ts",
+          "added": 20,
+          "deleted": 4
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2/score-engine.ts",
+          "added": 13,
+          "deleted": 15
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2/signal-builder.ts",
+          "added": 14,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2/strategy-lessons.ts",
+          "added": 12,
+          "deleted": 12
+        },
+        {
+          "path": "src/lib/types/trading-type.ts",
+          "added": 4,
+          "deleted": 4
+        }
+      ],
+      "changedLines": 124
+    },
+    {
+      "hash": "db883917655db6a91ddf9e5b8e09556ab7dd51b7",
+      "date": "2026-06-06",
+      "subject": "perf(dev): enable Turbopack + optimize imports + allowedDevOrigins for faster compiles + LAN HMR",
+      "body": "- Switch dev script to --turbopack (biggest win for slow route compilation in Next 16)\n- Add optimizePackageImports for lucide-react (many icons), framer-motion, etc.\n- Add allowedDevOrigins for the 192.168.100.119 cross-origin HMR warning\n- Lazy-load TradingChart (lightweight-charts) inside CommandCenter to reduce main dashboard chunk compile cost\n\nExpected: /dashboard and /welcome should go from 15-70s first compile down to a few seconds.",
+      "files": [
+        {
+          "path": "next.config.ts",
+          "added": 22,
+          "deleted": 0
+        },
+        {
+          "path": "package.json",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 12,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 37
+    },
+    {
+      "hash": "57ef6d272dbba21a4f9194f27ae8c7db45dc3f41",
+      "date": "2026-06-06",
+      "subject": "fix: TP/SL cards now use signal engine ATR-based levels instead of hardcoded 5%",
+      "body": "- Analyze route: removed hardcoded price*1.05/price*0.95 TP/SL from AI\n  prompt; now asks AI for realistic structure-based levels\n- Analyze route: override AI execution with signal engine's ATR-based\n  TP/SL (baseSignal.execution) — AI handles reasoning, engine handles\n  precise price levels\n- Command center: swap priority to prefer currentSignal.execution (from\n  live signal engine) over aiSignal.execution (from AI analysis) for\n  TP/SL card display, progress bars, and risk/reward ratios\n- Fixes TP/SL cards showing identical static values on every refresh\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>",
+      "files": [
+        {
+          "path": ".env.example",
+          "added": 12,
+          "deleted": 0
+        },
+        {
+          "path": "prisma/schema.prisma",
+          "added": 101,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/signals/analyze/route.ts",
+          "added": 48,
+          "deleted": 15
+        },
+        {
+          "path": "src/app/providers.tsx",
+          "added": 14,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/IndexROIDashboard.tsx",
+          "added": 33,
+          "deleted": 65
+        },
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 13,
+          "deleted": 11
+        },
+        {
+          "path": "src/components/layout/Sidebar.tsx",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api/signals.ts",
+          "added": 2,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/dashboard-context.tsx",
+          "added": 6,
+          "deleted": 2
+        },
+        {
+          "path": "src/lib/dashboard/SignalProvider.tsx",
+          "added": 5,
+          "deleted": 4
+        },
+        {
+          "path": "src/lib/hooks/useMarket.ts",
+          "added": 28,
+          "deleted": 30
+        },
+        {
+          "path": "src/lib/hooks/useRecentTrades.ts",
+          "added": 4,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/hooks/useSignals.ts",
+          "added": 27,
+          "deleted": 27
+        },
+        {
+          "path": "src/lib/hooks/useTickers.ts",
+          "added": 56,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/sosovalue.ts",
+          "added": 40,
+          "deleted": 17
+        }
+      ],
+      "changedLines": 565
+    },
+    {
+      "hash": "24b6eec58c95c45f717be3c6f2f367dc62652d00",
+      "date": "2026-06-06",
+      "subject": "perf + feat: signal web speed + v1 API + subscriptions groundwork",
+      "body": "Performance tracing & bottlenecks fixed:\n- Traced heavy upstream fan-out in /api/signals (dozens of SoSoValue + multi-TF SoDEX klines per refresh).\n- Added SWR fast-path + in-memory serve-stale on /api/signals so clients get instant responses; background revalidation only on expiry.\n- AbortController propagation + request.signal linking + withTimeout abort support in signals + analyze routes.\n- Fixed sosoFetch: shorter cancellable backoff (1s/2s/4s), explicit AbortSignal support, early abort checks to prevent background pile-ups and rate-limit spirals on timeout.\n- Made ticker data live (central 10s refetch) instead of one-shot.\n\nFull TanStack Query migration (as specified):\n- Configured QueryClient defaults (staleTime 8s, gcTime, focus/refetch/retry policies).\n- New shared useTickers() hook: queryKey ['tickers'], refetchInterval 10s, staleTime 8s, full deduping + RQ lifecycle.\n- Migrated useMarket to compose useTickers + dedicated klines query (symbol-aware, moderate refresh).\n- Migrated useSignals: strategyConfig-aware query keys (via strategyConfigKey), 60s refetchInterval, enabled guard, passes RQ signal to fetch, keeps storage listeners for instant strategy updates.\n- Preserved all public hook return shapes exactly (zero consumer changes in providers, context, pages, components).\n- Bonus: IndexROIDashboard now uses shared useTickers (eliminated its private 15s poll + manual state).\n- Memoized heavy derived values in DashboardProvider + SignalProvider.\n- Removed manual setInterval / cancelled / visibility hacks from the core hooks (RQ owns it, with refetchIntervalInBackground:false).\n\nOther:\n- Added groundwork for v1 API (tiered responses, auth, keys, usage, cache), api-keys UI page, subscription (Lemon Squeezy), webhooks.\n- Abort + visibility guards on a few remaining pollers (useRecentTrades).\n\nResult: signal feed is now fast (cached responses), prices update live, far fewer redundant upstream calls, no orphaned slow fetches, automatic dedup. Matches \"as fast as Hyperliquid\" goal for the signal-producing surfaces.",
+      "files": [
+        {
+          "path": "src/app/(dashboard)/api-keys/page.tsx",
+          "added": 284,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/auth/nonce/route.ts",
+          "added": 25,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/auth/verify/route.ts",
+          "added": 96,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/backtest/route.ts",
+          "added": 59,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/correlation/route.ts",
+          "added": 57,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/etf-flow/route.ts",
+          "added": 49,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/funding/route.ts",
+          "added": 55,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/keys/[id]/route.ts",
+          "added": 63,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/keys/route.ts",
+          "added": 139,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/macro/route.ts",
+          "added": 49,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/market/klines/route.ts",
+          "added": 52,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/market/orderbook/route.ts",
+          "added": 51,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/market/tickers/route.ts",
+          "added": 49,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/news/route.ts",
+          "added": 51,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/performance/route.ts",
+          "added": 39,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/screener/route.ts",
+          "added": 59,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/signals/analyze/route.ts",
+          "added": 55,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/signals/route.ts",
+          "added": 67,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/v1/system-data/route.ts",
+          "added": 103,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/webhooks/lemonsqueezy/route.ts",
+          "added": 59,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api-auth/api-key.ts",
+          "added": 86,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api-auth/context.ts",
+          "added": 38,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api-auth/cors.ts",
+          "added": 33,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api-auth/middleware.ts",
+          "added": 184,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api-auth/session.ts",
+          "added": 156,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api-v1/cache.ts",
+          "added": 79,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api-v1/data-fetcher.ts",
+          "added": 405,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api-v1/errors.ts",
+          "added": 115,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api-v1/response-builder.ts",
+          "added": 126,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api-v1/tier-limits.ts",
+          "added": 96,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api-v1/usage-tracker.ts",
+          "added": 182,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api-v1/zod-schemas.ts",
+          "added": 159,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/subscription/lemon-squeezy.ts",
+          "added": 128,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/subscription/tier-resolver.ts",
+          "added": 106,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/subscription/webhook-handler.ts",
+          "added": 204,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 3558
+    },
+    {
+      "hash": "bbe5996059e1c605e895783c2f033db216a855d9",
+      "date": "2026-06-06",
+      "subject": "fix(ui): remove fake 'AI Thesis 20%' from Score Drivers panel",
+      "body": "The weighted composite was lying:\n- Hardcoded 55% TA + 25% News + 20% AI (from 2024 pre-v2 engine)\n- 'AI Thesis' was never part of live main signal scoring (only optional /analyze enrichment)\n\nNow:\n- When real signal with factors[] present (v3), show the actual factors with their real weights (TREND/MOMENTUM/... + ORDER_FLOW/DEPTH/FUNDING)\n- Nice labels for micro factors\n- Fallback shows honest 'Core Confluence (TA+Micro)' + News/AI marked as 0 weight / UI only / optional\n- Bottom formula replaced with truthful text\n\nThis matches actual data driving the decision.",
+      "files": [
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 40,
+          "deleted": 29
+        }
+      ],
+      "changedLines": 69
+    },
+    {
+      "hash": "3c9a8037c911b824313c07129ad449bd0f6098f7",
+      "date": "2026-06-06",
+      "subject": "fix(ui): keep Score Drivers card to exactly 3 rows only",
+      "body": "- No longer expands to all 8 factors (was pushing stats cards down)\n- Always shows the initial 3 slots:\n  1. Core Confluence (TA + Micro) — weight 1.0, uses real signal data + factor count\n  2. News Sentiment — weight 0 (marked UI only)\n  3. AI Thesis — weight 0 (marked optional, not in base score)\n- Matches original card height so lower content isn't crushed\n- Still truthful, no more fake 55/25/20 weights",
+      "files": [
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 28,
+          "deleted": 38
+        }
+      ],
+      "changedLines": 66
+    },
+    {
+      "hash": "462dabaf2845c02477df96e6fc6b275097d8325c",
+      "date": "2026-06-06",
+      "subject": "fix(ui): Score Drivers now shows up to 6 real factor rows (capped)",
+      "body": "- When factors present: slice first 6, with nice display labels (Trend, Momentum, Order Flow, etc.)\n- Keeps card reasonable height (user requested 6 baris)\n- Fallback still 3 compact rows\n- Labels and notes truthful to V3 engine data",
+      "files": [
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 44,
+          "deleted": 29
+        }
+      ],
+      "changedLines": 73
+    },
+    {
+      "hash": "dc37b48eb2e18832a13fa7619033e78e114dfbad",
+      "date": "2026-06-06",
+      "subject": "fix(modal): correct Live Generation Logs for Confluence V3 — no more lies",
+      "body": "- Updated strategy description to match unified V3 (8 factors: 5TA + micro)\n- Fixed confluence log steps to reflect actual current engine:\n  * Fetches klines + microstructure (orderbook/trades/funding)\n  * Computes real factors (not fake '5-factor')\n  * Regime detection accurate\n  * Multi-TF agreement (display)\n  * ATR TP/SL with regime/type\n  * Filters + policy (no fake 'min confluence filters' + 'Optional AI' in base path)\n- Removed 'Optional AI thesis' from main confluence logs (AI is separate/optional only)\n- Display now shows 'Confluence V3' and 'Liquidity Flow (legacy)' consistently in logs\n- Starting log and header now truthful\n\nAudit: old logs were copy-pasted from pre-V3, claiming things that are no longer true in the live signal path.",
+      "files": [
+        {
+          "path": "src/components/StrategySelectionModal.tsx",
+          "added": 9,
+          "deleted": 10
+        }
+      ],
+      "changedLines": 19
+    },
+    {
+      "hash": "ffc5348d2ed3d03eea0fe8d8fa97381ec21eb050",
+      "date": "2026-06-06",
+      "subject": "fix(ux): prevent footer flash on bare domain + add smooth motion to /welcome",
+      "body": "- Add root src/app/page.tsx with immediate server redirect to /welcome.\n  This ensures the heavy (dashboard) AppShell (header + footer) is never rendered on initial visit to the bare domain. The previous redirect lived inside the dashboard route group + client layout, causing the brief footer flash.\n\n- Enhanced /welcome entrance with framer-motion (fade + subtle scale + blur lift on mount).\n- Staggered motion on key sections (header, hero, pipeline grid, CTA, footer bar) for a 'mulu' (smooth) feel.\n- Improved leave transition: isLeaving now properly triggers exit animation (scale/opacity/blur), with timed router.replace after animation completes (~420ms) before jumping to /dashboard.\n- Kept the existing client-side dismissed check + replay support.\n\nResult: No more sekilat footer. Welcome page feels premium on entry. Exit to dashboard is animated and deliberate.",
+      "files": [
+        {
+          "path": "src/app/(dashboard)/page.tsx",
+          "added": 4,
+          "deleted": 2
+        },
+        {
+          "path": "src/app/page.tsx",
+          "added": 8,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/welcome/page.tsx",
+          "added": 7,
+          "deleted": 3
+        },
+        {
+          "path": "src/components/layout/WelcomeExperience.tsx",
+          "added": 49,
+          "deleted": 12
+        }
+      ],
+      "changedLines": 85
+    },
+    {
+      "hash": "e5a60025a4dce6db44d68adc6c7a787d5a219ed4",
+      "date": "2026-06-06",
+      "subject": "fix(modal): enforce single strategy selection in Generate Signal modal",
+      "body": "- Changed from multi-select (array + checkboxes) to single selection (null | name).\n- Replaced checkbox with radio-style indicator (circle + dot).\n- Enforce mutual exclusivity: selecting Confluence V3 dims/disables Liquidity Flow (and vice versa) with visual feedback and disabled text.\n- Updated button to singular 'Generate Signal'.\n- Customize section now only shows params for the currently selected strategy.\n- Disabled 'Customize' button when no strategy chosen.\n- Updated empty logs hint and generate handler for single.\n- Selection cards now clearly communicate only one can be chosen at a time (fixes illogical multi-gen vs single gauge).\n- No more ambiguity in the decision panel.",
+      "files": [
+        {
+          "path": "src/components/StrategySelectionModal.tsx",
+          "added": 38,
+          "deleted": 23
+        }
+      ],
+      "changedLines": 61
+    },
+    {
+      "hash": "ea3c4de42a1e7806190aec953097638b2babaf24",
+      "date": "2026-06-06",
+      "subject": "fix(ux): improve single-strategy selection in modal - direct switch + clear deselect hint",
+      "body": "- Removed hard pointer-events-none on the non-selected card.\n- Non-selected card is now only lightly dimmed (opacity-60) and fully clickable.\n- Clicking the other card now directly switches selection (no need to deselect first).\n- Added clear hints:\n  * On selected card: 'Selected — click again to deselect'\n  * On other card: 'Click to switch to this'\n- This fixes the accidental click → hard to cancel → 'double click' friction the user experienced.\n- UX now feels like proper radio buttons with easy switching.",
+      "files": [
+        {
+          "path": "src/components/StrategySelectionModal.tsx",
+          "added": 5,
+          "deleted": 2
+        }
+      ],
+      "changedLines": 7
+    },
+    {
+      "hash": "f89acbc3b1537c8113a289bffffe62a8f4aa040a",
+      "date": "2026-06-06",
+      "subject": "fix(modal): remove minimize UI, compact success notification, smoother framer-motion open/close",
+      "body": "- Removed Minimize/Maximize entirely (only Close remains as requested).\n- Success state after generation is now compact row (much smaller UI, better UX) instead of large blocking banner.\n- Enhanced modal open/close with framer-motion: added subtle blur, refined spring values for smoother 'mulu' feel on show/hide.\n- Updated bottom note accordingly.\n- Keeps the single-strategy radio selection and mutual disable logic from before.",
+      "files": [
+        {
+          "path": "src/components/StrategySelectionModal.tsx",
+          "added": 12,
+          "deleted": 36
+        }
+      ],
+      "changedLines": 48
+    },
+    {
+      "hash": "2329fa9067af71e8497350da2d9019c9c3ba1d23",
+      "date": "2026-06-06",
+      "subject": "fix(generate): make per-coin 'Generate Signal' actually use V3 + force low minConf to avoid no-trade",
+      "body": "- In analyze/route: non-liquidity now uses generateSignalsV2 (real Confluence V3 with micro fused) instead of old generateSignal.\n- Fetch micro (orderbook, recentTrades, perps) always for the coin so V3 factors work.\n- In modal: force low minConfidence (45 for V3, 50 for liq) into the serialized config passed to generate. This prevents the policy gate from turning everything into HOLD/no-trade.\n- Lowered default custom minConf in UI to 45.\n- Faster log simulation interval (250ms) so the whole flow doesn't feel like 1 minute.\n- Now 'Confluence V3' in modal actually produces V3 signals with the relaxed classifier and micro factors.",
+      "files": [
+        {
+          "path": "src/app/api/signals/analyze/route.ts",
+          "added": 30,
+          "deleted": 14
+        },
+        {
+          "path": "src/components/StrategySelectionModal.tsx",
+          "added": 9,
+          "deleted": 3
+        }
+      ],
+      "changedLines": 56
+    },
+    {
+      "hash": "d84a505ac9bdf836ba3ed08a7f9f7eefd0f9f6cf",
+      "date": "2026-06-06",
+      "subject": "fix: add triggeredAt to ManualSignalGeneratedAlert to resolve TS error in AlertBell",
+      "body": "- Updated type to include optional triggeredAt so formatTime(alert.triggeredAt ?? alert.createdAt) works for all Alert variants.\n- This fixes the Vercel build TypeScript check failure.",
+      "files": [
+        {
+          "path": "src/lib/types/alert.ts",
+          "added": 1,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 1
+    },
+    {
+      "hash": "59dff10b4fedfbfde84a1f66bc170443ed465759",
+      "date": "2026-06-06",
+      "subject": "fix(build): resolve TS errors for Vercel deploy",
+      "body": "- Added triggeredAt?: number to ManualSignalGeneratedAlert so AlertBell formatTime works.\n- Fixed analyze/route to return proper Signal (not raw V2) when using generateSignalsV2 for V3.\n- Updated modal result handling to avoid assuming .baseSignal/.signals on Signal type (use type guard).\n- Type check now passes (pnpm tsc --noEmit clean). Build should succeed on Vercel.",
+      "files": [
+        {
+          "path": "src/app/api/signals/analyze/route.ts",
+          "added": 7,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/StrategySelectionModal.tsx",
+          "added": 10,
+          "deleted": 5
+        }
+      ],
+      "changedLines": 23
+    },
+    {
+      "hash": "8bcf82c71403f217517b4ff4fc972fc78ef2afc2",
+      "date": "2026-06-06",
+      "subject": "perf: make manual 'Generate Signal' (Confluence V3) much faster by default",
+      "body": "- Default includeAI=false in modal generate call → skips slow AI thesis + heavy SoSoValue fetches.\n- Optimized gatherMarketData to only fetch expensive SoSoValue (etf/macro/news/treasuries) when includeAI=true. Base V3 path now only needs SoDEX klines + micro (orderbook/trades/perps) which we fetch in parallel.\n- Reduced DATA_TIMEOUT and made SoSo conditional.\n- Still possible to get full with AI if needed (slower path).\n- Combined with previous low minConf force + V3 relaxed classifier → quick actionable signals instead of no-trade.\n\nPerceived time should drop dramatically (few seconds for base V3 instead of ~1min with AI + full data).",
+      "files": [
+        {
+          "path": "src/app/api/signals/analyze/route.ts",
+          "added": 46,
+          "deleted": 25
+        },
+        {
+          "path": "src/components/StrategySelectionModal.tsx",
+          "added": 2,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 74
+    },
+    {
+      "hash": "94285884d31ab66d040bcbf0daf367ed0de59628",
+      "date": "2026-06-06",
+      "subject": "fix(chart): use Browser Fullscreen API for true fullscreen klines",
+      "body": "- Replace CSS-only fullscreen (fixed inset-0) with element.requestFullscreen()\n- Falls back to CSS overlay if browser API unavailable\n- Add webkit prefix support for Brave/Safari\n- Sync state via fullscreenchange event (Esc key handled natively)\n- Re-trigger ResizeObserver on fullscreen/cleanMode change with rAF guard",
+      "files": [
+        {
+          "path": "src/components/TradingChart.tsx",
+          "added": 61,
+          "deleted": 11
+        }
+      ],
+      "changedLines": 72
+    },
+    {
+      "hash": "2bd0b78e5347c4440052b7f2f1166ae8227ea33d",
+      "date": "2026-06-06",
+      "subject": "fix: unlock SoDEX funding action",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/FuturesFundingPanel.tsx",
+          "added": 50,
+          "deleted": 29
+        }
+      ],
+      "changedLines": 79
+    },
+    {
+      "hash": "c1591679b2e7b67c2b285772612122d97e3470b3",
+      "date": "2026-06-06",
+      "subject": "docs: document chart fullscreen fix and stat card reorder (2026-06-06)",
+      "body": "",
+      "files": [
+        {
+          "path": "PROGRESS.md",
+          "added": 47,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 47
+    },
+    {
+      "hash": "2d3dd1f81be1461a2b8e78631f97752a1cec42b7",
+      "date": "2026-06-10",
+      "subject": "fix(security): sanitize error messages and add error recovery components",
+      "body": "Security hardening — addresses audit issues 17, error recovery:\n\nError Message Sanitization:\n- /api/signals/analyze: log full error server-side, return generic message to client\n- /api/orders: log full error server-side, return generic message to client\n- Prevents internal details (stack traces, provider errors) from leaking to users\n\nError Recovery — ChartErrorBoundary:\n- New component: src/components/ui/ChartErrorBoundary.tsx\n- Wraps chart components to prevent crashes from taking down dashboard\n- Shows graceful fallback with retry button\n- Logs errors for debugging without exposing to user\n\nError Recovery — Wallet Auto-Reconnect:\n- New hook: src/lib/hooks/useWalletAutoReconnect.ts\n- Detects wallet disconnections and attempts automatic reconnection\n- Configurable max attempts (default 3) and retry delay (default 2s)\n- Shows reconnection status without blocking UI\n- Manual retry function for user-initiated reconnection\n\nExisting Security (already implemented, confirmed working):\n- Zod validation on all API endpoints\n- Rate limiting on orders, signals, backtest endpoints\n- Idempotency keys for order placement\n- Wallet signature auth for trading endpoints\n- SSRF protection (provider URLs from allowlist only)\n- Standardized API response envelope (apiSuccess/apiError)",
+      "files": [
+        {
+          "path": "src/app/api/orders/route.ts",
+          "added": 7,
+          "deleted": 3
+        },
+        {
+          "path": "src/app/api/signals/analyze/route.ts",
+          "added": 7,
+          "deleted": 3
+        },
+        {
+          "path": "src/components/ui/ChartErrorBoundary.tsx",
+          "added": 66,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/hooks/useWalletAutoReconnect.ts",
+          "added": 130,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 216
+    },
+    {
+      "hash": "3b6d4c21b882f79feb894c2fb849c8e1ae6d0f0b",
+      "date": "2026-06-10",
+      "subject": "feat(ui): add real factor scores to Command Center confluence breakdown",
+      "body": "Transparency fix — judges can now see ACTUAL signal logic on main dashboard:\n\nCommand Center Confluence Breakdown (was: weight-only bars):\n- Now shows actual factor SCORES (0-100, 50=neutral)\n- Color-coded: green (65+), light green (55+), yellow (45+), orange (35+), red (<35)\n- Direction indicators: ● strong, ▲ bullish, ▼ bearish, — neutral\n- Weight percentage shown alongside score\n- Regime label in header (TRENDING UP, RANGING, etc)\n- Conflict detection warning when strong bullish AND strong bearish coexist\n- Legend: 'Score 0-100 per factor (50=neutral). Weight = factor influence.'\n\nBefore: bar = weight%, text = '30% +5' (confusing)\nAfter:  bar = factor score (e.g. 72), text = '72' + '30%' (clear)\n\nSignal Analysis Drawer (already added):\n- Full SignalConfluenceBreakdown component\n- Setup type + signal quality status\n- Trade thesis + invalidation conditions\n\nJudges will now see HOW signals are generated directly on the Command Center,\nnot just the final LONG/SHORT/HOLD output.",
+      "files": [
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 55,
+          "deleted": 17
+        }
+      ],
+      "changedLines": 72
+    },
+    {
+      "hash": "afb4f35a61f3a8c7e580620d7c4a9a6b7ec7cd94",
+      "date": "2026-06-10",
+      "subject": "refactor(dashboard): merge Signal Reliability into DecisionPanel bottom",
+      "body": "Layout fix — signal accuracy now visible within the main decision card:\n\nDecisionPanel structure (top to bottom):\n1. Decision header (LONG/SHORT/NO TRADE + confidence)\n2. Confluence Breakdown (TA factors with scores)\n3. Macro Context (SoSoValue dimensions)\n4. Signal Reliability (win rate, wins/losses, streaks) ← NEW at bottom\n\nSignalReliabilityInline:\n- Compact horizontal layout (not tall card)\n- Win rate ring + hit rate percentage\n- Resolved / Wins / Misses stats\n- Current streak (🔥 wins / ❄️ losses)\n- Same data as standalone card, smaller footprint\n\nDashboardEvidenceGrid:\n- Removed standalone SignalAccuracyCard (now inline)\n- 2 cards remaining: NewsSentimentPanel, MarketPressureCard\n- Cleaner 2-column layout",
+      "files": [
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 92,
+          "deleted": 2
+        }
+      ],
+      "changedLines": 94
+    },
+    {
+      "hash": "7ccfe088c92058fa86a1d00fd17bd1e010373b09",
+      "date": "2026-06-10",
+      "subject": "fix(layout): remove height constraint from DecisionPanel",
+      "body": "DecisionPanel height was constrained to h-[570px] which clipped the\nSoSoValue macro context and signal reliability sections.\n\nRemoved:\n- h-[570px] from Panel className\n- h-full from inner content div\n\nDecisionPanel now grows to fit all content:\n- Decision header\n- Confluence Breakdown (TA factors)\n- Macro Context (SoSoValue dimensions)\n- Signal Reliability (at bottom)\n\nAll sections now visible without scrolling.",
+      "files": [
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 2,
+          "deleted": 2
+        }
+      ],
+      "changedLines": 4
+    },
+    {
+      "hash": "b96ec8db9b14fecb463547544b7bc93c02189b35",
+      "date": "2026-06-12",
+      "subject": "fix(dashboard): audit signal truth and readability",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/dashboard/EvidenceFlow.tsx",
+          "added": 46,
+          "deleted": 15
+        },
+        {
+          "path": "src/components/dashboard/SignalFlowTransparencyDashboard.tsx",
+          "added": 45,
+          "deleted": 39
+        }
+      ],
+      "changedLines": 145
+    },
+    {
+      "hash": "bf3e2c5030f9739ae0c6a82643a6adb65531529d",
+      "date": "2026-06-12",
+      "subject": "fix(signals): align ai analyst with fused backend",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/api/signals/analyze/route.ts",
+          "added": 174,
+          "deleted": 62
+        },
+        {
+          "path": "src/lib/api/signals.ts",
+          "added": 4,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/dashboard/SignalProvider.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/hooks/useSignalGeneration.ts",
+          "added": 7,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/validation/api-schemas.ts",
+          "added": 1,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 251
+    },
+    {
+      "hash": "53a98703b1f0d46bfab56ad1667596ab288007c9",
+      "date": "2026-06-12",
+      "subject": "fix(chart): guard against null values causing ensureNotNull crash",
+      "body": "- Add chartRef.current check to klines data effect guard clause\n- Wrap createPriceLine calls with typeof + Number.isFinite + try-catch\n- Wrap setData calls with try-catch to prevent crash on invalid/disposed state\n- Wrap setMarkers with try-catch for disposed plugin safety",
+      "files": [
+        {
+          "path": ".gitignore",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/TradingChart.tsx",
+          "added": 46,
+          "deleted": 38
+        }
+      ],
+      "changedLines": 85
+    },
+    {
+      "hash": "7c7eb7b2bdc83fc7a1aa41037d66a9a5f0229ed8",
+      "date": "2026-06-12",
+      "subject": "fix(ai): Dora opinionated + no Hyperliquid exposure",
+      "body": "- Dora now leans LONG or SHORT based on signal data, never wishy-washy neutral\n- If engine says HOLD, Dora still forms a leaning with reasoning\n- Every response ends with NFA + DYOR (casual tone, fun variants)\n- Removed all Hyperliquid references from user-facing prompt\n- Perps/funding data attributed to SoDEX only\n- Only SoSoValue and SoDEX mentioned as data sources to users",
+      "files": [
+        {
+          "path": "src/components/WalletButton.tsx",
+          "added": 56,
+          "deleted": 9
+        },
+        {
+          "path": "src/lib/ai/signal-chat.ts",
+          "added": 15,
+          "deleted": 8
+        }
+      ],
+      "changedLines": 88
+    },
+    {
+      "hash": "ea1bbc8fd2d8671875bfbe646b948489316aaa6a",
+      "date": "2026-06-12",
+      "subject": "fix(wallet): disconnect timing + deposit/funding buttons",
+      "body": "- Clear wagmi localStorage BEFORE disconnectAsync (was after, causing stale state)\n- Revoke MetaMask permissions before disconnect for clean re-prompt\n- Dispatch wallet-disconnected event for UI coordination\n- WalletDropdown: add Deposit + Funding buttons below USDC balance\n- WalletDropdown: show 'No balance' state when USDC not found\n- WalletButton: Codex's wallet chooser dropdown (Browser Wallet vs WalletConnect)",
+      "files": [
+        {
+          "path": "src/components/layout/WalletDropdown.tsx",
+          "added": 31,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/hooks/useWallet.ts",
+          "added": 17,
+          "deleted": 12
+        }
+      ],
+      "changedLines": 60
+    },
+    {
+      "hash": "deae9da4c05eeca7e125e02a608dd31f77daeb3b",
+      "date": "2026-06-12",
+      "subject": "fix(wallet): proper disconnect via page reload, remove chooser hack",
+      "body": "- Disconnect now: revoke permissions → disconnectAsync → clear localStorage → reload\n- Page reload fully resets wagmi in-memory state (the real fix)\n- Removed wallet chooser dropdown — standard dApp flow just works\n- Simple connect button: calls connect() which picks best connector automatically\n- After disconnect + reload, MetaMask popup appears naturally on next connect",
+      "files": [
+        {
+          "path": "src/components/WalletButton.tsx",
+          "added": 7,
+          "deleted": 56
+        },
+        {
+          "path": "src/lib/hooks/useWallet.ts",
+          "added": 17,
+          "deleted": 16
+        }
+      ],
+      "changedLines": 96
+    },
+    {
+      "hash": "0ae3d131b4346a29675e318adcc2a17275659337",
+      "date": "2026-06-12",
+      "subject": "refactor: full codebase audit — fix critical bugs, eliminate all lint errors",
+      "body": "Critical fixes:\n- api-keys: useState-as-useEffect bug (fetchKeys only ran on mount, not on wallet connect)\n- api-keys: empty catch in handleRevoke now surfaces errors to user\n- api-keys: copyToClipboard now handles async errors\n- signal-history: replace 5x any types with RecordedSignal, add useMemo\n- useWalletAutoReconnect: fix circular dependency via ref-based pattern\n\nType safety (54 → 0 errors):\n- Replace all no-explicit-any violations across 15+ files\n- sosovalue.ts: Record<string, unknown> instead of any[]\n- strategy/config.ts: proper unknown type narrowing\n- OpenOrders: use typed SoDEXOrder fields directly\n- StrategySelectionModal: typed GenerationSession, unknown catch\n- TradingChart: LineData<Time>[] instead of any[]\n- SignalFlowCommandCenter: ConfluenceFactor type for callbacks\n- RecordedSignal: add strategy/reasoning/setup optional fields\n\nDead code removal:\n- order-flow-engine: remove unused buyVolume/sellVolume/buyCount/sellCount\n- policy-engine: remove unused DIMENSION_KEYS, clamp, configuredDimensionScore\n- thinking-framework: remove unused appliedPrinciples, before\n- score-engine: remove unused COVERAGE_GUARDRAIL, price\n- signal-builder: remove unused TRADING_TYPES import\n- analytics: remove unused last variable\n\nUX improvements:\n- screener: render error state from useScreener()\n- screener: single-pass top gainer/loser instead of double sort\n- welcome: cleanup setTimeout on unmount, extract magic number\n- signal-history: proper React keys (s.id), aria-pressed on filters\n- signal-history: title tooltip on truncated reasoning text\n\nLint: 132 → 60 problems (54→0 errors, 78→60 warnings)",
+      "files": [
+        {
+          "path": "src/app/(dashboard)/api-keys/page.tsx",
+          "added": 14,
+          "deleted": 7
+        },
+        {
+          "path": "src/app/(dashboard)/screener/page.tsx",
+          "added": 15,
+          "deleted": 3
+        },
+        {
+          "path": "src/app/(dashboard)/signal-history/page.tsx",
+          "added": 27,
+          "deleted": 15
+        },
+        {
+          "path": "src/app/welcome/page.tsx",
+          "added": 15,
+          "deleted": 6
+        },
+        {
+          "path": "src/components/AlertBell.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/BTCTreasuryDashboard.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/OpenOrders.tsx",
+          "added": 10,
+          "deleted": 11
+        },
+        {
+          "path": "src/components/StrategyConfig.tsx",
+          "added": 3,
+          "deleted": 3
+        },
+        {
+          "path": "src/components/StrategySelectionModal.tsx",
+          "added": 11,
+          "deleted": 10
+        },
+        {
+          "path": "src/components/TradingChart.tsx",
+          "added": 4,
+          "deleted": 3
+        },
+        {
+          "path": "src/components/ai/SignalChatPopup.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 5,
+          "deleted": 5
+        },
+        {
+          "path": "src/components/signals/SignalAnalysisDrawer.tsx",
+          "added": 4,
+          "deleted": 4
+        },
+        {
+          "path": "src/components/signals/SignalCard.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/hooks/useAlerts.ts",
+          "added": 3,
+          "deleted": 3
+        },
+        {
+          "path": "src/lib/hooks/useTradeExecution.ts",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/hooks/useWalletAutoReconnect.ts",
+          "added": 24,
+          "deleted": 27
+        },
+        {
+          "path": "src/lib/sosovalue.ts",
+          "added": 3,
+          "deleted": 3
+        },
+        {
+          "path": "src/lib/strategy/config.ts",
+          "added": 7,
+          "deleted": 4
+        },
+        {
+          "path": "src/lib/strategy/order-flow-engine.ts",
+          "added": 0,
+          "deleted": 9
+        },
+        {
+          "path": "src/lib/strategy/policy-engine.ts",
+          "added": 0,
+          "deleted": 22
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2/lesson-engine.ts",
+          "added": 0,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2/score-engine.ts",
+          "added": 0,
+          "deleted": 2
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2/signal-builder.ts",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/strategy/thinking-framework.ts",
+          "added": 1,
+          "deleted": 4
+        },
+        {
+          "path": "src/lib/types/signal.ts",
+          "added": 4,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/utils/analytics.ts",
+          "added": 0,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 306
+    },
+    {
+      "hash": "bd49f79edc5b3325685f7c6b732f19aa0c94e296",
+      "date": "2026-06-16",
+      "subject": "feat(dashboard): Phase 1 refactor — Bento grid layout, glassmorphism, SMC engine",
+      "body": "- New two-column Bento grid layout (Decision Score + Layer Breakdown top, Log Feed middle, Why This Signal bottom)\n- Glassmorphism card variant with backdrop-blur\n- SSE log feed endpoint (/api/signal-log) with terminal-style UI\n- Signal accuracy fix: check direction instead of full TP target\n- Daily recap for signal reliability\n- Market cache with stale-while-revalidate pattern\n- SMC engine: Order Blocks, FVG, BOS, Sniper Entry integration\n- Ticker tape animation duration fix (proportional to content)",
+      "files": [
+        {
+          "path": "promp_refactor_dashboard.md",
+          "added": 254,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/(dashboard)/dashboard/page.tsx",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "src/app/api/market/[type]/route.ts",
+          "added": 34,
+          "deleted": 4
+        },
+        {
+          "path": "src/app/api/signal-log/route.ts",
+          "added": 135,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/globals.css",
+          "added": 9,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/MarketTickerTape.tsx",
+          "added": 7,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/dashboard/DashboardGridLayout.tsx",
+          "added": 61,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/dashboard/DecisionScoreHero.tsx",
+          "added": 105,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/dashboard/ExecutionReadinessCard.tsx",
+          "added": 145,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/dashboard/LayerBreakdown.tsx",
+          "added": 165,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/dashboard/MarketBreadthCard.tsx",
+          "added": 133,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/dashboard/MarketPressureCard.tsx",
+          "added": 231,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/dashboard/SignalLogFeed.tsx",
+          "added": 139,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/dashboard/SignalReliabilityCard.tsx",
+          "added": 164,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/dashboard/WhyThisSignal.tsx",
+          "added": 188,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/ui/Card.tsx",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/api/datasources.ts",
+          "added": 13,
+          "deleted": 4
+        },
+        {
+          "path": "src/lib/api/server-cache.ts",
+          "added": 47,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/dashboard/SignalProvider.tsx",
+          "added": 4,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/dashboard/types.ts",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/hooks/useSignalHistory.ts",
+          "added": 88,
+          "deleted": 10
+        },
+        {
+          "path": "src/lib/hooks/useSignalLog.ts",
+          "added": 121,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/sodex.ts",
+          "added": 15,
+          "deleted": 11
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2/signal-builder.ts",
+          "added": 22,
+          "deleted": 0
+        },
+        {
+          "path": "src/lib/strategy/signal-engine-v2/types.ts",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/strategy/smc-engine.ts",
+          "added": 440,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 2559
+    },
+    {
+      "hash": "fdd429dffcd8dd0417160a3815413781d88ae808",
+      "date": "2026-06-16",
+      "subject": "fix(signal-log): connect SSE to real SoDEX market data",
+      "body": "- Fetch live tickers from SoDEX API on connect\n- Show top 5 pairs with real prices\n- Calculate real market breadth\n- Live BTC price updates every 5s\n- Proper cleanup on disconnect",
+      "files": [
+        {
+          "path": "src/app/api/signal-log/route.ts",
+          "added": 118,
+          "deleted": 85
+        }
+      ],
+      "changedLines": 203
+    },
+    {
+      "hash": "665aaf29571bb2a8388d1be11d1968c12ec37f25",
+      "date": "2026-06-16",
+      "subject": "fix(signal-log): remove simulated signal data, show only real market data",
+      "body": "- SSE only shows real SoDEX ticker data\n- Remove fake signal analysis (factors, trade setup, etc.)\n- Show real market breadth, top movers, BTC price\n- Signal decisions come from actual engine only",
+      "files": [
+        {
+          "path": "src/app/api/signal-log/route.ts",
+          "added": 64,
+          "deleted": 70
+        }
+      ],
+      "changedLines": 134
+    },
+    {
+      "hash": "bc53ac1198f449b1325e089ea688364b7c15f40a",
+      "date": "2026-06-16",
+      "subject": "fix(signal-log): parse quoteVolume as number, handle NaN in formatVolume",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/api/signal-log/route.ts",
+          "added": 9,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 10
+    },
+    {
+      "hash": "ae74983dbcdb3a29a7a4ff65ee146cea7f89691d",
+      "date": "2026-06-16",
+      "subject": "fix(dashboard): prevent horizontal scroll with overflow-x-hidden",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/dashboard/DashboardGridLayout.tsx",
+          "added": 1,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 2
+    },
+    {
+      "hash": "7615dd5952bd29c3694cc39cc4163bffbe3837ce",
+      "date": "2026-06-16",
+      "subject": "fix(signal-log): show real market data + signal analysis alternately",
+      "body": "- SSE polls market data every 5s (BTC price, volume, breadth)\n- SSE polls signals API every 15s (top signal, factors, entry/TP/SL, thesis)\n- Both streams interleaved in one terminal log\n- Removed signal-log-bus (Edge Runtime can't share state with Node.js)",
+      "files": [
+        {
+          "path": "src/app/api/signal-log/route.ts",
+          "added": 130,
+          "deleted": 29
+        },
+        {
+          "path": "src/app/api/signals/route.ts",
+          "added": 0,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 160
+    },
+    {
+      "hash": "877fb85dfdd82bd6f56f77631490e9e72aa28010",
+      "date": "2026-06-16",
+      "subject": "fix(signals): remove leftover logData calls from signal engine",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/api/signals/route.ts",
+          "added": 0,
+          "deleted": 7
+        }
+      ],
+      "changedLines": 7
+    },
+    {
+      "hash": "c27e228c42fb7f50a0317a3c96a74f96ece0e639",
+      "date": "2026-06-16",
+      "subject": "fix(flow-background): clamp satellite positions within viewport bounds",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/layout/FlowBackground.tsx",
+          "added": 7,
+          "deleted": 4
+        }
+      ],
+      "changedLines": 11
+    },
+    {
+      "hash": "751366f722f32ca6d4f4e2b5db0e668a9be9ae84",
+      "date": "2026-06-18",
+      "subject": "fix(layout): eliminate horizontal scrolling across all pages",
+      "body": "- Add overflow-x: hidden to html/body in globals.css as global safety net\n- Add overflow-x-hidden to main element in AppShell (both fullscreen and normal)\n- Add min-w-0 to all overflow-x-auto containers for proper flex containment\n- Affects: PipelineFlow, PortfolioPage, TradeHistory, PerformancePage,\n  CorrelationMatrix, OpenOrders, DocsPage, signal-history page",
+      "files": [
+        {
+          "path": "src/app/(dashboard)/signal-history/page.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/app/globals.css",
+          "added": 5,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/CorrelationMatrix.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/DocsPage.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/OpenOrders.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/PerformancePage.tsx",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "src/components/PortfolioPage.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/TradeHistory.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/dashboard/command-center/SignalFlowCommandCenter.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/layout/AppShell.tsx",
+          "added": 2,
+          "deleted": 2
+        }
+      ],
+      "changedLines": 27
+    },
+    {
+      "hash": "17772b42eca37c3c78bb3867e3746c67d54503f0",
+      "date": "2026-07-01",
+      "subject": "fix(dashboard): surface generate signal progress",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/api/signals/analyze/route.ts",
+          "added": 18,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/dashboard/DecisionScoreHero.tsx",
+          "added": 1,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 20
+    },
+    {
+      "hash": "fc58dd8baa6bd3dedfc941df271f9ba096bfc0a6",
+      "date": "2026-07-01",
+      "subject": "ui: neumorphism on layer breakdown dropdown, fix footer buildathon wave",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/dashboard/LayerBreakdown.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/layout/AppShell.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/layout/Sidebar.tsx",
+          "added": 12,
+          "deleted": 44
+        }
+      ],
+      "changedLines": 60
+    },
+    {
+      "hash": "c84918de24e51b30895a636eb9a9e8c89c576e26",
+      "date": "2026-07-17",
+      "subject": "perf: cache + throttle SoDEX calls, SWR revalidation, cache warm-up; add in-app product tour",
+      "body": "- sodex.ts: in-process 10s cache + 6-concurrent limiter to stop 55-call burst per /api/signals (was 20s+ first load)\n- api/signals: stale-while-revalidate (return cached, regenerate in background) + warm-up cache on boot\n- ProductTour: first-visit spotlight walkthrough for Dashboard + Signals (2-menu design)\n- data-tour hooks on DecisionScoreHero/LayerBreakdown/SignalLogFeed/Sidebar; Card supports rest props",
+      "files": [
+        {
+          "path": "src/app/(dashboard)/layout.tsx",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "src/app/api/signals/route.ts",
+          "added": 38,
+          "deleted": 7
+        },
+        {
+          "path": "src/components/dashboard/DecisionScoreHero.tsx",
+          "added": 31,
+          "deleted": 44
+        },
+        {
+          "path": "src/components/dashboard/LayerBreakdown.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/dashboard/SignalLogFeed.tsx",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/layout/ProductTour.tsx",
+          "added": 256,
+          "deleted": 0
+        },
+        {
+          "path": "src/components/layout/Sidebar.tsx",
+          "added": 4,
+          "deleted": 3
+        },
+        {
+          "path": "src/components/ui/Card.tsx",
+          "added": 4,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/sodex.ts",
+          "added": 53,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 448
+    },
+    {
+      "hash": "d2fc4b400333dee4283b3e32c5d46a3868b4e4bb",
+      "date": "2026-07-22",
+      "subject": "fix(ui): add cursor-pointer on MobileBottomNav tabs and Card onClick; hover on mobile nav tabs",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/layout/MobileBottomNav.tsx",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "src/components/ui/Card.tsx",
+          "added": 1,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 6
+    },
+    {
+      "hash": "8da5eebfcd48d1a4c0f302bfed525204acaeba7f",
+      "date": "2026-07-22",
+      "subject": "perf(api): parallelize coin data fetching in performance route",
+      "body": "- Run getCurrencies/getTickers concurrently via Promise.all\n- Fetch BTC/ETH/SOL klines+snapshot in parallel instead of sequentially\n- Replace O(n) sodexTickers.find() with O(1) Map lookup\n- Add product tour trigger button in SignalChatPopup\n- Polish signal-history grid layout and SignalChatPopup tooltip",
+      "files": [
+        {
+          "path": "src/app/(dashboard)/signal-history/page.tsx",
+          "added": 5,
+          "deleted": 1
+        },
+        {
+          "path": "src/app/api/performance/route.ts",
+          "added": 41,
+          "deleted": 35
+        },
+        {
+          "path": "src/components/SignalHistoryPage.tsx",
+          "added": 16,
+          "deleted": 16
+        },
+        {
+          "path": "src/components/ai/SignalChatPopup.tsx",
+          "added": 87,
+          "deleted": 32
+        },
+        {
+          "path": "src/components/layout/ProductTour.tsx",
+          "added": 11,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 244
+    },
+    {
+      "hash": "a39708fe33eec617501e130898509dc9180ee776",
+      "date": "2026-07-22",
+      "subject": "perf(api): parallelize performance fetching and limit SoSoValue concurrent calls",
+      "body": "",
+      "files": [
+        {
+          "path": "src/lib/api-v1/data-fetcher.ts",
+          "added": 13,
+          "deleted": 14
+        },
+        {
+          "path": "src/lib/sosovalue.ts",
+          "added": 60,
+          "deleted": 31
+        }
+      ],
+      "changedLines": 118
+    },
+    {
+      "hash": "de9ec66cd9e0abfee9ff3fb92ab62c3a80763031",
+      "date": "2026-07-22",
+      "subject": "perf(bundle): load TradingChart dynamically and deduplicate Zod validation schemas",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/SignalsPage.tsx",
+          "added": 2,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/TradingPageContent.tsx",
+          "added": 2,
+          "deleted": 1
+        },
+        {
+          "path": "src/lib/api-v1/zod-schemas.ts",
+          "added": 10,
+          "deleted": 13
+        }
+      ],
+      "changedLines": 29
+    },
+    {
+      "hash": "b752783e4ff9d92730700674415664b82ca4227b",
+      "date": "2026-07-22",
+      "subject": "fix(ui): remove duplicate TopSignalHighlight on signals page, move summary cards to top",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/SignalsPage.tsx",
+          "added": 3,
+          "deleted": 3
+        }
+      ],
+      "changedLines": 6
+    },
+    {
+      "hash": "f2b8dcc805c81b4144d8b881940197439da58ad7",
+      "date": "2026-07-22",
+      "subject": "feat(api): persistent file cache + static currency IDs for performance & signals routes",
+      "body": "- Replace in-memory cache with file-based cache (survives serverless cold starts)\n- Hardcode SoSoValue currency IDs for BTC/ETH/SOL to skip /currencies HTTP call\n- Add stale-while-revalidate pattern for instant response + background refresh\n- Remove getCurrencies() dependency from both performance and signals routes\n- fix(ui): apply neumorphism Card styling to PerformancePage hero section",
+      "files": [
+        {
+          "path": "src/app/api/performance/route.ts",
+          "added": 65,
+          "deleted": 51
+        },
+        {
+          "path": "src/app/api/signals/route.ts",
+          "added": 28,
+          "deleted": 13
+        },
+        {
+          "path": "src/components/PerformancePage.tsx",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "src/lib/api/file-cache.ts",
+          "added": 34,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 195
+    },
+    {
+      "hash": "0374b11d2790b7ad3b642e65cf58b2e281094ae6",
+      "date": "2026-07-22",
+      "subject": "fix(performance): connect PerformancePage to useDashboard global context by default",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/PerformancePage.tsx",
+          "added": 16,
+          "deleted": 14
+        }
+      ],
+      "changedLines": 30
+    },
+    {
+      "hash": "a17d986d35cc2815f787dcd12dd9e79fdc1a871e",
+      "date": "2026-07-22",
+      "subject": "fix(tour): wrap conditional tour targets in stable wrapper divs to prevent spotlight collapse",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/SettingsPage.tsx",
+          "added": 3,
+          "deleted": 1
+        },
+        {
+          "path": "src/components/SignalsPage.tsx",
+          "added": 27,
+          "deleted": 19
+        }
+      ],
+      "changedLines": 50
+    },
+    {
+      "hash": "f6bbbd8cb6e81d206f67d06ceffcd59fb998c64a",
+      "date": "2026-08-23",
+      "subject": "fix loading too long to access dsahboard for first time",
+      "body": "",
+      "files": [
+        {
+          "path": "src/lib/api/file-cache.ts",
+          "added": 13,
+          "deleted": 2
+        }
+      ],
+      "changedLines": 15
+    },
+    {
+      "hash": "2c7416e168b7e75fea762facfd8ea31455fbdbeb",
+      "date": "2026-08-23",
+      "subject": "perf(signals): fix ENAMETOOLONG file cache error & fully parallelize cold start data fetches",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/api/signals/route.ts",
+          "added": 145,
+          "deleted": 107
+        }
+      ],
+      "changedLines": 252
+    },
+    {
+      "hash": "c43e6b0da174604a39e7e89019d6cc6e44a207ab",
+      "date": "2026-08-23",
+      "subject": "perf(sosovalue): add smart TTL caching & stale fallback to preserve monthly API quota",
+      "body": "",
+      "files": [
+        {
+          "path": "src/lib/sosovalue.ts",
+          "added": 41,
+          "deleted": 5
+        }
+      ],
+      "changedLines": 46
+    },
+    {
+      "hash": "cc59b8702fa80b2b03e1bc8e17759233dd745a61",
+      "date": "2026-08-23",
+      "subject": "perf(dashboard): add browser localStorage SWR cache to render dashboard instantly (<100ms)",
+      "body": "",
+      "files": [
+        {
+          "path": "src/lib/hooks/useSignals.ts",
+          "added": 33,
+          "deleted": 4
+        }
+      ],
+      "changedLines": 37
+    },
+    {
+      "hash": "71c2a5d755de0943d0b746ef903394ccdf0f0bd6",
+      "date": "2026-08-23",
+      "subject": "perf(gauge): smooth slow pendulum needle animation & add SWR cache for performance page",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/ui/SpeedometerGauge.tsx",
+          "added": 6,
+          "deleted": 4
+        },
+        {
+          "path": "src/lib/hooks/usePerformance.ts",
+          "added": 32,
+          "deleted": 2
+        }
+      ],
+      "changedLines": 44
+    },
+    {
+      "hash": "323b47598a44e3ab94b0735c2b0e30e7a99631a5",
+      "date": "2026-08-23",
+      "subject": "perf(signals): prune duplicate market tasks & tighten timeouts for sub-2.5s signal generation",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/api/signals/route.ts",
+          "added": 33,
+          "deleted": 31
+        }
+      ],
+      "changedLines": 64
+    },
+    {
+      "hash": "001167e5af31a66c6694a394d2da08d17fd95139",
+      "date": "2026-08-23",
+      "subject": "fix(dashboard): resolve pair matching bug & replace slow manual generate button with live auto-engine status",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/dashboard/DashboardGridLayout.tsx",
+          "added": 7,
+          "deleted": 3
+        },
+        {
+          "path": "src/components/dashboard/DecisionScoreHero.tsx",
+          "added": 7,
+          "deleted": 16
+        }
+      ],
+      "changedLines": 33
+    },
+    {
+      "hash": "a657fbc36134b342c6c07049b710ff8f6e348b7a",
+      "date": "2026-08-23",
+      "subject": "fix(providers): memoize provider state objects to prevent re-render thrashing and bind signals instantly",
+      "body": "",
+      "files": [
+        {
+          "path": "src/lib/dashboard/MarketProvider.tsx",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "src/lib/dashboard/SignalProvider.tsx",
+          "added": 37,
+          "deleted": 2
+        }
+      ],
+      "changedLines": 43
+    },
+    {
+      "hash": "7bb689fd147b6442be0ceb336584fbfc7638d58f",
+      "date": "2026-08-23",
+      "subject": "fix(signals): map dimensions & scores dynamically for all pairs to prevent WAITING state",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/api/signals/route.ts",
+          "added": 21,
+          "deleted": 27
+        }
+      ],
+      "changedLines": 48
+    },
+    {
+      "hash": "ff7ba8e6ce8d2ef60da2cc11b00c70d87576122e",
+      "date": "2026-08-23",
+      "subject": "fix(signals): fix TypeScript type for cappedMap in signals route & add smooth log animation",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/api/signals/route.ts",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "src/app/globals.css",
+          "added": 41,
+          "deleted": 0
+        }
+      ],
+      "changedLines": 43
+    },
+    {
+      "hash": "9ed935eca425267e996b5e0284a63b65caa389df",
+      "date": "2026-08-23",
+      "subject": "fix(signals): sync signal log feed with live decision hero & refine pair matching",
+      "body": "",
+      "files": [
+        {
+          "path": "src/app/api/signal-log/route.ts",
+          "added": 3,
+          "deleted": 15
+        },
+        {
+          "path": "src/components/dashboard/DashboardGridLayout.tsx",
+          "added": 30,
+          "deleted": 17
+        }
+      ],
+      "changedLines": 65
+    },
+    {
+      "hash": "23084bc63c51997403bd2334641f59a47f62bbb1",
+      "date": "2026-08-23",
+      "subject": "fix(ui): fix expanded layer breakdown card overlap & resolve feDropShadow React console warnings",
+      "body": "",
+      "files": [
+        {
+          "path": "src/components/dashboard/LayerBreakdown.tsx",
+          "added": 8,
+          "deleted": 8
+        },
+        {
+          "path": "src/components/ui/SpeedometerGauge.tsx",
+          "added": 1,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 18
+    },
+    {
+      "hash": "6eebb75f04912e9c240448a87fee8d725fa2c96b",
+      "date": "2026-08-23",
+      "subject": "fix(signals): ensure displaySignal and dimensions fallback immediately to matched pair to fix WAITING state",
+      "body": "",
+      "files": [
+        {
+          "path": "src/lib/api-v1/data-fetcher.ts",
+          "added": 21,
+          "deleted": 10
+        },
+        {
+          "path": "src/lib/dashboard/SignalProvider.tsx",
+          "added": 15,
+          "deleted": 6
+        }
+      ],
+      "changedLines": 52
+    },
+    {
+      "hash": "90dc94ee68443e88fadabd1a653afbcdd1af4a26",
+      "date": "2026-10-25",
+      "subject": "fix(signals): ganti any eksplisit jadi unknown agar lint lolos",
+      "body": "ESLint no-explicit-any error di route /api/signals bikin gate lint gagal.\nTipe cache tetap unknown (data JSON), tanpa mengubah perilaku.",
+      "files": [
+        {
+          "path": "src/app/api/signals/route.ts",
+          "added": 1,
+          "deleted": 1
+        }
+      ],
+      "changedLines": 2
+    }
+  ]
+}
