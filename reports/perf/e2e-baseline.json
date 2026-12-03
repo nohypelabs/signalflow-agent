@@ -1,0 +1,127 @@
+{
+  "generatedAt": "2026-12-03T11:02:43.040Z",
+  "node": "v26.13.1",
+  "note": "External upstreams are mocked in-process via preload; no real network. Cold = fresh server process + unique strategy cache key + cleared file cache. Warm = same URL immediately after (result cache).",
+  "scenarios": [
+    {
+      "label": "offline (0 ms upstream)",
+      "mockLatencyMs": 0,
+      "serverStartupMs": [
+        678,
+        590,
+        679
+      ],
+      "cold": {
+        "runs": [
+          43.86,
+          46.59,
+          53.51
+        ],
+        "median": 46.59,
+        "p95": 53.51,
+        "upstreamRequests": [
+          2,
+          2,
+          2
+        ],
+        "signalCounts": [
+          10,
+          10,
+          10
+        ],
+        "statuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      "warm": {
+        "count": 45,
+        "median": 4.8,
+        "p95": 6.14,
+        "min": 2.99
+      },
+      "speedupColdToWarm": 9.7
+    },
+    {
+      "label": "simulated 100 ms upstream",
+      "mockLatencyMs": 100,
+      "serverStartupMs": [
+        601,
+        628,
+        559
+      ],
+      "cold": {
+        "runs": [
+          1145.86,
+          1208.53,
+          1224.92
+        ],
+        "median": 1208.53,
+        "p95": 1224.92,
+        "upstreamRequests": [
+          73,
+          73,
+          73
+        ],
+        "signalCounts": [
+          10,
+          10,
+          10
+        ],
+        "statuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      "warm": {
+        "count": 30,
+        "median": 4.42,
+        "p95": 9.18,
+        "min": 3.48
+      },
+      "speedupColdToWarm": 273.4
+    },
+    {
+      "label": "simulated 250 ms upstream",
+      "mockLatencyMs": 250,
+      "serverStartupMs": [
+        695,
+        685,
+        569
+      ],
+      "cold": {
+        "runs": [
+          3001.65,
+          3136.08,
+          3153.84
+        ],
+        "median": 3136.08,
+        "p95": 3153.84,
+        "upstreamRequests": [
+          98,
+          80,
+          98
+        ],
+        "signalCounts": [
+          10,
+          6,
+          10
+        ],
+        "statuses": [
+          200,
+          200,
+          200
+        ]
+      },
+      "warm": {
+        "count": 30,
+        "median": 4.52,
+        "p95": 7.22,
+        "min": 3.01
+      },
+      "speedupColdToWarm": 693.8
+    }
+  ]
+}

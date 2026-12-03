@@ -1,0 +1,1142 @@
+{
+  "generatedAt": "2026-12-03T11:13:04.787Z",
+  "tool": "scripts/deadcode-verify.mjs",
+  "inventoryGeneratedAt": "2026-12-03T11:11:27.281Z",
+  "batchSize": 15,
+  "counts": {
+    "dead_candidates": 76,
+    "passed": 76,
+    "held": 0,
+    "passed_lines": 10790,
+    "held_lines": 0,
+    "batches": 6
+  },
+  "held": [],
+  "testOnlyReachable": [
+    {
+      "path": "src/lib/api/dashboard-metrics.ts",
+      "lines": 298,
+      "reason": "imported only by tests/benchmarks — held while tests exist"
+    }
+  ],
+  "batches": [
+    {
+      "batch": 1,
+      "count": 15,
+      "lines": 3799,
+      "files": [
+        "src/components/OrderForm.tsx",
+        "src/components/FuturesFundingPanel.tsx",
+        "src/lib/strategy/accuracy-tracker.ts",
+        "src/components/PaperTradingStats.tsx",
+        "src/components/JournalPage.tsx",
+        "src/components/TraderTypeModal.tsx",
+        "src/components/dashboard/MarketPressureCard.tsx",
+        "src/components/OrderbookDepth.tsx",
+        "src/components/SignalHistoryPanel.tsx",
+        "src/components/TypeSwitcher.tsx",
+        "src/components/MacroCalendar.tsx",
+        "src/components/ETFFlowChart.tsx",
+        "src/components/MacroSurprise.tsx",
+        "src/components/PriceHeatmap.tsx",
+        "src/components/ui/motion.tsx"
+      ]
+    },
+    {
+      "batch": 2,
+      "count": 15,
+      "lines": 2499,
+      "files": [
+        "src/components/JournalEditor.tsx",
+        "src/components/JournalEntryCard.tsx",
+        "src/components/RecentTrades.tsx",
+        "src/components/CompanyProfileCard.tsx",
+        "src/components/OrderBookAggregation.tsx",
+        "src/components/dashboard/CurrentDecisionPanel.tsx",
+        "src/components/SignalList.tsx",
+        "src/components/dashboard/SignalReliabilityCard.tsx",
+        "src/lib/hooks/useJournal.ts",
+        "src/components/dashboard/ExecutionReadinessCard.tsx",
+        "src/components/dashboard/SignalFlowRail.tsx",
+        "src/components/ScreenerTable.tsx",
+        "src/components/OpenOrders.tsx",
+        "src/components/dashboard/MarketBreadthCard.tsx",
+        "src/lib/hooks/useWallet.ts"
+      ]
+    },
+    {
+      "batch": 3,
+      "count": 15,
+      "lines": 1571,
+      "files": [
+        "src/lib/hooks/useWalletAutoReconnect.ts",
+        "src/components/CorrelationMatrix.tsx",
+        "src/components/StrategySwitcher.tsx",
+        "src/components/ui/Polish.tsx",
+        "src/components/AnalyticsDashboard.tsx",
+        "src/lib/hooks/useDashboardMetrics.ts",
+        "src/components/signals/LiveOrderbookRow.tsx",
+        "src/components/PaperCapitalSetup.tsx",
+        "src/components/dashboard/SignalThesisLayer.tsx",
+        "src/components/dashboard/EvidenceFlow.tsx",
+        "src/components/ui/ErrorBoundary.tsx",
+        "src/components/dashboard/SignalStream.tsx",
+        "src/components/RecentTradesList.tsx",
+        "src/lib/eip712.ts",
+        "src/lib/hooks/useScreener.ts"
+      ]
+    },
+    {
+      "batch": 4,
+      "count": 15,
+      "lines": 1931,
+      "files": [
+        "src/components/AISignalGenerator.tsx",
+        "src/components/EquityCurve.tsx",
+        "src/components/AIReasoning.tsx",
+        "src/components/RiskMetrics.tsx",
+        "src/components/DrawdownChart.tsx",
+        "src/lib/hooks/useLiveOrderbook.ts",
+        "src/components/PerpsPositions.tsx",
+        "src/components/ui/ChartErrorBoundary.tsx",
+        "src/lib/hooks/useAISignal.ts",
+        "src/components/TradeProfileBar.tsx",
+        "src/components/layout/MobileBottomNav.tsx",
+        "src/components/layout/FavoriteTickerBar.tsx",
+        "src/lib/hooks/useRecentTrades.ts",
+        "src/components/MarketOverviewPage.tsx",
+        "src/lib/hooks/useCorrelation.ts"
+      ]
+    },
+    {
+      "batch": 5,
+      "count": 15,
+      "lines": 975,
+      "files": [
+        "src/lib/utils/analytics.ts",
+        "src/lib/hooks/useFavoriteTickers.ts",
+        "src/components/ui/ConfidenceGauge.tsx",
+        "src/lib/hooks/useSodexPerpsPositions.ts",
+        "src/components/HighLowRange.tsx",
+        "src/components/layout/WelcomeMotionBackground.tsx",
+        "src/lib/hooks/useMarketaux.ts",
+        "src/lib/utils/risk.ts",
+        "src/components/shared/SectionCard.tsx",
+        "src/components/SpreadIndicator.tsx",
+        "src/components/layout/DashboardIntroGate.tsx",
+        "src/lib/types/journal.ts",
+        "src/lib/utils/format.ts",
+        "src/lib/hooks/useETFFlow.ts",
+        "src/lib/api/correlation.ts"
+      ]
+    },
+    {
+      "batch": 6,
+      "count": 1,
+      "lines": 15,
+      "files": [
+        "src/lib/api/recent-trades.ts"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "path": "src/components/AIReasoning.tsx",
+      "lines": 245,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "5819b9aa59cbcd5613175ae584969635e062aaa53e01e41777179f49e7051369",
+      "importHits": [
+        {
+          "file": "src/components/dashboard/SignalThesisLayer.tsx",
+          "line": 5,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/AISignalGenerator.tsx",
+      "lines": 371,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "f30496367445670c516c832b8678cefcf8a53343d4533ada40448b68c488fa8b",
+      "importHits": [
+        {
+          "file": "src/components/dashboard/SignalThesisLayer.tsx",
+          "line": 4,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/AnalyticsDashboard.tsx",
+      "lines": 116,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "73e1f52767fc15bb1ccbc0a4ad597b3bf802bda8b9db41581bea4e0721a6141e",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/CompanyProfileCard.tsx",
+      "lines": 172,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "06323c02849a0f2550ca18807e9001b51b3b5862fda2ac214affc57e3eccc2f5",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/CorrelationMatrix.tsx",
+      "lines": 126,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "6f2a8cbfaf5c5983aadce1d36a570df5b561836d84cb19010192b775cf9ce023",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/DrawdownChart.tsx",
+      "lines": 205,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "43fa291b4ee59886b25d754694e57aa8086950d43fee80d9d10a9a0877066e65",
+      "importHits": [
+        {
+          "file": "src/components/AnalyticsDashboard.tsx",
+          "line": 12,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/ETFFlowChart.tsx",
+      "lines": 203,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "ca23fb4d38522cbb60a0cb3f50ee81b42901864ab54520d5f7307297693ab09d",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/EquityCurve.tsx",
+      "lines": 272,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "2ff27af59960e2482e0f71c8ec56364d90a434c77fee13bfe4b7ff8478424777",
+      "importHits": [
+        {
+          "file": "src/components/AnalyticsDashboard.tsx",
+          "line": 11,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/FuturesFundingPanel.tsx",
+      "lines": 432,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "147041adfff8b09cc5e004e5ba3543c9f8fd6c985edb0945f69c366e0e381f01",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/HighLowRange.tsx",
+      "lines": 40,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "6cfea6caa89a54e7ffa68072432a9c5ef48cdd1aedc555892baa44a1569801e9",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/JournalEditor.tsx",
+      "lines": 267,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "de5d410b873683f7ab66c49a9c2cefe26c4f52171f4f345e4212d59b4f76c818",
+      "importHits": [
+        {
+          "file": "src/components/JournalPage.tsx",
+          "line": 6,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/JournalEntryCard.tsx",
+      "lines": 234,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "27d0df04fe6fbdd2e4c2982c411712ed58dfc29972bdc977245135c7f01c106c",
+      "importHits": [
+        {
+          "file": "src/components/JournalPage.tsx",
+          "line": 7,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/JournalPage.tsx",
+      "lines": 244,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "b6c84986924c34486fd1555d75c4f862f8fe305e8a282c81623d47ab265fc3dc",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/MacroCalendar.tsx",
+      "lines": 204,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "d99e3d85caa798d830fba3b4e3b1368f95698e89621de688ce3c6f21a10143d8",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/MacroSurprise.tsx",
+      "lines": 195,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "151507a5b83f0502fe2def77b6024183e1feeb184363f6de344d270b128a7729",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/MarketOverviewPage.tsx",
+      "lines": 44,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "113f269f53924c67964f7381be5ab1951790de496d78f1706567a925c92e2d8f",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/OpenOrders.tsx",
+      "lines": 135,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "b3634db685442c68283ec7d5631b0f8ad65b72fa4dd5cbdae9c4ceb3143c54aa",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/OrderBookAggregation.tsx",
+      "lines": 171,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "d23238020b9caa598014dc31796e8dbf1ca963ee4bb26d55e00090141e75a604",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/OrderForm.tsx",
+      "lines": 473,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "172d0e6e0829b0b5f3b26ad6ac2691890e1e6618102e0ff8de47e0f7d9729b63",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/OrderbookDepth.tsx",
+      "lines": 222,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "952f0a3b022a914a11cf8dc0fdb3e6e12dfdf8e5dca6febcd57d586417c6a121",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/PaperCapitalSetup.tsx",
+      "lines": 107,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "58ba5af1a826b1ce7699c34349119ae018f4f25c2f8ecc9e4c2c22f772ed2445",
+      "importHits": [
+        {
+          "file": "src/components/PaperTradingStats.tsx",
+          "line": 7,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/PaperTradingStats.tsx",
+      "lines": 287,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "84fe02f730d5669b0bc89a807fc207e09ca0d014482741c55ef846c578adefc9",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/PerpsPositions.tsx",
+      "lines": 67,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "704fdf52c58e6cd46bea14ed7148fff33433f9fdf1e22edd62aeb5d8cceaaa17",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/PriceHeatmap.tsx",
+      "lines": 183,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "cf745325bfd999b22818eeb4e1298e9ae85f2fa5a881034a8fe63c64cea05ad8",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/RecentTrades.tsx",
+      "lines": 178,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "d12938b1f7961d2856c3c3b1a82946478c920c80b3f228066a743b0d5a4be0a0",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/RecentTradesList.tsx",
+      "lines": 85,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "67765129be10088a13204b82016a56ca8266b2f16f13d6828abf7b8503b8436a",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/RiskMetrics.tsx",
+      "lines": 237,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "b9a489db0559895c927938fa7fcf19a0560f6441c013023aa37ee4392c2ca7f3",
+      "importHits": [
+        {
+          "file": "src/components/AnalyticsDashboard.tsx",
+          "line": 13,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/ScreenerTable.tsx",
+      "lines": 136,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "881e26e4aa3a359b5bf03a3b19eed323070fcb97f0354bcb75f87fe7a1515144",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/SignalHistoryPanel.tsx",
+      "lines": 205,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "e6ffbd4f18e5b8cb48364a3b486d28e7eaaa8f3f6ef53bd77cf17bfe4053029b",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/SignalList.tsx",
+      "lines": 167,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "616e10a200397f870182c5ee435e0bdcbee89e9d15c1307ab1ec5f0f6e6edc1a",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/SpreadIndicator.tsx",
+      "lines": 35,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "a3bc8244910c57415480153770b8c3c7cdc8fbb6971fceeaf08a71938c14b7e8",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/StrategySwitcher.tsx",
+      "lines": 124,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "bfb695baa8602729701eec9efb14dda9635cd7ef1a80a2364c483be85c70642b",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/TradeProfileBar.tsx",
+      "lines": 53,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "05c3a65c82d4ff5deb5e4cbfaaa1cf5d7d60843f5b333fd8062ea6e1a41971de",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/TraderTypeModal.tsx",
+      "lines": 238,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "978771a03cb7e1878ba02ca74a9336637d0e7ae88ecc65df1cf14af8847d49f7",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/TypeSwitcher.tsx",
+      "lines": 205,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "fc861b1f90723b9c91c9269b0b782dbe58c216ebae864f62d8bcf936796a0a7c",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/dashboard/CurrentDecisionPanel.tsx",
+      "lines": 170,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "8f930caebeadb21045234e5dd83ad4a8f5d723a55df1c89a0fee5a21e3cc9350",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/dashboard/EvidenceFlow.tsx",
+      "lines": 100,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "2e7e356bc220716f256525f7602c7aa608962283d651cbb6f1a5f80eb779b529",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/dashboard/ExecutionReadinessCard.tsx",
+      "lines": 145,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "df199c8445c0349fcffbf542226d3ca83144f59e556706ed748007f86eeff056",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/dashboard/MarketBreadthCard.tsx",
+      "lines": 133,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "46dd10037af26ab233d2d4c43f4d9aba3b81a8690926aa3f14f5f3508cbccec8",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/dashboard/MarketPressureCard.tsx",
+      "lines": 231,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "2384ee06b0b952d13a01f4caa072510857499a0ff08281b9751fb42ef6761c14",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/dashboard/SignalFlowRail.tsx",
+      "lines": 144,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "4f39413326200969ed4236afa577f4fef27752cd09b318d443e9b8ab2142cea6",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/dashboard/SignalReliabilityCard.tsx",
+      "lines": 164,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "547048573ff161e8adb4cc42f08c8e00190c4e991059a33aefc9f739f2a0cf9c",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/dashboard/SignalStream.tsx",
+      "lines": 88,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "526a767d8ee513f50055a6c9bd025c23e003507694f2334b23cc72af4773ca12",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/dashboard/SignalThesisLayer.tsx",
+      "lines": 103,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "51ef289316c68ef103c21bfb233c3830c0dd23f29a2ced6c3863b98f81c79cf4",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/layout/DashboardIntroGate.tsx",
+      "lines": 32,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "f7f8242d7934e74c26ff1db2a758d274317393a6345b5049fc30005f16c10a73",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/layout/FavoriteTickerBar.tsx",
+      "lines": 47,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "cca71b980234c7df03b3b7535eccb969299f7634db494edd779aa771fb61cd33",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/layout/MobileBottomNav.tsx",
+      "lines": 49,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "0ac5c5afd40ce9eba3722e8a220f1a77bef2e8a798276bd4bc647c54598359ff",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/layout/WelcomeMotionBackground.tsx",
+      "lines": 39,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "6e791950718805e462586b246260d84aa46ecde87ea8c63b940962c0b333a822",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/shared/SectionCard.tsx",
+      "lines": 35,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "8298f1e7c8414d8256ef8f7e65f6f5d5b7014089a9df5465fea483484e45c73b",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/signals/LiveOrderbookRow.tsx",
+      "lines": 114,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "4a034ef253f8b7409666c49e0e5074e3e2cbddc814cc8ba095814a460d48ce24",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/ui/ChartErrorBoundary.tsx",
+      "lines": 66,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "af398a122efb2f4b681f0dfb5c6de00e4d7ae17622b80c0bad8001b24fe3084a",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/ui/ConfidenceGauge.tsx",
+      "lines": 60,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "af67d253a746f6c40df2c8a4b8fdba9d19b1fc32a632470d53160c9a5b91713e",
+      "importHits": [
+        {
+          "file": "src/components/AISignalGenerator.tsx",
+          "line": 8,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        },
+        {
+          "file": "src/components/SignalList.tsx",
+          "line": 6,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/ui/ErrorBoundary.tsx",
+      "lines": 93,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "d5b0f0d1739e74036a26eb940e96a4c26f61c659af4da34fdad1b4a9d6cd209e",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/ui/Polish.tsx",
+      "lines": 120,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "a7ec1b17847e2081be8e245757028fc899976065722e8824e589fa0f0245e720",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/components/ui/motion.tsx",
+      "lines": 183,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "706c0bab85cf15f1d142cd1775eb0918619f8e68b0e011df69bd4bade251674b",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/api/correlation.ts",
+      "lines": 21,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "ada4ccb0f10e7e3c9c21220908999dec1b35cde4bd713548c2de561810a0a021",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/api/recent-trades.ts",
+      "lines": 15,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "fe0ff00546c66b5edaad27e059a0c9ee68cb4681905b43fd139a277f62df47bf",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/eip712.ts",
+      "lines": 84,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "0eedd8243e679883d04de4aed1b8095fa652e6161d1f3e274152e298797b473d",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/hooks/useAISignal.ts",
+      "lines": 59,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "32c1f841f738c1c4d44dc2ace3b025cf51535a433f8ed0521f59beea081feef4",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/hooks/useCorrelation.ts",
+      "lines": 44,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "cf6cc988394baa7202a59dfe88ba4838d21309dc0d4760a49830d60ba2ec3109",
+      "importHits": [
+        {
+          "file": "src/components/CorrelationMatrix.tsx",
+          "line": 4,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/hooks/useDashboardMetrics.ts",
+      "lines": 116,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "56007e57b108cad5a1629f484fc799709bfadfcfb94e0744bd87c461af88f64f",
+      "importHits": [
+        {
+          "file": "src/components/dashboard/SignalFlowRail.tsx",
+          "line": 5,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/hooks/useETFFlow.ts",
+      "lines": 31,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "f87f5cda67f928e2df937d2d49fcfc9f3dc3cf0aca723b7c587e9dd3890d7be7",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/hooks/useFavoriteTickers.ts",
+      "lines": 127,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "1f3676a9c97399aa48c95f5710e8164419cab650d9a88420cf1481ff34cfc9aa",
+      "importHits": [
+        {
+          "file": "src/components/layout/FavoriteTickerBar.tsx",
+          "line": 3,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/hooks/useJournal.ts",
+      "lines": 150,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "9b8a6f9613a316b321297ba8dc20b12ac852bd9b38b7f5d8a898b284afc5d50c",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/hooks/useLiveOrderbook.ts",
+      "lines": 125,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "f6abd8d550be9a6923c1bbb94e3466cb5099cdddbe4ce1c3266f3e10f18dc6fa",
+      "importHits": [
+        {
+          "file": "src/components/signals/LiveOrderbookRow.tsx",
+          "line": 3,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/hooks/useMarketaux.ts",
+      "lines": 38,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "41ff8be9193c64722dfd5a4ca2b96fb65476ac0ab587f05bc7d908d4746fa5cd",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/hooks/useRecentTrades.ts",
+      "lines": 47,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "3746439d5b2bee255aa4ff7f605956eaff4ba709f34f88b35f5f2b03ae881786",
+      "importHits": [
+        {
+          "file": "src/components/RecentTradesList.tsx",
+          "line": 3,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/hooks/useScreener.ts",
+      "lines": 68,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "78394b689966997ed8c1caa8f4135651880412d1105c910ce397f1c0303f3de1",
+      "importHits": [
+        {
+          "file": "src/components/PriceHeatmap.tsx",
+          "line": 4,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        },
+        {
+          "file": "src/components/ScreenerTable.tsx",
+          "line": 4,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/hooks/useSodexPerpsPositions.ts",
+      "lines": 56,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "25e9e4eff0865cee3dbba7b9be5869faeeafbfa7cb8fae8c72a3c82b76836a68",
+      "importHits": [
+        {
+          "file": "src/components/PerpsPositions.tsx",
+          "line": 3,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/hooks/useWallet.ts",
+      "lines": 133,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "a0fd85aa8bd745a531735106a7bb2268db0939fe5e398a18539944e7afeda52c",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/hooks/useWalletAutoReconnect.ts",
+      "lines": 127,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "45ff45b80377cbe026315239ca9c5892ceb6376f39817f7c7562b529b46c0665",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/strategy/accuracy-tracker.ts",
+      "lines": 294,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "a1db917a51f2720e16f621815f9a29de4074c992a396a877b4aa6528830f102f",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/types/journal.ts",
+      "lines": 32,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "ee7afe7795cf5f630ed6a2e001803b7fe589216378a5537abdea53baac6dfd3c",
+      "importHits": [
+        {
+          "file": "src/components/JournalEditor.tsx",
+          "line": 6,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        },
+        {
+          "file": "src/components/JournalEntryCard.tsx",
+          "line": 6,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        },
+        {
+          "file": "src/components/JournalPage.tsx",
+          "line": 8,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        },
+        {
+          "file": "src/lib/hooks/useJournal.ts",
+          "line": 4,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/utils/analytics.ts",
+      "lines": 361,
+      "category": "dead-in-cluster",
+      "holds": [],
+      "notes": [],
+      "sha256": "90fc1842d97419a0d2b40c59f206c65a5337baa14e013495f2ccc516235d11b5",
+      "importHits": [
+        {
+          "file": "src/components/AnalyticsDashboard.tsx",
+          "line": 9,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        },
+        {
+          "file": "src/components/RiskMetrics.tsx",
+          "line": 3,
+          "kind": "module-specifier",
+          "fromCandidate": true
+        }
+      ],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/utils/format.ts",
+      "lines": 32,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "5b333e3cc5e6845110c637a16210d325dd983e357ede43cc19a0979cf516068a",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    },
+    {
+      "path": "src/lib/utils/risk.ts",
+      "lines": 36,
+      "category": "dead-no-importer",
+      "holds": [],
+      "notes": [],
+      "sha256": "592eac1ddcbf0bee04a802ccaa3d9a7cc3c392b123246d434ebaec026c12db2c",
+      "importHits": [],
+      "liveImports": [],
+      "liveFilenameLiterals": []
+    }
+  ]
+}

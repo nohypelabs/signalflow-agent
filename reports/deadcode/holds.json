@@ -1,0 +1,9 @@
+{
+  "note": "Manual holds agreed with Lead/streams. verify.mjs excludes these from the deletion plan even when unreachable.",
+  "holds": [
+    {
+      "path": "src/lib/api/dashboard-metrics.ts",
+      "reason": "bugs: only artifact encoding historical fixes (corpus commits 006/007); test-pinned. Lead decides at checkpoint."
+    }
+  ]
+}
