@@ -1,4 +1,3 @@
-import { getCurrencies } from "@/lib/sosovalue";
 import { getTickers } from "@/lib/sodex";
 import { chat } from "@/lib/deepseek";
 import type { Provider } from "@/lib/ai-providers";
@@ -23,38 +22,19 @@ async function buildStatus(providerId?: string, model?: string, apiKey?: string)
   const aiName = provider ? provider.name : "AI Model";
 
   const checks: Promise<ServiceStatus>[] = [
-    // SoSoValue
-    (async () => {
-      if (!process.env.SOSOVALUE_API_KEY) {
-        return { name: "SoSoValue API", status: "no_key" as const, detail: "SOSOVALUE_API_KEY not set", latencyMs: 0 };
-      }
-      const start = Date.now();
-      try {
-        const c = await getCurrencies();
-        return {
-          name: "SoSoValue API",
-          status: "connected" as const,
-          detail: `${c.length} currencies loaded`,
-          latencyMs: Date.now() - start,
-        };
-      } catch {
-        return { name: "SoSoValue API", status: "error" as const, detail: "Connection failed", latencyMs: Date.now() - start };
-      }
-    })(),
-
-    // SoDEX
+    // Hyperliquid (public info API; replaces SoDEX market data + SoSoValue)
     (async () => {
       const start = Date.now();
       try {
         const t = await getTickers();
         return {
-          name: "SoDEX",
-          status: "connected" as const,
-          detail: `${t.length} pairs live (${process.env.SODEX_NETWORK || "mainnet"})`,
+          name: "Hyperliquid",
+          status: t.length > 0 ? "connected" as const : "error" as const,
+          detail: `${t.length} markets live (public info API, no key required)`,
           latencyMs: Date.now() - start,
         };
       } catch {
-        return { name: "SoDEX", status: "error" as const, detail: "Connection failed", latencyMs: Date.now() - start };
+        return { name: "Hyperliquid", status: "error" as const, detail: "Connection failed", latencyMs: Date.now() - start };
       }
     })(),
 

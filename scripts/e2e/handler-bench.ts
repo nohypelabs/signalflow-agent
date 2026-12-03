@@ -2,7 +2,8 @@
  * In-process handler benchmark for GET /api/signals.
  *
  * One fresh Node process = one cold measurement (no module-level caches shared
- * with a previous run). External upstreams are mocked via ./mock-upstream.cjs.
+ * with a previous run). External upstreams (Hyperliquid info API) are mocked via
+ * ./mock-upstream.cjs; SoDEX/SoSoValue were removed in the wave-4 migration.
  * A second request to the same URL measures the in-process result-cache path.
  *
  * Output: one JSON line on stdout.
@@ -16,6 +17,8 @@ async function main() {
   const latency = Number(process.env.MOCK_LATENCY_MS ?? '0');
   if (process.env.MOCK_LOG_FILE) process.env.MOCK_LOG_FILE = process.env.MOCK_LOG_FILE;
   process.env.MOCK_LATENCY_MS = String(latency);
+  // Measure per-request cost; the module-load warm-up would race the benchmark.
+  process.env.SIGNALFLOW_DISABLE_WARMUP = "1";
   require('./mock-upstream.cjs');
 
   const { GET } = await import('../../src/app/api/signals/route');

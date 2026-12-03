@@ -93,7 +93,7 @@ export async function GET(
     }
   } catch (err) {
     return jsonNoCache(
-      { error: err instanceof Error ? err.message : "SoDEX fetch failed" },
+      { error: err instanceof Error ? err.message : "Hyperliquid fetch failed" },
       { status: 502 },
     );
   }

@@ -254,3 +254,16 @@ hundreds-x figures seen in warm requests are the pre-existing 5-minute cache.
 - Gate: `bash scripts/gate.sh` → typecheck clean, lint 0 errors (warnings only),
   full vitest green for the tests suite in scope; unrelated workstream test files
   are owned by their teammates.
+
+
+## Wave-4 migration note (2026-12-03, after the numbers above)
+
+The Lead's Hyperliquid data migration replaced the SoDEX/SoSoValue data layer with the keyless
+Hyperliquid info API. The CPU-factor measurements in this report remain valid because they
+exercise the strategy engine directly (the engine is unchanged); only the data-fetch layer
+changed. End-to-end effects measured with the same mocked-upstream harness:
+cold `/api/signals` **2.4–2.5x faster** at realistic RTT (1.36 s → 0.57 s @100 ms;
+3.31 s → 1.32 s @250 ms) and steady path **2.6x / 9.8x / 17.9x** faster at 0/100/250 ms,
+because the SoSoValue fetch waves and one entire upstream host disappeared. See
+`reports/perf/e2e-handler-hyperliquid.json`, `docs/hyperliquid-migration.md` and
+`reports/final/REPORT.md` §12.

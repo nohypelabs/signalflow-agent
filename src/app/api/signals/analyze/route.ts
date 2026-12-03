@@ -10,19 +10,9 @@ import { validateRequest } from "@/lib/validation";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60; // Allow up to 60s on Vercel Pro for AI calls
-import {
-  getETFSummary,
-  getMacroEvents,
-  getBTCPurchaseHistory,
-  getBTCTreasuries,
-  getMarketSnapshot,
-  getNewsHot,
-  getCurrencies,
-} from "@/lib/sosovalue";
 import type {
   BTCPurchaseHistory,
   BTCTreasuryCompany,
-  CurrencyInfo,
   ETFSummaryItem,
   MacroEvent,
   MarketSnapshot,
@@ -62,80 +52,11 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string, signal?:
 }
 
 async function gatherMarketData(coin: string, signal?: AbortSignal) {
-  const DATA_TIMEOUT = 8_000; // reduced for faster manual generate
-  type CurrencySnapshot = {
-    currency: CurrencyInfo | null;
-    snap: MarketSnapshot | null;
-  };
-  type SoSoData = [
-    Awaited<ReturnType<typeof getETFSummary>>,
-    Awaited<ReturnType<typeof getMacroEvents>>,
-    Awaited<ReturnType<typeof getBTCTreasuries>>,
-    Awaited<ReturnType<typeof getNewsHot>>,
-  ];
+  const DATA_TIMEOUT = 8_000;
 
-  let etfSummary: ETFSummaryItem[] = [];
-  let macroEvents: MacroEvent[] = [];
-  let btcTreasuries: BTCTreasuryCompany[] = [];
-  let purchaseHistory: BTCPurchaseHistory[] = [];
-  let newsList: NewsItem[] = [];
-  let snap: MarketSnapshot | null = null;
-
-  const currencyPromise: Promise<CurrencySnapshot> = getCurrencies(signal)
-    .catch((): CurrencyInfo[] => [])
-    .then((currencies) => {
-      const currency = currencies.find((candidate) => (
-        candidate.symbol.toLowerCase() === coin.toLowerCase()
-      ));
-      if (currency) {
-        return withTimeout(
-          getMarketSnapshot(currency.currency_id, signal).catch(() => null),
-          DATA_TIMEOUT,
-          "Market snapshot",
-          signal
-        ).then((snapshot) => ({ currency, snap: snapshot }));
-      }
-      return { currency: null, snap: null };
-    });
-
-  const fetchSoSoData = async (): Promise<SoSoData> => Promise.all([
-    getETFSummary("BTC", "US", 5, signal).catch(() => []),
-    getMacroEvents(signal).catch(() => []),
-    getBTCTreasuries(signal).catch(() => []),
-    getNewsHot(1, 20, signal).catch(() => ({ list: [], page: 1, page_size: 20, total: 0 })),
-  ]);
-
-  const soSoPromise = withTimeout(
-    fetchSoSoData(),
-    DATA_TIMEOUT,
-    "SoSoValue data gathering",
-    signal
-  );
-
-  const [[etf, macro, treas, hot], { snap: marketSnap }] = await Promise.all([
-    soSoPromise,
-    currencyPromise,
-  ]);
-
-  etfSummary = etf;
-  macroEvents = macro;
-  btcTreasuries = treas;
-  newsList = hot.list;
-  snap = marketSnap;
-
-  const topTickers = btcTreasuries.slice(0, 5);
-  purchaseHistory = (await Promise.all(
-    topTickers.map((company) =>
-      withTimeout(
-        getBTCPurchaseHistory(company.ticker, 30, signal).catch(() => []),
-        DATA_TIMEOUT,
-        `BTC purchase history ${company.ticker}`,
-        signal
-      )
-    )
-  )).flat();
-
-  // SoDEX ticker for live price + klines for TA engine — always needed for V3 base
+  // Market data now comes from Hyperliquid (wave-4 migration). SoSoValue
+  // fundamentals were decommissioned; the engine's fundamental factors degrade
+  // to neutral via their existing "no data" branches.
   const sodexSymbol = pairToSodexSymbol(`${coin}/USDC`) || `v${coin.toUpperCase()}_vUSDC`;
   const [tickers, klines] = await withTimeout(
     Promise.all([
@@ -143,50 +64,36 @@ async function gatherMarketData(coin: string, signal?: AbortSignal) {
       getKlines(sodexSymbol, "1h", 100).catch(() => []),
     ]),
     DATA_TIMEOUT,
-    "SoDEX data gathering",
+    "Hyperliquid data gathering",
     signal,
   );
   const ticker = tickers.find((candidate) => candidate.symbol === sodexSymbol);
 
+  const snap: MarketSnapshot = {
+    price: ticker ? Number(ticker.lastPx) : 0,
+    change_pct_24h: ticker ? ticker.changePct : 0,
+    turnover_24h: ticker ? Number(ticker.quoteVolume) : 0,
+    marketcap: 0,
+    high_24h: ticker ? Number(ticker.highPx) : 0,
+    low_24h: ticker ? Number(ticker.lowPx) : 0,
+    ath: 0,
+    down_from_ath: "—",
+    marketcap_rank: 0,
+  };
+
   return {
     coin,
-    price: ticker ? Number(ticker.lastPx) : snap?.price ?? 0,
-    change24h: ticker ? ticker.changePct : snap?.change_pct_24h ?? 0,
-    volume24h: ticker ? Number(ticker.quoteVolume) : snap?.turnover_24h ?? 0,
-    etfSummary,
-    news: newsList.slice(0, 10),
-    macroEvents,
-    btcTreasuries,
-    purchaseHistory,
+    price: snap.price,
+    change24h: snap.change_pct_24h,
+    volume24h: snap.turnover_24h,
+    etfSummary: [] as ETFSummaryItem[],
+    news: [] as NewsItem[],
+    macroEvents: [] as MacroEvent[],
+    btcTreasuries: [] as BTCTreasuryCompany[],
+    purchaseHistory: [] as BTCPurchaseHistory[],
     snap,
     klines,
   };
-}
-
-async function fetchHyperliquidFundingRate(coin: string, signal?: AbortSignal): Promise<number | null> {
-  try {
-    const response = await fetch("https://api.hyperliquid.xyz/info", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "metaAndAssetCtxs" }),
-      cache: "no-store",
-      signal,
-    });
-    if (!response.ok) return null;
-
-    const payload = await response.json();
-    if (!Array.isArray(payload) || payload.length < 2) return null;
-
-    const universe = payload[0]?.universe ?? [];
-    const contexts = payload[1] ?? [];
-    const targetIndex = universe.findIndex((asset: { name?: string }) => asset?.name?.toUpperCase() === coin);
-    if (targetIndex < 0) return null;
-
-    const funding = Number((contexts[targetIndex] as { funding?: string } | undefined)?.funding);
-    return Number.isFinite(funding) ? funding : null;
-  } catch {
-    return null;
-  }
 }
 
 function toCompatibleSignal(signal: SignalV2): Signal {
@@ -352,15 +259,14 @@ export async function POST(req: NextRequest) {
     if (reqSignal) reqSignal.addEventListener("abort", () => ac.abort(), { once: true });
 
     const marketData = await gatherMarketData(coin, ac.signal);
-    logData("📡", `Market data loaded for ${coin}: ${marketData.klines.length} 1H candles, ${marketData.news.length} news items`);
+    logData("📡", `Market data loaded for ${coin}: ${marketData.klines.length} 1H candles (Hyperliquid)`);
 
     // Always fetch micro for the coin (orderbook, trades, perps) so V3 can use it
     const sodexSymbol = pairToSodexSymbol(`${coin}/USDC`) || `v${coin.toUpperCase()}_vUSDC`;
-    const [orderbook, recentTradesRaw, perpsList, hlFundingRate] = await Promise.all([
+    const [orderbook, recentTradesRaw, perpsList] = await Promise.all([
       getOrderbook(sodexSymbol).catch(() => null as OrderBook | null),
       getRecentTrades(sodexSymbol, 80).catch(() => [] as SoDEXTrade[]),
       getPerpsTickers().catch(() => [] as SoDEXPerpsTicker[]),
-      fetchHyperliquidFundingRate(coin, ac.signal),
     ]);
     const perpsTicker = perpsList.find((t: SoDEXPerpsTicker) => t.symbol?.toUpperCase().startsWith(coin)) || null;
     const recentTrades = recentTradesRaw;
@@ -374,7 +280,8 @@ export async function POST(req: NextRequest) {
     const orderbooksMap = orderbook ? new Map([[coin, orderbook]]) : new Map<string, OrderBook>();
     const recentTradesMap = recentTrades.length > 0 ? new Map([[coin, recentTrades]]) : new Map<string, SoDEXTrade[]>();
     const perpsTickersMap = perpsTicker ? new Map([[coin, perpsTicker]]) : new Map<string, SoDEXPerpsTicker>();
-    const hlFundingRates = hlFundingRate === null ? new Map<string, number>() : new Map([[coin, hlFundingRate]]);
+    // Hyperliquid is the only venue now, so there is no cross-venue funding map.
+    const hlFundingRates = new Map<string, number>();
 
     if (isLiquidity) {
       const liqSignals = generateLiquidityFlowSignals({
@@ -388,16 +295,9 @@ export async function POST(req: NextRequest) {
       });
       baseSignal = liqSignals[0] ?? null;
     } else {
-      const snapshots = marketData.snap ? new Map([[coin, marketData.snap]]) : new Map<string, MarketSnapshot>();
       const v3Signals = generateSignalsV2({
         pairs: [`${coin}/USDC`],
         klinesMap,
-        news: marketData.news,
-        etfSummary: marketData.etfSummary,
-        macroEvents: marketData.macroEvents,
-        btcTreasuries: marketData.btcTreasuries,
-        purchaseHistory: marketData.purchaseHistory,
-        snapshots,
         orderbooks: orderbooksMap,
         recentTrades: recentTradesMap,
         perpsTickers: perpsTickersMap,

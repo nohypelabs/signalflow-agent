@@ -1,14 +1,5 @@
-import {
-  getETFSummary,
-  getMacroEvents,
-  getBTCTreasuries,
-  getBTCPurchaseHistory,
-  getMarketSnapshot,
-  getIndexSnapshot,
-  getNewsHot,
-} from "@/lib/sosovalue";
 import { getFileCache, setFileCache } from "@/lib/api/file-cache";
-import type { ETFSummaryItem, MarketSnapshot, NewsItem, MacroEvent, BTCPurchaseHistory } from "@/lib/sosovalue";
+import type { MarketSnapshot } from "@/lib/sosovalue";
 import { getKlines as getSodexKlines, getOrderbook, getRecentTrades } from "@/lib/sodex";
 import type { OrderBook, SoDEXKline } from "@/lib/sodex-types";
 import type { SoDEXTrade } from "@/lib/types/trade";
@@ -238,31 +229,6 @@ async function generateAndCache(
           const base = ticker.symbol.split("-")[0]?.toUpperCase();
           if (base) perpsTickersMap.set(base, ticker);
         }
-
-        // Hyperliquid cross-venue funding comparison
-        try {
-          const hlResponse = await fetch("https://api.hyperliquid.xyz/info", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ type: "metaAndAssetCtxs" }),
-            cache: "no-store",
-            signal: ac.signal,
-          });
-          if (hlResponse.ok) {
-            const hlData = await hlResponse.json();
-            if (Array.isArray(hlData) && hlData.length >= 2) {
-              const universe = hlData[0]?.universe ?? [];
-              const contexts = hlData[1] ?? [];
-              for (let i = 0; i < universe.length; i++) {
-                const asset = universe[i] as { name?: string };
-                const ctx = contexts[i] as { funding?: string };
-                if (asset?.name && ctx?.funding) {
-                  hlFundingRates.set(asset.name.toUpperCase(), Number(ctx.funding));
-                }
-              }
-            }
-          }
-        } catch { /* Hyperliquid optional */ }
       } catch { /* Perps optional */ }
 
       const signals = generateLiquidityFlowSignals({
@@ -314,16 +280,6 @@ async function generateAndCache(
 
     // ── Confluence V3 PATH (Optimized Parallel Execution) ─────────────────────────────
 
-    const STATIC_CURRENCIES = [
-      { currency_id: "1673723677362319866", symbol: "btc", name: "Bitcoin" },
-      { currency_id: "1673723677362319867", symbol: "eth", name: "Ethereum" },
-      { currency_id: "1673723677362319875", symbol: "sol", name: "Solana" },
-    ];
-
-    const btc = STATIC_CURRENCIES.find((c) => c.symbol.toLowerCase() === "btc");
-    const eth = STATIC_CURRENCIES.find((c) => c.symbol.toLowerCase() === "eth");
-    const sol = STATIC_CURRENCIES.find((c) => c.symbol.toLowerCase() === "sol");
-
     const effectiveType = tradingType ?? "intraday";
     const primaryTF = PRIMARY_TF[effectiveType];
     const confluenceTFs = CONFLUENCE_TF[effectiveType];
@@ -334,89 +290,19 @@ async function generateAndCache(
     const orderbooks = new Map<string, OrderBook>();
     const recentTrades = new Map<string, SoDEXTrade[]>();
     const perpsTickersMap = new Map<string, SoDEXPerpsTicker>();
-    const hlFundingRates = new Map<string, number>();
 
-    // 1. Fetch macro & market overview sources concurrently
-    const [
-      etfSummaryRes,
-      macroEventsRes,
-      btcTreasuriesRes,
-      hotNewsRes,
-      btcIndexRes,
-      ethIndexRes,
-      perpsTickersRes,
-      hlRespRes,
-      ...snapshotResults
-    ] = await Promise.all([
-      getETFSummary("BTC", "US", 5, ac.signal).catch(() => []),
-      getMacroEvents(ac.signal).catch(() => []),
-      getBTCTreasuries(ac.signal).catch(() => []),
-      getNewsHot(1, 20, ac.signal).catch(() => ({ list: [], page: 1, page_size: 20, total: 0 })),
-      withTimeout(getIndexSnapshot("BTC", ac.signal).catch(() => null), 2_000, null, ac.signal),
-      withTimeout(getIndexSnapshot("ETH", ac.signal).catch(() => null), 2_000, null, ac.signal),
-      withTimeout(getPerpsTickers().catch(() => []), 2_000, [] as SoDEXPerpsTicker[], ac.signal),
-      fetch("https://api.hyperliquid.xyz/info", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "metaAndAssetCtxs" }),
-        cache: "no-store",
-        signal: ac.signal,
-      }).catch(() => null),
-      ...[btc, eth, sol].filter(Boolean).map((c) =>
-        withTimeout(
-          getMarketSnapshot(c!.currency_id, ac.signal).then((s) => ({ id: c!.currency_id, s })),
-          2_000,
-          null,
-          ac.signal,
-        ).catch(() => null),
-      ),
-    ]);
+    // 1. Perp market context (Hyperliquid): funding rate, open interest, mark price.
+    //    SoSoValue fundamentals (ETF/news/macro/treasuries) were decommissioned in
+    //    the wave-4 data migration; the engine's fundamental dimensions degrade to
+    //    neutral via their existing "no data" branches.
+    const perpsTickersPromise = withTimeout(
+      getPerpsTickers().catch(() => [] as SoDEXPerpsTicker[]),
+      5_000,
+      [] as SoDEXPerpsTicker[],
+      ac.signal,
+    );
 
-    const etfSummary = etfSummaryRes;
-    const macroEvents = macroEventsRes;
-    const btcTreasuries = btcTreasuriesRes;
-    const hotNews = hotNewsRes;
-    const btcIndex = btcIndexRes;
-    const ethIndex = ethIndexRes;
-
-    const newsList = "list" in hotNews ? (hotNews as { list: NewsItem[] }).list : [];
-
-    // Parse perps & HL
-    for (const t of perpsTickersRes) {
-      const base = t.symbol.split("-")[0]?.toUpperCase();
-      if (base) perpsTickersMap.set(base, t);
-    }
-    if (hlRespRes?.ok) {
-      try {
-        const hlData = await hlRespRes.json();
-        if (Array.isArray(hlData) && hlData.length >= 2) {
-          const universe = hlData[0]?.universe ?? [];
-          const contexts = hlData[1] ?? [];
-          for (let i = 0; i < universe.length; i++) {
-            const asset = universe[i] as { name?: string };
-            const ctx = contexts[i] as { funding?: string };
-            if (asset?.name && ctx?.funding) {
-              hlFundingRates.set(asset.name.toUpperCase(), Number(ctx.funding));
-            }
-          }
-        }
-      } catch { /* Hyperliquid optional */ }
-    }
-
-    // 2. Fetch BTC purchase history concurrently based on treasuries
-    const topTickers = (btcTreasuries as { ticker: string; name: string }[]).slice(0, 5);
-    const purchaseHistoryPromise = Promise.all(
-      topTickers.map((t) =>
-        withTimeout(
-          getBTCPurchaseHistory(t.ticker, 30, ac.signal).catch(() => []),
-          2_000,
-          [] as BTCPurchaseHistory[],
-          ac.signal,
-        ),
-      ),
-    ).then((results) => results.flat());
-
-    // 3. Ultra-fast parallel pair market data fetching with tight 2.5s timeouts
+    // 2. Parallel pair market data fetching (klines = 3 timeframes, micro = top 3)
     const pairMarketDataPromise = Promise.all(
       SIGNAL_PAIRS.flatMap((pair) => {
         const base = pair.split("/")[0];
@@ -486,38 +372,23 @@ async function generateAndCache(
       }),
     );
 
-    // Wait for purchase history and all pair tasks to complete concurrently
-    const [purchaseHistory] = await Promise.all([purchaseHistoryPromise, pairMarketDataPromise]);
-
-    const snapshots: Record<string, MarketSnapshot> = {};
-    for (const r of snapshotResults) {
-      if (r && typeof r === "object" && "id" in r) snapshots[(r as { id: string; s: MarketSnapshot }).id] = (r as { id: string; s: MarketSnapshot }).s;
+    const [perpsTickersRes] = await Promise.all([perpsTickersPromise, pairMarketDataPromise]);
+    for (const t of perpsTickersRes) {
+      const base = t.symbol.split("-")[0]?.toUpperCase();
+      if (base) perpsTickersMap.set(base, t);
     }
-
-    // Build snapshots map
-    const snapshotMap = new Map<string, MarketSnapshot>();
-    if (btc && snapshots[btc.currency_id]) snapshotMap.set("BTC", snapshots[btc.currency_id]);
-    if (eth && snapshots[eth.currency_id]) snapshotMap.set("ETH", snapshots[eth.currency_id]);
-    if (sol && snapshots[sol.currency_id]) snapshotMap.set("SOL", snapshots[sol.currency_id]);
 
 
     // ── Generate signals on PRIMARY TF (now with micro fused) ───────────────────
     const v2Signals = generateSignalsV2({
       pairs: SIGNAL_PAIRS,
       klinesMap,
-      news: newsList as NewsItem[],
-      etfSummary: etfSummary as ETFSummaryItem[],
-      macroEvents: macroEvents as MacroEvent[],
-      btcTreasuries: btcTreasuries as { ticker: string; name: string }[],
-      purchaseHistory,
-      snapshots: snapshotMap,
       tradingType: tradingType ?? undefined,
       typeProfiles: strategyConfig.typeProfiles,
       // Pass micro maps — builder will pick per-pair inside the loop
       orderbooks,
       recentTrades,
       perpsTickers: perpsTickersMap,
-      hlFundingRates,
     });
 
     // ── Generate confluence signals on each TF ───────────
@@ -525,19 +396,12 @@ async function generateAndCache(
       generateSignalsV2({
         pairs: SIGNAL_PAIRS,
         klinesMap: confluenceKlinesMaps[idx],
-        news: newsList as NewsItem[],
-        etfSummary: etfSummary as ETFSummaryItem[],
-        macroEvents: macroEvents as MacroEvent[],
-        btcTreasuries: btcTreasuries as { ticker: string; name: string }[],
-        purchaseHistory,
-        snapshots: snapshotMap,
         tradingType: tradingType ?? undefined,
         typeProfiles: strategyConfig.typeProfiles,
         // same micro maps (micro not TF-dependent)
         orderbooks,
         recentTrades,
         perpsTickers: perpsTickersMap,
-        hlFundingRates,
       }),
     );
 
@@ -625,14 +489,28 @@ async function generateAndCache(
     }));
     const signals = applyConfluenceStrategyPolicy(baseSignals, strategyConfig);
 
-    // ── Build dimension data (backward compat) ──────────
-    function buildDimensions(_currencyId: string | undefined, snap: MarketSnapshot | undefined) {
+    // ── Build dimension data (backward compat; fundamentals neutral post-migration) ──
+    function buildDimensions(base: string) {
+      const perps = perpsTickersMap.get(base);
+      const snap: MarketSnapshot | undefined = perps
+        ? {
+            price: Number(perps.lastPx) || 0,
+            change_pct_24h: perps.changePct || 0,
+            turnover_24h: Number(perps.quoteVolume) || 0,
+            marketcap: 0,
+            high_24h: Number(perps.highPx) || 0,
+            low_24h: Number(perps.lowPx) || 0,
+            ath: 0,
+            down_from_ath: "—",
+            marketcap_rank: 0,
+          }
+        : undefined;
       return {
-        etfFlow: scoreETF(etfSummary as ETFSummaryItem[]),
-        sentiment: scoreSentiment(newsList as NewsItem[]),
-        macro: scoreMacro(macroEvents as MacroEvent[]),
+        etfFlow: scoreETF([]),
+        sentiment: scoreSentiment([]),
+        macro: scoreMacro([]),
         momentum: snap ? scoreMomentum(snap) : { score: 50, detail: "No price data" },
-        treasury: scoreTreasury(btcTreasuries as { ticker: string; name: string }[], purchaseHistory),
+        treasury: scoreTreasury([], []),
       };
     }
 
@@ -644,8 +522,7 @@ async function generateAndCache(
 
     for (const signal of signals) {
       const coin = signal.pair.split("/")[0];
-      const snap = snapshots[coin.toLowerCase()] ?? undefined;
-      const dims = buildDimensions(undefined, snap);
+      const dims = buildDimensions(coin);
       const weighted = dynamicWeightScore(dims);
 
       dimensionsMap[coin] = dims;
@@ -660,27 +537,31 @@ async function generateAndCache(
       strategy: toActiveStrategySummary(strategyConfig),
       signals,
       sources: {
-        etf: (etfSummary as ETFSummaryItem[]).length > 0,
-        macro: (macroEvents as MacroEvent[]).length > 0,
-        treasuries: (btcTreasuries as { ticker: string; name: string }[]).length > 0,
-        treasuryActivity: purchaseHistory.length > 0,
-        news: (newsList as NewsItem[]).length > 0,
-        snapshots: Object.keys(snapshots).length,
+        marketData: "hyperliquid",
+        etf: false,
+        macro: false,
+        treasuries: false,
+        treasuryActivity: false,
+        news: false,
+        snapshots: 0,
         sodexKlines: klinesMap.size,
+        orderbooks: orderbooks.size,
+        trades: recentTrades.size,
+        perps: perpsTickersMap.size,
         primaryTF: primaryTF.label,
         confluenceTFs: confluenceTFs.map((tf) => tf.label),
-        indices: { btc: !!btcIndex, eth: !!ethIndex },
+        indices: { btc: false, eth: false },
       },
       indices: {
-        BTC: btcIndex,
-        ETH: ethIndex,
+        BTC: null,
+        ETH: null,
       },
       dimensions: dimensionsMap,
       overall: overallMap,
       weights: weightsMap,
       capped: cappedMap,
-      btcTreasuries: btcTreasuries as { ticker: string; name: string }[],
-      purchaseHistory,
+      btcTreasuries: [],
+      purchaseHistory: [],
     };
 
     setCachedResult(cacheKey, result);
@@ -695,8 +576,9 @@ async function generateAndCache(
 
 // ── Warm-up cache on module load ─────────────────────────
 // Pre-generates the default (intraday) signal set once at server boot so the
-// first visitor gets a cached response instead of waiting on ~50 SoDEX calls.
-if (process.env.NODE_ENV !== "test") {
+// first visitor gets a cached response instead of waiting on the cold
+// Hyperliquid fetch waves (klines for 10 pairs × 3 timeframes + micro).
+if (process.env.NODE_ENV !== "test" && process.env.SIGNALFLOW_DISABLE_WARMUP !== "1") {
   const warmKey = `all:${strategyConfigKey(DEFAULT_STRATEGY_CONFIG)}`;
   if (!cache.has(warmKey)) {
     generateAndCache(warmKey, null, DEFAULT_STRATEGY_CONFIG).catch(() => {});

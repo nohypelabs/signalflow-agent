@@ -12,7 +12,8 @@ const PAIR_TO_SODEX: Record<string, string> = {
   XAUT: "vXAUT_vUSDC",
 };
 
-export const SUPPORTED_SIGNAL_PAIRS = Object.keys(PAIR_TO_SODEX).map((base) => `${base}/USDC`);
+export const SUPPORTED_BASE_COINS = Object.keys(PAIR_TO_SODEX);
+export const SUPPORTED_SIGNAL_PAIRS = SUPPORTED_BASE_COINS.map((base) => `${base}/USDC`);
 
 export function pairToSodexSymbol(pair: string): string {
   if (pair.startsWith("v") && pair.includes("_vUSDC")) return pair;

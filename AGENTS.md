@@ -14,7 +14,7 @@
 Use TypeScript and existing 2-space indentation. Components, providers, and route files follow PascalCase exports where appropriate (`TradingPageContent.tsx`, `SignalFlowRail.tsx`); hooks start with `use`; utility files in `src/lib` usually use kebab-case (`wallet-config.ts`, `sodex-perps.ts`). Prefer the `@/` import alias over long relative paths. Keep Tailwind utility clusters readable and colocate route-specific UI with the feature it serves.
 
 ## Testing Guidelines
-There is currently no dedicated `pnpm test` script. Treat `pnpm lint` and `pnpm build` as the minimum validation gate for every change. When touching strategy logic, wallet flows, or API handlers, do focused regression checks on the affected routes and endpoints, especially `/dashboard`, `/signals`, `/trading`, and the matching `src/app/api/*` handler.
+Run `bash scripts/gate.sh` (typecheck + lint + Vitest, adds `--full` for a production build) as the validation gate. Tests live in `tests/` (Vitest + fast-check): `tests/regression` is the historical bug corpus, `tests/invariants` is the machine-checked invariant catalog, `tests/perf` is the tolerance-0 golden-master parity harness. When touching strategy logic or API handlers, add a focused regression test alongside the change.
 
 ## Commit & Pull Request Guidelines
 Recent history uses conventional, scoped subjects such as `feat(dashboard): ...`, `refactor(layout): ...`, and `feat(orderbook): ...`. Keep commits imperative and tightly scoped. PRs should summarize behavior changes, list affected routes or API endpoints, call out Prisma or environment changes, and include screenshots for visible UI updates.

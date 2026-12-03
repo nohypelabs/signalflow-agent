@@ -15,20 +15,25 @@ pnpm dev          # Dev server (http://localhost:3000)
 pnpm build        # Production build
 pnpm start        # Run production build
 pnpm lint         # ESLint (next/core-web-vitals + typescript)
+pnpm test         # Vitest: property/regression/invariant/perf suites
+pnpm bench        # Deterministic CPU benchmark suite (SignalFlow engine)
+bash scripts/gate.sh [--full]  # typecheck + lint + tests (+ production build)
 ```
 
-No test framework is configured.
+Tests live in `tests/` (Vitest + fast-check). Golden-master parity is enforced for the
+signal engine by `tests/perf`; the full gate must stay green.
 
 ## Environment Variables
 
-Required in `.env.local` for live data (the app degrades gracefully without them):
+Market data needs **no API key**: it comes from the public Hyperliquid info API
+(see `docs/hyperliquid-migration.md`, wave-4 migration). SoDEX and SoSoValue were
+replaced; their variables below are legacy and ignored.
 
 ```
-SOSOVALUE_API_KEY=         # SoSoValue openapi key
 DEEPSEEK_API_KEY=          # Deepseek chat API key (fallback AI)
-SODEX_NETWORK=             # "mainnet" (default) or "testnet"
-SODEX_API_KEY_NAME=        # SoDEX API key for authenticated trading
 NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=  # WalletConnect v2 (mobile wallets)
+# legacy, no longer read:
+# SOSOVALUE_API_KEY / SODEX_NETWORK / SODEX_API_KEY_NAME
 ```
 
 ## Architecture
@@ -36,6 +41,12 @@ NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=  # WalletConnect v2 (mobile wallets)
 **Stack:** Next.js 16 (App Router), React 19, Tailwind CSS v4, TypeScript 5, TanStack Query, wagmi v3, viem, lightweight-charts, pnpm
 
 **Routing:** Next.js App Router with file-based routes under `src/app/(dashboard)/` route group. The `(dashboard)` group provides sidebar + header layout via `layout.tsx`.
+
+**Market data (wave 4):** `src/lib/hyperliquid.ts` (public info API, keyless);
+`src/lib/sodex.ts` and `src/lib/sodex-perps.ts` are compatibility shims over it;
+`src/lib/sosovalue.ts` is decommissioned (typed empty/degraded data, no network).
+Live order placement is disabled; perp positions/balances are read-only via
+Hyperliquid `clearinghouseState`. Full detail: `docs/hyperliquid-migration.md`.
 
 **State:** `dashboard-context.tsx` is a global React Context that aggregates market data, signals, wallet, AI config, and trading state. Components consume via `useDashboard()`.
 
@@ -50,11 +61,12 @@ External APIs → Server API Routes → Client Hooks (TanStack Query) → Compon
                                                           (global state aggregator)
 ```
 
-Three external integrations, all proxied through Next.js API routes (server-side, where env vars live):
+Two external integrations, both proxied through Next.js API routes (server-side):
 
-1. **SoSoValue API** (`src/lib/sosovalue.ts`) — ETF flows, news sentiment, macro events, BTC treasuries, market snapshots, klines
-2. **SoDEX API** (`src/lib/sodex.ts`) — Live tickers, multi-TF klines, orderbooks, paper trading orders/balances
-3. **AI Providers** (`src/lib/deepseek.ts` + `src/lib/ai-providers.ts`) — DeepSeek (default), OpenAI, OpenRouter for signal enrichment
+1. **Hyperliquid public info API** (`src/lib/hyperliquid.ts`) — live tickers, multi-TF klines,
+   orderbooks, recent trades, funding/open-interest, read-only perp account state. Keyless.
+   The old SoDEX/SoSoValue clients are compatibility shims / decommissioned stubs.
+2. **AI Providers** (`src/lib/deepseek.ts` + `src/lib/ai-providers.ts`) — DeepSeek (default), OpenAI, OpenRouter for signal enrichment
 
 ### API Routes
 
@@ -63,14 +75,14 @@ Three external integrations, all proxied through Next.js API routes (server-side
 | `/api/signals` | GET — V2 engine + multi-TF confluence signal generation |
 | `/api/signals/analyze` | POST — AI-enriched single-coin analysis |
 | `/api/backtest` | GET — Historical walk-forward backtest |
-| `/api/market/[type]` | GET — SoDEX: `tickers`, `klines`, `symbols` |
-| `/api/orders` | GET/POST — SoDEX open orders + place order |
-| `/api/orders/[id]` | DELETE — cancel order |
-| `/api/balance` | GET — SoDEX account balances |
+| `/api/market/[type]` | GET — Hyperliquid: `tickers`, `klines`, `symbols` |
+| `/api/orders` | GET — Hyperliquid read-only positions; POST — disabled (live execution off) |
+| `/api/orders/[id]` | DELETE — disabled (live execution off) |
+| `/api/balance` | GET — Hyperliquid read-only perp account state |
 | `/api/orderbook` | GET — Orderbook depth |
-| `/api/etf-flow` | GET — ETF flow data |
-| `/api/macro` | GET — Macro events |
-| `/api/news` | GET — News sentiment |
+| `/api/etf-flow` | GET — decommissioned (empty; no ETF source) |
+| `/api/macro` | GET — decommissioned (empty; no macro source) |
+| `/api/news` | GET — decommissioned (empty; no news source) |
 | `/api/performance` | GET — Performance metrics |
 | `/api/sources` | GET — Data source availability |
 | `/api/status` | GET — System health |
@@ -173,15 +185,15 @@ Walk-forward backtesting in `src/lib/strategy/backtest.ts`:
 | `/` | — | Redirects to `/dashboard` |
 | `/dashboard` | `page.tsx` | KPI cards, chart, signal feed |
 | `/signals` | `SignalsPage.tsx` | Signal list + onboarding modal + type filtering |
-| `/trading` | `TradingPageContent.tsx` | Trade form + chart + orders |
-| `/portfolio` | `PortfolioPage.tsx` | Paper futures PnL + positions |
+| `/trading` | redirect | Redirects to `/signals` (live execution off) |
+| `/portfolio` | redirect | Redirects to `/signals` |
 | `/trade-history` | `TradeHistory.tsx` | Past trades |
 | `/signal-history` | `SignalHistoryPage.tsx` | Signal history tracking |
-| `/performance` | `PerformancePage.tsx` | Performance + backtest panel |
-| `/strategy-config` | `StrategyConfig.tsx` | Per-type weight profiles |
-| `/data-sources` | `DataSources.tsx` | API module status |
+| `/performance` | page | Performance view (most panels degraded without fundamentals) |
+| `/strategy-config` | redirect | Redirects to `/signals` |
+| `/data-sources` | — | Removed in wave 3 (dead code) |
 | `/settings` | `SettingsPage.tsx` | Settings |
-| `/docs` | `DocsPage.tsx` | In-app documentation |
+| `/docs` | redirect | Redirects to `/signals` |
 
 ## Deployment
 

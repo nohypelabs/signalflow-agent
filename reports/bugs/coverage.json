@@ -10,18 +10,20 @@
       "hash": "010e7adfa33f60fa9f0b10e60db2817779e5fa99",
       "shortHash": "010e7adfa3",
       "date": "2026-05-24",
-      "subject": "Fix SoSoValue Index module — use correct ticker ssimag7",
+      "subject": "Fix SoSoValue Index module \u2014 use correct ticker ssimag7",
       "files": [
         "src/app/api/sources/route.ts",
         "src/lib/sosovalue.ts"
       ],
       "category": "sosovalue",
-      "status": "covered",
+      "status": "excluded",
       "tests": [
-        "tests/regression/sosovalue-cache.test.ts"
+        "tests/regression/hyperliquid-decommission.test.ts"
       ],
       "rootCause": "Index-snapshot helper must request the exact passed index ticker path and cache it; no hardcoded substitute.",
-      "evidence": "getIndexSnapshot(\"ssimag7\") asserts URL /indices/ssimag7/market-snapshot + cache/retry envelope"
+      "evidence": "getIndexSnapshot(\"ssimag7\") asserts URL /indices/ssimag7/market-snapshot + cache/retry envelope",
+      "exclusionReason": "moot: SoSoValue client decommissioned in the wave-4 Hyperliquid data migration (src/lib/sosovalue.ts is now local stubs, no network/API key); the historical cache/retry/quota behaviour cannot regress because the client no longer exists.",
+      "verification": "tests/regression/hyperliquid-decommission.test.ts asserts zero network calls + typed empty payloads; replacement market data covered by tests/regression/hyperliquid-client.test.ts"
     },
     {
       "index": 1,
@@ -108,7 +110,7 @@
       ],
       "rootCause": "Time-label index must stay in bounds when currentPrice extends the chart series. Component-internal index math; PortfolioChart.tsx deleted.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/PortfolioChart.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 6,
@@ -151,7 +153,7 @@
       "hash": "1894f7f37d1ddf266c95d94dc847c921d24babfa",
       "shortHash": "1894f7f37d",
       "date": "2026-05-26",
-      "subject": "fix some error with PWA Service Worker :   Root causes fixed:   1. Service worker — sw.js was doing cache-first on ALL requests. Replaced with self-unregistering script + ServiceWorkerCleanup component that clears all SWs and caches on startup.   2. No cache headers — Zero API routes had force-dynamic or Cache-Control. Added both to all 9 routes via shared jsonNoCache() helper.   3. Client fetches — Zero fetch() calls used cache: no-store. Added to all 11 GET fetches across 6 files.   4. Mock data fallbacks — 5 components were rendering mock data when live data wasn't ready. All now show loading/empty state instead.   5. Version-based cache bust — New CacheBuster component detects version changes in localStorage and clears stale data automatically.",
+      "subject": "fix some error with PWA Service Worker :   Root causes fixed:   1. Service worker \u2014 sw.js was doing cache-first on ALL requests. Replaced with self-unregistering script + ServiceWorkerCleanup component that clears all SWs and caches on startup.   2. No cache headers \u2014 Zero API routes had force-dynamic or Cache-Control. Added both to all 9 routes via shared jsonNoCache() helper.   3. Client fetches \u2014 Zero fetch() calls used cache: no-store. Added to all 11 GET fetches across 6 files.   4. Mock data fallbacks \u2014 5 components were rendering mock data when live data wasn't ready. All now show loading/empty state instead.   5. Version-based cache bust \u2014 New CacheBuster component detects version changes in localStorage and clears stale data automatically.",
       "files": [
         "FIX-CACHE-STALE-DATA.md",
         "next.config.ts",
@@ -196,7 +198,7 @@
       "hash": "a38295542c82d835c3c84fea104d2bb2ffbe0932",
       "shortHash": "a38295542c",
       "date": "2026-05-27",
-      "subject": "Audit and harden TradingChart — remove all mock data fallbacks",
+      "subject": "Audit and harden TradingChart \u2014 remove all mock data fallbacks",
       "files": [
         "src/components/TradingChart.tsx",
         "src/lib/mock-data.ts"
@@ -244,7 +246,7 @@
       ],
       "rootCause": "Docs page content accuracy (architecture tree/cache claims). Documentation content has no executable behavior.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/DocsPage.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 12,
@@ -262,7 +264,7 @@
       ],
       "rootCause": "Docs page provider/trading documentation completeness. Documentation only.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/DocsPage.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 13,
@@ -285,7 +287,7 @@
         "tests/regression/deepseek-ai.test.ts",
         "tests/regression/routes-fallback.test.ts"
       ],
-      "rootCause": "AI connection must fail with explicit configuration guidance, resolve server keys MIMO→DeepSeek, and never crash routes into 500s.",
+      "rootCause": "AI connection must fail with explicit configuration guidance, resolve server keys MIMO\u2192DeepSeek, and never crash routes into 500s.",
       "evidence": "missing-key error message + provider fallback + balance/orders degraded payload tests"
     },
     {
@@ -332,14 +334,14 @@
         "src/lib/strategy/signal-engine.ts"
       ],
       "category": "sosovalue",
-      "status": "covered",
+      "status": "excluded",
       "tests": [
-        "tests/regression/deepseek-ai.test.ts",
-        "tests/regression/live-source-invariants.test.ts",
-        "tests/regression/sosovalue-cache.test.ts"
+        "tests/regression/hyperliquid-decommission.test.ts"
       ],
       "rootCause": "Wave-2 integration: retry/backoff/parallel SoSoValue fetches with graceful empty data.",
-      "evidence": "Retry/backoff, cache TTL, concurrency cap covered; feature-level data additions not all behavior-asserted"
+      "evidence": "Retry/backoff, cache TTL, concurrency cap covered; feature-level data additions not all behavior-asserted",
+      "exclusionReason": "moot: SoSoValue client decommissioned in the wave-4 Hyperliquid data migration (src/lib/sosovalue.ts is now local stubs, no network/API key); the historical cache/retry/quota behaviour cannot regress because the client no longer exists.",
+      "verification": "tests/regression/hyperliquid-decommission.test.ts asserts zero network calls + typed empty payloads; replacement market data covered by tests/regression/hyperliquid-client.test.ts"
     },
     {
       "index": 16,
@@ -473,7 +475,7 @@
       ],
       "rootCause": "Trader type modal z-index/backdrop. Static styling.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/TraderTypeModal.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 23,
@@ -510,7 +512,7 @@
       ],
       "rootCause": "Orderbook fills full available column height. Static layout classes.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/OrderbookDepth.tsx + src/components/TradingPageContent.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 25,
@@ -529,7 +531,7 @@
       ],
       "rootCause": "Constrain 3-column row height / chart scroll. Static layout classes.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/OrderbookDepth.tsx + src/components/TradingPageContent.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 26,
@@ -544,12 +546,10 @@
       "category": "pair-mapping",
       "status": "covered",
       "tests": [
-        "tests/regression/live-source-invariants.test.ts",
-        "tests/regression/pair-map.test.ts",
-        "tests/regression/sodex-timeouts.test.ts"
+        "tests/regression/hyperliquid-client.test.ts"
       ],
-      "rootCause": "Pair changes must sync chart/order form to the selected market (dynamic symbol derivation). Derived pair→symbol logic pinned; margin-mode selector is UI-only.",
-      "evidence": "pairToSodexSymbol/round-trip + toPerpsSymbol tests; margin selector manual."
+      "rootCause": "Pair changes must sync chart/order form to the selected market (dynamic symbol derivation). Derived pair\u2192symbol logic pinned; margin-mode selector is UI-only.",
+      "evidence": "pairToSodexSymbol/round-trip + toPerpsSymbol tests; margin selector manual. [wave-4 migration] SoDEX client replaced by Hyperliquid; timeout/cache/concurrency invariants re-encoded against the new client."
     },
     {
       "index": 27,
@@ -592,7 +592,7 @@
       "hash": "6fe010e63d729bc82ae62b0b279344f570822148",
       "shortHash": "6fe010e63d",
       "date": "2026-05-29",
-      "subject": "Fix market stats labels: remove uppercase, OI → Open Interest",
+      "subject": "Fix market stats labels: remove uppercase, OI \u2192 Open Interest",
       "files": [
         "src/components/TradingChart.tsx"
       ],
@@ -601,9 +601,9 @@
       "tests": [
         "tests/regression/live-source-invariants.test.ts"
       ],
-      "rootCause": "Market-stat labels (no uppercase, OI → Open Interest). Text-only.",
+      "rootCause": "Market-stat labels (no uppercase, OI \u2192 Open Interest). Text-only.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/TradingPageContent.tsx (stat row removed; TradingChart rewritten); see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 30,
@@ -638,7 +638,7 @@
       ],
       "rootCause": "Command-center panel fixed heights/scroll. Static classes.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/dashboard/command-center/SignalFlowCommandCenter.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 32,
@@ -657,7 +657,7 @@
       ],
       "rootCause": "Pair derivation from context (layout). Change was reverted in 274a430 and superseded by later pair matching.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/dashboard/command-center/SignalFlowCommandCenter.tsx (change reverted in 274a430); see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 33,
@@ -741,7 +741,7 @@
       "status": "excluded",
       "tests": [],
       "rootCause": "TypeScript build errors (type-only change) enforced by the tsc gate.",
-      "exclusionReason": "Compile-time/type-only fix (typed trading-type icon) — no runtime behaviour to property-test.",
+      "exclusionReason": "Compile-time/type-only fix (typed trading-type icon) \u2014 no runtime behaviour to property-test.",
       "verification": "`bash scripts/gate.sh` typecheck: `pnpm exec tsc --noEmit` fails if the type regresses."
     },
     {
@@ -761,7 +761,7 @@
       ],
       "rootCause": "3D intro scene performance. Rendering/CPU optimization with no behavioral property; perf workstream owns benchmarks.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/layout/DashboardIntroGate.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 37,
@@ -798,7 +798,7 @@
       ],
       "rootCause": "Tooltip clipping on execute button. Styling/stacking context.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/dashboard/command-center/SignalFlowCommandCenter.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 39,
@@ -823,7 +823,7 @@
       "hash": "79aa94a5b772acaeeefc6e0a10085b249f033a5b",
       "shortHash": "79aa94a5b7",
       "date": "2026-06-02",
-      "subject": "Fix heatmap not showing — use volume as marketcap fallback",
+      "subject": "Fix heatmap not showing \u2014 use volume as marketcap fallback",
       "files": [
         "src/components/PriceHeatmap.tsx"
       ],
@@ -834,7 +834,7 @@
       ],
       "rootCause": "Heatmap treemap volume fallback when marketcap=0. Component-internal layout math; component is a dead-code candidate.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/PriceHeatmap.tsx (screener page now redirects to /signals); see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 41,
@@ -849,7 +849,7 @@
       "status": "excluded",
       "tests": [],
       "rootCause": "Progress log documentation.",
-      "exclusionReason": "Documentation/changelog only (PROGRESS.md) — no executable path ships.",
+      "exclusionReason": "Documentation/changelog only (PROGRESS.md) \u2014 no executable path ships.",
       "verification": "review gate: PROGRESS.md statements must match shipped features; documentation drift is caught in PR review, not unit tests."
     },
     {
@@ -871,14 +871,14 @@
       ],
       "rootCause": "Journal mood labels/colors layout. Styling only.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/JournalEditor.tsx + JournalEntryCard.tsx + JournalPage.tsx (journal page now redirects); see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 43,
       "hash": "61cdca688a45ef7d7585c2da7e0ed6ee64a04e44",
       "shortHash": "61cdca688a",
       "date": "2026-06-03",
-      "subject": "Fix mobile header overflow — compact wallet button, hide brand text, tighter gaps",
+      "subject": "Fix mobile header overflow \u2014 compact wallet button, hide brand text, tighter gaps",
       "files": [
         "src/components/TopBar.tsx",
         "src/components/WalletButton.tsx"
@@ -907,7 +907,7 @@
       ],
       "rootCause": "Paper trade must fall back to signal price and reject when no price exists. Logic is inside TradingPageContent component + hook (no renderer).",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/TradingPageContent.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 45,
@@ -990,10 +990,10 @@
       "category": "sodex",
       "status": "covered",
       "tests": [
-        "tests/regression/sodex-timeouts.test.ts"
+        "tests/regression/hyperliquid-client.test.ts"
       ],
       "rootCause": "Every SoDEX fetch must have a bounded timeout (spot 5s, perps 8s) and pass an AbortSignal.",
-      "evidence": "fake-timer abort tests at 5s/8s + AbortSignal assertion"
+      "evidence": "fake-timer abort tests at 5s/8s + AbortSignal assertion [wave-4 migration] SoDEX client replaced by Hyperliquid; timeout/cache/concurrency invariants re-encoded against the new client."
     },
     {
       "index": 50,
@@ -1114,7 +1114,7 @@
       "tests": [
         "tests/regression/strategy-engine.test.ts"
       ],
-      "rootCause": "Confluence engine must not chronic-HOLD healthy trends: moderate ADX partial alignment → trending, conflicts suppress decisive tiers, WEAK fires on 2-factor bias, guardrails/pass filters enforce agreement.",
+      "rootCause": "Confluence engine must not chronic-HOLD healthy trends: moderate ADX partial alignment \u2192 trending, conflicts suppress decisive tiers, WEAK fires on 2-factor bias, guardrails/pass filters enforce agreement.",
       "evidence": "detectRegime/classifySignal/applyCoverageGuardrail/passesFilter tests"
     },
     {
@@ -1165,7 +1165,7 @@
         "tests/regression/strategy-engine.test.ts"
       ],
       "rootCause": "Stop using hardcoded 5% TP/SL: levels derive from ATR% with regime/type multipliers and are finite for degenerate ATR.",
-      "evidence": "calculateTPSL ATR-linearity (3×ATR% TP, 1.2×ATR% SL), type/regime ordering, zero-ATR tests"
+      "evidence": "calculateTPSL ATR-linearity (3\u00d7ATR% TP, 1.2\u00d7ATR% SL), type/regime ordering, zero-ATR tests"
     },
     {
       "index": 56,
@@ -1234,7 +1234,7 @@
       ],
       "rootCause": "Score Drivers honesty (remove fake AI row). UI rendering only.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/dashboard/command-center/SignalFlowCommandCenter.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 58,
@@ -1252,7 +1252,7 @@
       ],
       "rootCause": "Score Drivers exactly 3 rows. UI layout.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/dashboard/command-center/SignalFlowCommandCenter.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 59,
@@ -1270,14 +1270,14 @@
       ],
       "rootCause": "Score Drivers up to 6 real factor rows. UI layout.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/dashboard/command-center/SignalFlowCommandCenter.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 60,
       "hash": "dc37b48eb2e18832a13fa7619033e78e114dfbad",
       "shortHash": "dc37b48eb2",
       "date": "2026-06-06",
-      "subject": "fix(modal): correct Live Generation Logs for Confluence V3 — no more lies",
+      "subject": "fix(modal): correct Live Generation Logs for Confluence V3 \u2014 no more lies",
       "files": [
         "src/components/StrategySelectionModal.tsx"
       ],
@@ -1326,7 +1326,7 @@
       ],
       "rootCause": "Single strategy selection in modal. React component state.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/StrategySelectionModal.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 63,
@@ -1344,7 +1344,7 @@
       ],
       "rootCause": "Strategy selection UX (switch/deselect hint). UI state.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/StrategySelectionModal.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 64,
@@ -1362,7 +1362,7 @@
       ],
       "rootCause": "Modal minimize removal/compact success notice. UI.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/StrategySelectionModal.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 65,
@@ -1397,7 +1397,7 @@
       "status": "excluded",
       "tests": [],
       "rootCause": "Alert type missing triggeredAt (type-only). tsc gate.",
-      "exclusionReason": "Type-only fix (optional triggeredAt on the alert type) — no runtime behaviour to property-test.",
+      "exclusionReason": "Type-only fix (optional triggeredAt on the alert type) \u2014 no runtime behaviour to property-test.",
       "verification": "`bash scripts/gate.sh` typecheck: `pnpm exec tsc --noEmit` fails if the type regresses."
     },
     {
@@ -1414,7 +1414,7 @@
       "status": "excluded",
       "tests": [],
       "rootCause": "Vercel TS errors (types/build only). tsc gate.",
-      "exclusionReason": "Type-only fix for the Vercel build (route/modal TS errors) — compile-time contract.",
+      "exclusionReason": "Type-only fix for the Vercel build (route/modal TS errors) \u2014 compile-time contract.",
       "verification": "`bash scripts/gate.sh` typecheck + production build: regression is an immediate compile error."
     },
     {
@@ -1468,7 +1468,7 @@
       ],
       "rootCause": "Funding action unlock UI gating. UI + wallet state.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/FuturesFundingPanel.tsx + src/components/PerpsPositions.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 71,
@@ -1483,7 +1483,7 @@
       "status": "excluded",
       "tests": [],
       "rootCause": "Progress log documentation.",
-      "exclusionReason": "Documentation/changelog only (PROGRESS.md) — no executable path ships.",
+      "exclusionReason": "Documentation/changelog only (PROGRESS.md) \u2014 no executable path ships.",
       "verification": "review gate: PROGRESS.md statements must match shipped features; documentation drift is caught in PR review, not unit tests."
     },
     {
@@ -1540,7 +1540,7 @@
       ],
       "rootCause": "Merge reliability panel layout. UI.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/dashboard/command-center/SignalFlowCommandCenter.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 75,
@@ -1558,7 +1558,7 @@
       ],
       "rootCause": "Remove DecisionPanel height constraint. Static classes.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/dashboard/command-center/SignalFlowCommandCenter.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 76,
@@ -1577,7 +1577,7 @@
       ],
       "rootCause": "Signal truth/readability audit (transparency dashboard). UI copy/layout.",
       "exclusionReason": "moot: production path removed in wave3 (deadcode deleted src/components/dashboard/EvidenceFlow.tsx + src/components/dashboard/SignalFlowTransparencyDashboard.tsx; see reports/deadcode/deleted-manifest.json batches 1-6).",
-      "verification": "tests/regression/live-source-invariants.test.ts › \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
+      "verification": "tests/regression/live-source-invariants.test.ts \u203a \"Removed production paths stay removed\" asserts the path is absent and not resurrected."
     },
     {
       "index": 77,
@@ -1598,7 +1598,7 @@
         "tests/regression/deepseek-ai.test.ts",
         "tests/regression/live-source-invariants.test.ts"
       ],
-      "rootCause": "AI analyst aligned with fused backend (V2 signal → LONG/SHORT/HOLD mapping, prompt built from factors). Prompt/allowlist covered; internal mapper is not exported.",
+      "rootCause": "AI analyst aligned with fused backend (V2 signal \u2192 LONG/SHORT/HOLD mapping, prompt built from factors). Prompt/allowlist covered; internal mapper is not exported.",
       "evidence": "buildSystemPrompt factor context test; mapping covered indirectly by signals route action mapping."
     },
     {
@@ -1678,7 +1678,7 @@
       "hash": "0ae3d131b4346a29675e318adcc2a17275659337",
       "shortHash": "0ae3d131b4",
       "date": "2026-06-12",
-      "subject": "refactor: full codebase audit — fix critical bugs, eliminate all lint errors",
+      "subject": "refactor: full codebase audit \u2014 fix critical bugs, eliminate all lint errors",
       "files": [
         "src/app/(dashboard)/api-keys/page.tsx",
         "src/app/(dashboard)/screener/page.tsx",
@@ -1721,7 +1721,7 @@
       "hash": "bd49f79edc5b3325685f7c6b732f19aa0c94e296",
       "shortHash": "bd49f79edc",
       "date": "2026-06-16",
-      "subject": "feat(dashboard): Phase 1 refactor — Bento grid layout, glassmorphism, SMC engine",
+      "subject": "feat(dashboard): Phase 1 refactor \u2014 Bento grid layout, glassmorphism, SMC engine",
       "files": [
         "promp_refactor_dashboard.md",
         "src/app/(dashboard)/dashboard/page.tsx",
@@ -1967,7 +1967,7 @@
         "tests/regression/signals-route.test.ts"
       ],
       "rootCause": "SWR server cache semantics + /api/signals returns stale immediately and revalidates in background (no user wait).",
-      "evidence": "server-cache fresh→stale→expired test + signals route stale-return/background-regen test"
+      "evidence": "server-cache fresh\u2192stale\u2192expired test + signals route stale-return/background-regen test"
     },
     {
       "index": 95,
@@ -2019,13 +2019,14 @@
         "src/lib/sosovalue.ts"
       ],
       "category": "sosovalue",
-      "status": "covered",
+      "status": "excluded",
       "tests": [
-        "tests/regression/sodex-timeouts.test.ts",
-        "tests/regression/sosovalue-cache.test.ts"
+        "tests/regression/hyperliquid-decommission.test.ts"
       ],
-      "rootCause": "Cap upstream concurrency (SoSoValue ≤5, SoDEX ≤6) and retry transient failures with bounded backoff.",
-      "evidence": "concurrency max-tracking tests + fake-timer retry test"
+      "rootCause": "Cap upstream concurrency (SoSoValue \u22645, SoDEX \u22646) and retry transient failures with bounded backoff.",
+      "evidence": "concurrency max-tracking tests + fake-timer retry test",
+      "exclusionReason": "moot: SoSoValue client decommissioned in the wave-4 Hyperliquid data migration (src/lib/sosovalue.ts is now local stubs, no network/API key); the historical cache/retry/quota behaviour cannot regress because the client no longer exists.",
+      "verification": "tests/regression/hyperliquid-decommission.test.ts asserts zero network calls + typed empty payloads; replacement market data covered by tests/regression/hyperliquid-client.test.ts"
     },
     {
       "index": 98,
@@ -2152,7 +2153,7 @@
         "tests/regression/signals-route.test.ts"
       ],
       "rootCause": "Signals route: parallel cold-start data fetches, one fetch per pair/timeframe (prune duplicates), file-cache fallback before cold start.",
-      "evidence": "signals route dedupe test asserts exactly pairs×TFs calls, no duplicates; file-cache fallback test"
+      "evidence": "signals route dedupe test asserts exactly pairs\u00d7TFs calls, no duplicates; file-cache fallback test"
     },
     {
       "index": 105,
@@ -2164,12 +2165,14 @@
         "src/lib/sosovalue.ts"
       ],
       "category": "sosovalue",
-      "status": "covered",
+      "status": "excluded",
       "tests": [
-        "tests/regression/sosovalue-cache.test.ts"
+        "tests/regression/hyperliquid-decommission.test.ts"
       ],
       "rootCause": "Smart TTL cache by data class (news 30m, ETF 2h, macro/treasury/indices 4h) + stale fallback on 429 / rate-limit code to preserve quota.",
-      "evidence": "TTL-per-class fake-timer tests + 429/402901 stale tests"
+      "evidence": "TTL-per-class fake-timer tests + 429/402901 stale tests",
+      "exclusionReason": "moot: SoSoValue client decommissioned in the wave-4 Hyperliquid data migration (src/lib/sosovalue.ts is now local stubs, no network/API key); the historical cache/retry/quota behaviour cannot regress because the client no longer exists.",
+      "verification": "tests/regression/hyperliquid-decommission.test.ts asserts zero network calls + typed empty payloads; replacement market data covered by tests/regression/hyperliquid-client.test.ts"
     },
     {
       "index": 106,
@@ -2311,7 +2314,7 @@
       "tests": [
         "tests/regression/signal-log-route.test.ts"
       ],
-      "rootCause": "Signal log feed synced with live decision: sorted board, per-pair lines, HOLD→NO TRADE.",
+      "rootCause": "Signal log feed synced with live decision: sorted board, per-pair lines, HOLD\u2192NO TRADE.",
       "evidence": "SSE test asserts sorted board + NO TRADE + confluence/regime suffix"
     },
     {
@@ -2376,6 +2379,8 @@
     "tests/regression/file-cache.test.ts",
     "tests/regression/formatting-guards.test.ts",
     "tests/regression/http-envelope.test.ts",
+    "tests/regression/hyperliquid-client.test.ts",
+    "tests/regression/hyperliquid-decommission.test.ts",
     "tests/regression/live-source-invariants.test.ts",
     "tests/regression/pair-map.test.ts",
     "tests/regression/routes-correlation-orderbook.test.ts",
@@ -2385,10 +2390,13 @@
     "tests/regression/signal-log-route.test.ts",
     "tests/regression/signals-route.test.ts",
     "tests/regression/smc-orderflow.test.ts",
-    "tests/regression/sodex-timeouts.test.ts",
-    "tests/regression/sosovalue-cache.test.ts",
     "tests/regression/strategy-config.test.ts",
     "tests/regression/strategy-engine.test.ts",
     "tests/regression/thinking-framework.test.ts"
-  ]
+  ],
+  "counts": {
+    "covered": 78,
+    "partially": 1,
+    "excluded": 38
+  }
 }

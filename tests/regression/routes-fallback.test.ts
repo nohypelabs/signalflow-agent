@@ -209,7 +209,7 @@ describe('Balance route: perps positions endpoint (commit 046)', () => {
     });
     const addr = '0x' + 'ab'.repeat(20);
     const body = await bodyOf(await balanceGET(new NextRequest(`http://localhost/api/balance?address=${addr}`)));
-    expect(body.data?.source).toBe('SoDEX Perps');
+    expect(body.data?.source).toBe('Hyperliquid');
     expect(body.data?.positions).toHaveLength(1);
     expect(body.data?.blockTime).toBe(111);
     expect(perpsMocks.getPerpsPositions).toHaveBeenCalledWith(addr);

@@ -4,17 +4,7 @@
  * Each module fetches independently so failures don't cascade.
  */
 
-import {
-  getETFSummary,
-  getMacroEvents,
-  getBTCTreasuries,
-  getBTCPurchaseHistory,
-  getMarketSnapshot,
-  getIndexSnapshot,
-  getNewsHot,
-  getCurrencies,
-} from "@/lib/sosovalue";
-import type { ETFSummaryItem, MarketSnapshot, NewsItem, MacroEvent, BTCPurchaseHistory } from "@/lib/sosovalue";
+import type { MarketSnapshot } from "@/lib/sosovalue";
 import { getKlines as getSodexKlines, getOrderbook, getTickers } from "@/lib/sodex";
 import type { OrderBook, SoDEXKline } from "@/lib/sodex-types";
 import { pairToSodexSymbol, SUPPORTED_SIGNAL_PAIRS } from "@/lib/pair-map";
@@ -75,43 +65,26 @@ export async function fetchSignals(
   }
 
   // Default: confluence V3 (unified)
-  const [currencies, etfSummary, macroEvents, btcTreasuries, hotNews] = await Promise.all([
-    getCurrencies().catch(() => []),
-    getETFSummary("BTC", "US", 5).catch(() => []),
-    getMacroEvents().catch(() => []),
-    getBTCTreasuries().catch(() => []),
-    getNewsHot(1, 20).catch(() => ({ list: [], page: 1, page_size: 20, total: 0 })),
-  ]);
-
-  const btc = currencies.find((c) => c.symbol.toLowerCase() === "btc");
-  const eth = currencies.find((c) => c.symbol.toLowerCase() === "eth");
-  const sol = currencies.find((c) => c.symbol.toLowerCase() === "sol");
-  const newsList = "list" in hotNews ? hotNews.list : [];
-
-  const topTickers = (btcTreasuries as { ticker: string; name: string }[]).slice(0, 5);
-  const [purchaseHistory, btcIndex, ethIndex] = await Promise.all([
-    Promise.all(topTickers.map((t) =>
-      withTimeout(getBTCPurchaseHistory(t.ticker, 30).catch(() => []), 5_000, [] as BTCPurchaseHistory[]),
-    )).then((r) => r.flat()),
-    withTimeout(getIndexSnapshot("BTC").catch(() => null), 5_000, null),
-    withTimeout(getIndexSnapshot("ETH").catch(() => null), 5_000, null),
-  ]);
-
-  const snapshotCoins = [btc, eth, sol].filter(Boolean);
-  const snapshotResults = await Promise.all(
-    snapshotCoins.map((c) =>
-      withTimeout(
-        getMarketSnapshot(c!.currency_id).then((s) => ({ id: c!.currency_id, s })),
-        5_000, null,
-      ).catch(() => null),
-    ),
-  );
-  const snapshots: Record<string, MarketSnapshot> = {};
-  for (const r of snapshotResults) {
-    if (r) snapshots[r.id] = r.s;
+  // Market data: Hyperliquid (wave-4 migration). SoSoValue fundamentals were
+  // decommissioned; fundamental factor scores degrade to neutral.
+  const tickers = await getTickers().catch(() => []);
+  const snapshotMap = new Map<string, MarketSnapshot>();
+  for (const ticker of tickers) {
+    const base = ticker.symbol.match(/^v(\w+)_vUSDC$/)?.[1] ?? ticker.symbol;
+    snapshotMap.set(base, {
+      price: Number(ticker.lastPx) || 0,
+      change_pct_24h: ticker.changePct || 0,
+      turnover_24h: Number(ticker.quoteVolume) || 0,
+      marketcap: 0,
+      high_24h: Number(ticker.highPx) || 0,
+      low_24h: Number(ticker.lowPx) || 0,
+      ath: 0,
+      down_from_ath: "—",
+      marketcap_rank: 0,
+    });
   }
 
-  // Fetch SoDEX klines
+  // Hyperliquid klines (1H primary + 4H/1D confluence).
   const klinesMap = new Map<string, SoDEXKline[]>();
   const klinesMap4H = new Map<string, SoDEXKline[]>();
   const klinesMap1D = new Map<string, SoDEXKline[]>();
@@ -135,19 +108,9 @@ export async function fetchSignals(
     }),
   );
 
-  const snapshotMap = new Map<string, MarketSnapshot>();
-  if (btc && snapshots[btc.currency_id]) snapshotMap.set("BTC", snapshots[btc.currency_id]);
-  if (eth && snapshots[eth.currency_id]) snapshotMap.set("ETH", snapshots[eth.currency_id]);
-  if (sol && snapshots[sol.currency_id]) snapshotMap.set("SOL", snapshots[sol.currency_id]);
-
   const v2Signals = generateSignalsV2({
     pairs: SUPPORTED_SIGNAL_PAIRS,
     klinesMap,
-    news: newsList as NewsItem[],
-    etfSummary: etfSummary as ETFSummaryItem[],
-    macroEvents: macroEvents as MacroEvent[],
-    btcTreasuries: btcTreasuries as { ticker: string; name: string }[],
-    purchaseHistory,
     snapshots: snapshotMap,
     tradingType: tradingType ?? undefined,
     typeProfiles: strategyConfig.typeProfiles,
@@ -155,19 +118,13 @@ export async function fetchSignals(
 
   const v2Signals4H = generateSignalsV2({
     pairs: SUPPORTED_SIGNAL_PAIRS, klinesMap: klinesMap4H,
-    news: newsList as NewsItem[], etfSummary: etfSummary as ETFSummaryItem[],
-    macroEvents: macroEvents as MacroEvent[],
-    btcTreasuries: btcTreasuries as { ticker: string; name: string }[],
-    purchaseHistory, snapshots: snapshotMap,
+    snapshots: snapshotMap,
     tradingType: tradingType ?? undefined, typeProfiles: strategyConfig.typeProfiles,
   });
 
   const v2Signals1D = generateSignalsV2({
     pairs: SUPPORTED_SIGNAL_PAIRS, klinesMap: klinesMap1D,
-    news: newsList as NewsItem[], etfSummary: etfSummary as ETFSummaryItem[],
-    macroEvents: macroEvents as MacroEvent[],
-    btcTreasuries: btcTreasuries as { ticker: string; name: string }[],
-    purchaseHistory, snapshots: snapshotMap,
+    snapshots: snapshotMap,
     tradingType: tradingType ?? undefined, typeProfiles: strategyConfig.typeProfiles,
   });
 
@@ -227,14 +184,14 @@ export async function fetchSignals(
   }));
   const signals = applyConfluenceStrategyPolicy(baseSignals, strategyConfig);
 
-  // Build dimensions
+  // Build dimensions (fundamentals neutral: SoSoValue decommissioned in wave 4)
   function buildDimensions(snap: MarketSnapshot | undefined) {
     return {
-      etfFlow: scoreETF(etfSummary as ETFSummaryItem[]),
-      sentiment: scoreSentiment(newsList as NewsItem[]),
-      macro: scoreMacro(macroEvents as MacroEvent[]),
+      etfFlow: scoreETF([]),
+      sentiment: scoreSentiment([]),
+      macro: scoreMacro([]),
       momentum: snap ? scoreMomentum(snap) : { score: 50, detail: "No price data" },
-      treasury: scoreTreasury(btcTreasuries as { ticker: string; name: string }[], purchaseHistory),
+      treasury: scoreTreasury([], []),
     };
   }
 
@@ -246,8 +203,7 @@ export async function fetchSignals(
 
   for (const signal of signals) {
     const coin = signal.pair.split("/")[0];
-    const snap = snapshots[coin.toLowerCase()] ?? undefined;
-    const dims = buildDimensions(snap);
+    const dims = buildDimensions(snapshotMap.get(coin));
     const weighted = dynamicWeightScore(dims);
 
     dimensionsMap[coin] = dims;
@@ -261,11 +217,12 @@ export async function fetchSignals(
     engine: "v3",
     signals,
     sources: {
-      etf: (etfSummary as ETFSummaryItem[]).length > 0,
-      macro: (macroEvents as MacroEvent[]).length > 0,
-      treasuries: (btcTreasuries as { ticker: string; name: string }[]).length > 0,
-      news: (newsList as NewsItem[]).length > 0,
-      snapshots: Object.keys(snapshots).length,
+      marketData: "hyperliquid",
+      etf: false,
+      macro: false,
+      treasuries: false,
+      news: false,
+      snapshots: snapshotMap.size,
       sodexKlines: klinesMap.size,
     },
     dimensions: dimensionsMap,
@@ -326,37 +283,35 @@ export async function fetchOrderbook(symbol: string, limit: number) {
 
 // ─── External Data ───
 
-export async function fetchEtfFlow(symbol?: string, country?: string, limit?: number) {
-  return getETFSummary(symbol ?? "BTC", country ?? "US", limit ?? 30);
+export async function fetchEtfFlow(_symbol?: string, _country?: string, _limit?: number) {
+  // SoSoValue decommissioned in wave 4 — ETF flow data is unavailable.
+  return [];
 }
 
 export async function fetchMacroEvents() {
-  return getMacroEvents();
+  // SoSoValue decommissioned in wave 4 — macro events are unavailable.
+  return [];
 }
 
 export async function fetchNews(page: number, pageSize: number) {
-  return getNewsHot(page, pageSize);
+  // SoSoValue decommissioned in wave 4 — news is unavailable.
+  return { list: [], page, page_size: pageSize, total: 0 };
 }
 
 export async function fetchPerformance() {
-  const currencies = await getCurrencies().catch(() => []);
-  const coins = ["btc", "eth", "sol"];
-
-  const results = await Promise.all(
-    coins.map(async (coin) => {
-      const c = currencies.find((cu) => cu.symbol.toLowerCase() === coin);
-      if (!c) return null;
-      const snap = await getMarketSnapshot(c.currency_id).catch(() => null);
-      if (!snap) return null;
+  const tickers = await getTickers().catch(() => []);
+  const wanted = ["BTC", "ETH", "SOL"];
+  return tickers
+    .map((ticker) => {
+      const base = ticker.symbol.match(/^v(\w+)_vUSDC$/)?.[1] ?? ticker.symbol;
+      if (!wanted.includes(base)) return null;
       return {
-        symbol: coin.toUpperCase(),
-        price: snap.price ?? 0,
-        change24h: snap.change_pct_24h ?? 0,
+        symbol: base,
+        price: Number(ticker.lastPx) || 0,
+        change24h: ticker.changePct || 0,
       };
     })
-  );
-
-  return results.filter((r): r is { symbol: string; price: number; change24h: number } => r !== null);
+    .filter((r): r is { symbol: string; price: number; change24h: number } => r !== null);
 }
 
 // ─── System Data Aggregator ───

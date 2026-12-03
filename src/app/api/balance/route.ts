@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
       positions: data.positions ?? [],
       blockTime: data.blockTime,
       blockHeight: data.blockHeight,
-      source: "SoDEX Perps",
+      source: "Hyperliquid",
     });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Balance fetch failed";

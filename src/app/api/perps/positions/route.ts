@@ -21,10 +21,10 @@ export async function GET(req: Request) {
 
   try {
     const data = await getPerpsPositions(address, accountID);
-    return jsonNoCache({ ...data, source: "SoDEX Perps", readOnly: true });
+    return jsonNoCache({ ...data, source: "Hyperliquid", readOnly: true });
   } catch (error) {
     return jsonNoCache(
-      { error: error instanceof Error ? error.message : "SoDEX perps positions fetch failed" },
+      { error: error instanceof Error ? error.message : "Hyperliquid positions fetch failed" },
       { status: 502 },
     );
   }

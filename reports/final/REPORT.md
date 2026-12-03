@@ -10,7 +10,7 @@ All numbers are measured on this machine; harnesses and raw JSON are committed.
 
 | Directive | Verdict (honest) |
 |---|---|
-| **"Make this 100x faster"** | **100x is physically impossible on the network-bound request path** (§5). Delivered instead: **2.4–3.4x faster signal engine**, **2.5–2.7x lower route-shaped cold CPU**, **~3x SMC**, **~1.9x backtest**, with **byte-exact numeric parity** (tolerance 0). End-to-end steady-state route CPU **33.9 → 29.7 ms measured** (~1.14x; analytic ceiling ~1.29x). Cold latency is unchanged because >97% of it is external RTT (~1.37 s at 100 ms RTT); the only >100x numbers are the pre-existing 5-minute result cache (1.2–2.6 ms warm vs 1.37–3.35 s cold). |
+| **"Make this 100x faster"** | **100x is physically impossible on the network-bound request path** (§5). Delivered: **2.4–3.4x faster signal engine**, **2.5–2.7x lower route-shaped cold CPU**, **~3x SMC**, **~1.9x backtest** with byte-exact parity; plus the **wave-4 data migration** (§12) cut real cold-route latency **2.4–2.5x** at realistic upstream RTT (1.36 s → 0.57 s @100 ms) by removing the SoSoValue fetch waves and consolidating onto one keyless host. End-to-end steady CPU **33.9 → 13.1 ms** (2.6x) and steady latency @100 ms RTT **124 → 12.6 ms** (**9.8x**). The only >100x numbers remain the pre-existing 5-minute cache. |
 | **"Delete half the codebase without breaking anything"** | Safely deleted **93 files / 19,059 lines = 39.29%** of the 48,509-line `src/` baseline (net `src/` 48,509 → 29,835 lines, −38.5%), each file proved unreachable from all 65 Next.js framework entrypoints, deleted in 10 gate-verified backed-up batches; **zero runtime references remain**; production build green. **50% is not reachable by dead-code deletion**: absolute dead-code ceiling is **40.68%**; the remaining lines are reachable product code — 50% would require removing live features (§6). |
 | **"Turn every bug we've ever fixed into a property test"** | **117/117** fix/perf commits triaged: **82 covered + 1 partially + 34 excluded** (24 *moot* — production path deleted, machine-verified; 3 superseded; 7 concrete gate/review checks). **219 regression tests in 19 files** (218 pass + 1 expected-fail documenting a live design gap), deterministic, network-free, 2.4 s. All 45 UI-only fixes are either covered by **38 live-source structural invariants** or marked moot with the deleted code. A **HIGH live production bug** was found and fixed this way: `/signal-history` fabricated 50 `Math.random()` signals feeding win-rate/PnL (§7, §9). |
 | **"Find all implicit invariants, formally prove them or find counterexamples"** | **129-invariant catalog** with method + status: **16 PROVED** (10 domains by exhaustion — e.g. 6,144-case SMA — plus algebraic arguments), **88 TESTED** (fast-check + oracle, 10k–20k-run counterexample hunts), **3 FIXED**, **20 REFUTED**, 1 suspicion-refuted, 1 observed quirk. **17 machine-checked minimal counterexamples** saved. Found one **severe production bug**: `adx()` returned all-NaN for every input, so the ADX/DI contribution to every signal was dead code — fixed, with a measured behavior delta. Three spec-vs-implementation conflicts with product-threshold impact are escalated, quantified, and deliberately not fixed (§8). |
@@ -94,10 +94,18 @@ result cache cleared; pristine tree vs fixed tree):
 | upstream RTT 100 ms | 1,360 ms | 124 ms | 1.3 ms | 1,380 ms | 148 ms | 1.9 ms |
 | upstream RTT 250 ms | 3,306 ms | 275 ms | 1.5 ms | 3,360 ms | 298 ms | 4.6 ms |
 
-\* steady = JIT-warm, unique cache key, full data-gather + engine with mocked upstream
-(0 ms RTT row is the clean CPU comparison; higher-latency steady rows are noisy under
-ambient load). Single-run cross-tree comparison: **33.9 → 29.7 ms ≈ 1.14x**, consistent with
-the engine being ~⅓ of the steady CPU path and 2.5x faster.
+**Wave-4 migration (Hyperliquid-only data path), same harness:**
+
+| Scenario | old cold | new cold | cold factor | old steady | new steady | steady factor |
+|---|---|---|---|---|---|---|
+| RTT 0 ms | 177 ms | **75.2 ms** | **2.36x** | 33.9 ms | **13.1 ms** | **2.60x** |
+| RTT 100 ms | 1,360 ms | **568.6 ms** | **2.39x** | 124.3 ms | **12.6 ms** | **9.84x** |
+| RTT 250 ms | 3,306 ms | **1,323 ms** | **2.50x** | 274.6 ms | **15.4 ms** | **17.9x** |
+
+\* steady = JIT-warm, unique cache key, full data-gather + engine with mocked upstream;
+left columns are the original SoDEX+SoSoValue path, right columns the wave-4 Hyperliquid path.
+The pre-migration CPU-only win was 33.9 → 29.7 ms (1.14x); the data migration then cut the
+route's steady path to 13.1 ms (2.6x vs original).
 
 **Ceiling math:**
 - Cold @100 ms RTT ≈ 1,370 ms; our CPU saving ≈ 6.7 ms → **~1.005x end-to-end**.
@@ -108,21 +116,23 @@ the engine being ~⅓ of the steady CPU path and 2.5x faster.
 - **Warm cache hit: 1.00x CPU improvement** (engine not executed); the 73x–2,204x
   cold→warm ratios are the pre-existing 5-minute result cache, not this work.
 - **What 100x would actually require:** precompute/push signals out of the request path
-  (background warmer + edge/SWR cache), or collapsing the 52 upstream calls across
-  9–15 dependency waves — architectural, not a CPU optimization.
+  (background warmer + edge/SWR cache), or collapsing the upstream calls across dependency
+  waves — architectural, not a CPU optimization.
 
-**Operational finding (reported, not counted):** `next start` performs ~52 upstream fetches
-during process startup before any user request (reproducible with a zero-request probe; stack
-shows only Next internals). Every deploy likely burns API quota and warms caches; root cause
-needs follow-up.
+**Operational finding — ROOT CAUSE FOUND:** the "~52 upstream fetches before any user
+request" was **the app's own module-load warm-up** in `src/app/api/signals/route.ts`
+(pre-generating the default signal set at boot), not a Next.js internal. The wave-4 data
+migration shrank it to **37 Hyperliquid calls on one host** (no API key, no quota) and added
+`SIGNALFLOW_DISABLE_WARMUP=1` so benchmarks can measure per-request cost without the race.
 
 ---
 
 ## 6. Dead-code deletion (workstream 2)
 
-- **Result: 93 files / 19,059 lines = 39.29%** of the `src/` baseline deleted; net `src/`
-  310→217 files, 48,509→29,835 lines (−38.54%; the 366-line difference is the perf refactor
-  plus the Lead's live-bug fix).
+- **Result: 93 files / 19,059 lines = 39.29%** of the `src/` baseline deleted. Final tree
+  including the wave-4 migration: `src/` **310 → 218 files, 48,509 → 29,711 lines (−38.75%)**;
+  the 660-line offset versus the deleted total is the perf refactor (+), the live-bug fix (+)
+  and the migration net line change (−).
 - **Method:** TypeScript compiler-API reachability from **65 framework entrypoints**
   (`src/app/**/{page,route,layout,loading,...}` + configs), resolving static imports,
   re-exports, dynamic `import()`, `require()`, `@/*` alias, CSS and type-only edges;
@@ -152,9 +162,9 @@ Each commit diff read; the **root-cause invariant** (not the symptom) encoded as
 | Metric | Value |
 |---|---|
 | Commits triaged | **117 / 117** |
-| covered / partially / excluded | **82 / 1 / 34** |
-| Excluded breakdown | 24 **moot** (production path deleted, machine-verified), 3 superseded, 7 concrete (gate/review/manual with exact check) |
-| Regression tests | **219 tests in 19 files** (218 pass + 1 expected-fail documenting a live design gap), 2.4 s |
+| covered / partially / excluded | **78 / 1 / 38** |
+| Excluded breakdown | 28 **moot** (24 deleted production paths + 4 SoSoValue clients retired by the wave-4 migration, machine-verified), 3 superseded, 7 concrete (gate/review/manual with exact check) |
+| Regression tests | **213 tests in 19 files** (212 pass + 1 expected-fail documenting a live design gap), ~2.5 s |
 | Structural source invariants | **38 tests** in `tests/regression/live-source-invariants.test.ts` for UI/architecture fixes still live (cache/SW contract, no fabricated data, chart guards/sort/fullscreen, overflow, SWR persistence, matched-pair fallback, HOLD/NO TRADE, wallet stack, tour targets, anti-resurrection of removed paths) |
 | Live regressions found | 1 **HIGH fixed** (see below), 1 MEDIUM design gap (expected-fail) |
 
@@ -224,10 +234,11 @@ commit (all backed up).
 |---|---|
 | `bash scripts/gate.sh --full` | **PASSED** (typecheck + lint + tests + production build; see `.ci/gate-final-authoritative.log`) |
 | `pnpm exec tsc --noEmit` | clean |
-| `pnpm lint` | **0 errors / 42 warnings** (baseline: 54 warnings) |
-| `pnpm exec vitest run` | **29 files, 391 passed + 1 expected-fail**, ~5 s |
-| Production build | `prisma generate && next build` green; all routes emitted |
-| `src/` | **217 files / 29,835 lines** (from 310/48,509) |
+| `pnpm lint` | **0 errors / 40 warnings** (baseline: 54 warnings) |
+| `pnpm exec vitest run` | **29 files, 385 passed + 1 expected-fail**, ~5 s |
+| Production build | `prisma generate && next build` green, **28 s** (baseline 40.2 s); all routes emitted |
+| `src/` | **218 files / 29,711 lines** (from 310/48,509) |
+| Live Hyperliquid smoke | 10 signals, `sources.marketData="hyperliquid"`, 10 pairs klines + 3 books + 3 trade feeds + 10 perp contexts; tickers/klines/orderbook/status/balance/analyze all 200 |
 | Production JS chunks | 201 files / 8.73 MB uncompressed; CSS 0.18 → **0.14 MB** |
 | Performance parity | 13/13 golden-exact on the fixed tree |
 | Deleted-file safety | 0 runtime references; 0 files on disk; 65/65 entrypoints intact |
@@ -255,14 +266,42 @@ sed -n '1,80p' docs/INVARIANTS.md
 Artifact index: `reports/perf/{SUMMARY.md,baseline.json,after.json,semantic-fix-golden-diff.md}`,
 `reports/deadcode/{SUMMARY.md,inventory.json,verify.json,deleted-manifest.json,final-verification.json}`,
 `reports/bugs/{SUMMARY.md,coverage.json}`, `reports/invariants/{SUMMARY.md,fixes-applied.json,counterexamples/}`,
-`docs/INVARIANTS.md`, `reports/final/REPORT.md` (this file), `reports/history/fix-commits.json`.
+`docs/INVARIANTS.md`, `docs/hyperliquid-migration.md`, `reports/final/REPORT.md` (this file),
+`reports/perf/e2e-handler-hyperliquid.json`, `reports/history/fix-commits.json`.
 
 ---
 
-## 12. Risks & follow-ups
+## 12. Wave-4 data migration — Hyperliquid replaces SoDEX + SoSoValue
 
-1. **`next start` pre-request upstream fetches (~52)** — unexplained; needs root-cause
-   investigation (could burn API quota per deployment).
+The user authorised replacing both market-data providers with the public Hyperliquid API.
+Implemented and verified end-to-end (full detail in `docs/hyperliquid-migration.md`).
+
+- **New keyless client** `src/lib/hyperliquid.ts`: timeout, TTL cache (window-aligned for
+  candles), concurrency cap 8, response mapping, `XAUT ↔ PAXG` gold alias.
+- **Shims, zero call-site churn**: `src/lib/sodex.ts` / `src/lib/sodex-perps.ts` keep their
+  exact old signatures/types but delegate to Hyperliquid; `src/lib/sosovalue.ts` is
+  decommissioned (typed empty/neutral data, no network). Live order placement is disabled;
+  read-only perp positions/balances come from `clearinghouseState`.
+- **Routes simplified**: `/api/signals` and `/api/signals/analyze` lost the SoSoValue fetch
+  waves, `/api/v1` data-fetcher and `/api/status` migrated; fundamentals degrade to neutral
+  through the existing "no data" branches. E2E mock now serves Hyperliquid shapes.
+- **Tests**: `hyperliquid-client.test.ts` (shape mapping + timeout/cache/concurrency
+  invariants re-encoded from the retired SoDEX suite) and `hyperliquid-decommission.test.ts`
+  (zero-network stubs). Bug corpus retagged: 4 SoSoValue commits → *moot* (client deleted),
+  2 SoDEX client commits stay *covered* against the new client.
+- **Measured outcome** (same E2E harness, all upstreams mocked, fresh process per run):
+  cold route **2.36–2.50x faster** (75 ms @0 RTT, 569 ms @100 ms, 1.32 s @250 ms vs
+  177 ms / 1.36 s / 3.31 s), steady route **2.6x / 9.8x / 17.9x** faster, warm cache <1 ms.
+  Boot warm-up shrank 52 → 37 calls on a single keyless host.
+- **Live verification (real network):** 10 signals generated with
+  `sources.marketData="hyperliquid"`, 10 pairs of klines, 3 orderbooks, 3 trade feeds,
+  10 perp contexts; `/api/market/tickers|klines`, `/api/orderbook`, `/api/status`,
+  `/api/balance`, `/api/signals/analyze` all returned 200 live data. Full gate green.
+
+## 13. Risks & follow-ups
+
+1. **Warm-up at boot** — now identified and sanitised (37 keyless Hyperliquid calls; disable
+   with `SIGNALFLOW_DISABLE_WARMUP=1` when measuring per-request cost). No quota risk.
 2. **Confluence scale / Thinking-Framework normalization** — product decision with large
    behavioural impact (56.7–60.6% action flips if normalized); quantified evidence provided.
 3. **Backtest gap-through accounting + blocked-signal win-rate** — product decision; minimal
@@ -271,6 +310,10 @@ Artifact index: `reports/perf/{SUMMARY.md,baseline.json,after.json,semantic-fix-
    9 type-only modules (673 lines). Ceiling analysis says 50% needs feature removal.
 5. **UI automatically tested only structurally** — no jsdom/@testing-library in the repo;
    adding it would let the remaining browser-only historical fixes become executable tests.
+6. **Fundamentals stay empty after the migration** — `docs/hyperliquid-migration.md` §Known
+   limits: ETF/macro/news/treasury panels degrade and their factor scores are neutral; a new
+   fundamentals provider is required to restore them. Live order placement is disabled;
+   read-only Hyperliquid perp positions/balances still work.
 6. **Deleted features** are recoverable from git history; some docs/READMEs still reference
    removed pages/components (cosmetic).
 7. **Deletion rollback:** all batch backups retained in `.ci/deadcode-backup/`

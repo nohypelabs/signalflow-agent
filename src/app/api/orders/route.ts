@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
 
     const response = {
       success: true,
-      source: "SoDEX Perps",
+      source: "Hyperliquid",
       symbol: perpsSymbol,
       side: order.side,
       type: order.type,

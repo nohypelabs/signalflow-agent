@@ -1,5 +1,20 @@
-const MAINNET_PERPS = "https://mainnet-gw.sodex.dev/api/v1/perps";
-const TESTNET_PERPS = "https://testnet-gw.sodex.dev/api/v1/perps";
+// SoDEX perps compatibility shim (wave-4 data migration).
+//
+// Read-only market/account data is served by Hyperliquid:
+//   - perp tickers + funding + open interest ← metaAndAssetCtxs
+//   - orderbook ← l2Book
+//   - positions ← clearinghouseState (public read for any EVM address)
+//
+// Authenticated execution (place/cancel) remains SoDEX-specific and is disabled;
+// the trading UI is not reachable in this build (pages redirect to /signals).
+
+import {
+  getHyperliquidClearinghouseState,
+  getHyperliquidMarketContext,
+  getHyperliquidOrderbook,
+  getHyperliquidPerpContexts,
+  hlCoinFromSymbol,
+} from "./hyperliquid";
 
 export interface SoDEXPerpsTicker {
   symbol: string;
@@ -55,261 +70,153 @@ export interface SoDEXPerpsPositions {
   positions: SoDEXPerpsPosition[];
 }
 
-function perpsBaseUrl(): string {
-  return process.env.SODEX_NETWORK === "testnet" ? TESTNET_PERPS : MAINNET_PERPS;
+export interface PerpsOrderParams {
+  accountID: number;
+  symbolID: number;
+  clOrdID?: string;
+  side: 1 | 2;
+  type: 1 | 2 | 3 | 4;
+  quantity: string;
+  price?: string;
+  stopPrice?: string;
+  reduceOnly?: boolean;
+  positionSide: 1 | 2 | 3;
+  timeInForce?: 1 | 2 | 3 | 4;
 }
 
-async function perpsFetch<T>(
-  path: string,
-  params?: Record<string, string | undefined>,
-): Promise<T> {
-  const url = new URL(`${perpsBaseUrl()}${path}`);
-  Object.entries(params ?? {}).forEach(([key, value]) => {
-    if (value !== undefined) url.searchParams.set(key, value);
-  });
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8_000);
-
-  const response = await fetch(url.toString(), {
-    headers: { Accept: "application/json" },
-    cache: "no-store",
-    signal: controller.signal,
-  }).finally(() => clearTimeout(timeout));
-  const body = await response.json().catch(() => null) as {
-    code?: number;
-    error?: string;
-    message?: string;
-    data?: T;
-  } | null;
-
-  if (!response.ok || !body || body.code !== 0 || body.data === undefined) {
-    throw new Error(
-      body?.error || body?.message || `SoDEX Perps ${response.status}`,
-    );
-  }
-
-  return body.data;
+export interface PerpsOrderResponse {
+  orderID?: string;
+  status?: string;
+  [key: string]: unknown;
 }
 
+const LIVE_EXECUTION_DISABLED =
+  "Perps order execution is unavailable: SoDEX was replaced by read-only Hyperliquid data (wave 4).";
+
+function toFinite(value: string | number | null | undefined, fallback = 0): number {
+  const n = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+/** "vBTC_vUSDC" | "BTC/USDC" | "BTC-USD" → "BTC-USD" */
 export function toPerpsSymbol(symbol: string): string {
-  const normalized = symbol.trim().toUpperCase();
-  if (!normalized) throw new Error("SoDEX perps symbol is required");
-
-  if (normalized.includes("-")) {
-    const [base] = normalized.split("-");
-    return `${base}-USD`;
-  }
-
-  const [rawBase, quote] = normalized.split(/[_/]/);
-  const base = quote === "VUSDC" && rawBase.startsWith("V")
-    ? rawBase.slice(1)
-    : rawBase;
-  if (!base) throw new Error("SoDEX perps symbol is invalid");
-
-  return `${base}-USD`;
+  const trimmed = symbol.trim();
+  if (!trimmed) throw new Error("Perps symbol is required");
+  if (trimmed.includes("-")) return `${trimmed.split("-")[0].toUpperCase()}-USD`;
+  const coin = hlCoinFromSymbol(trimmed) ?? trimmed.replace(/^v/i, "").toUpperCase();
+  return `${coin}-USD`;
 }
 
 export function perpsBaseSymbol(symbol: string): string {
   return toPerpsSymbol(symbol).split("-")[0];
 }
 
-export function getPerpsTickers(symbol?: string) {
-  return perpsFetch<SoDEXPerpsTicker[]>(
-    "/markets/tickers",
-    symbol ? { symbol: toPerpsSymbol(symbol) } : undefined,
-  );
+function toPerpsTicker(coin: string, ctx: {
+  markPx: string;
+  prevDayPx: string;
+  oraclePx: string;
+  dayBaseVlm: string;
+  dayNtlVlm: string;
+  funding: string;
+  openInterest: string;
+}): SoDEXPerpsTicker {
+  const now = Date.now();
+  const mark = toFinite(ctx.markPx);
+  const prevDay = toFinite(ctx.prevDayPx, mark);
+  const oracle = toFinite(ctx.oraclePx, mark);
+  const change = mark - prevDay;
+  return {
+    symbol: `${coin}-USD`,
+    lastPx: String(mark),
+    openPx: String(prevDay),
+    highPx: String(Math.max(mark, prevDay, oracle)),
+    lowPx: String(Math.min(mark, prevDay, oracle)),
+    volume: String(ctx.dayBaseVlm ?? "0"),
+    quoteVolume: String(ctx.dayNtlVlm ?? "0"),
+    change: String(Number(change.toFixed(8))),
+    changePct: prevDay > 0 ? Number(((change / prevDay) * 100).toFixed(4)) : 0,
+    askPx: String(toFinite(ctx.markPx)),
+    askSz: "0",
+    bidPx: String(toFinite(ctx.markPx)),
+    bidSz: "0",
+    openTime: now - 86_400_000,
+    closeTime: now,
+    fundingRate: String(ctx.funding ?? "0"),
+    // Hyperliquid charges funding every hour.
+    nextFundingTime: Math.ceil(now / 3_600_000) * 3_600_000,
+    indexPrice: String(oracle),
+    markPrice: String(mark),
+    openInterest: String(ctx.openInterest ?? "0"),
+  };
 }
 
-export function getPerpsOrderbook(symbol: string, limit?: number) {
-  const perpsSymbol = toPerpsSymbol(symbol);
-  return perpsFetch<SoDEXPerpsOrderBook>(
-    `/markets/${encodeURIComponent(perpsSymbol)}/orderbook`,
-    limit ? { limit: String(limit) } : undefined,
-  );
+export async function getPerpsTickers(symbol?: string): Promise<SoDEXPerpsTicker[]> {
+  const rows = await getHyperliquidPerpContexts(symbol);
+  return rows.map(({ coin, ctx }) => toPerpsTicker(coin, ctx));
 }
 
-export function getPerpsPositions(userAddress: string, accountID?: number) {
-  return perpsFetch<SoDEXPerpsPositions>(
-    `/accounts/${encodeURIComponent(userAddress)}/positions`,
-    accountID !== undefined ? { accountID: String(accountID) } : undefined,
-  );
+export async function getPerpsOrderbook(symbol: string, limit?: number): Promise<SoDEXPerpsOrderBook> {
+  const book = await getHyperliquidOrderbook(symbol, limit ?? 20);
+  return {
+    blockTime: book.lastUpdateId,
+    blockHeight: 0,
+    updateID: book.lastUpdateId,
+    bids: book.bids,
+    asks: book.asks,
+  };
 }
 
-// ── Authenticated perps trading ──────────────────────────
+export async function getPerpsPositions(
+  userAddress: string,
+  _accountID?: number,
+): Promise<SoDEXPerpsPositions> {
+  const [state, market] = await Promise.all([
+    getHyperliquidClearinghouseState(userAddress),
+    getHyperliquidMarketContext(),
+  ]);
 
-export interface PerpsOrderParams {
-  accountID: number;
-  symbolID: number;
-  clOrdID?: string;
-  side: 1 | 2;           // 1 = buy, 2 = sell
-  type: 1 | 2 | 3 | 4;  // 1 = limit, 2 = market, 3 = stop_market, 4 = take_profit_market
-  quantity: string;
-  price?: string;
-  stopPrice?: string;
-  reduceOnly?: boolean;
-  positionSide: 1 | 2 | 3; // 1 = long, 2 = short, 3 = both (hedge mode)
-  timeInForce?: 1 | 2 | 3 | 4; // 1 = GTC, 2 = IOC, 3 = FOK, 4 = post_only
+  const positions: SoDEXPerpsPosition[] = (state.assetPositions ?? []).map(({ position }) => {
+    const size = toFinite(position.szi);
+    const mark = toFinite(market.byCoin.get(position.coin)?.markPx, 0);
+    return {
+      symbol: `${position.coin}-USD`,
+      side: size >= 0 ? "LONG" : "SHORT",
+      positionSide: size >= 0 ? "LONG" : "SHORT",
+      quantity: String(Math.abs(size)),
+      size: String(Math.abs(size)),
+      positionAmt: String(size),
+      entryPrice: position.entryPx ?? undefined,
+      markPrice: mark > 0 ? String(mark) : undefined,
+      liquidationPrice: position.liquidationPx ?? undefined,
+      unrealizedPnl: position.unrealizedPnl ?? undefined,
+      unrealizedPnL: position.unrealizedPnl ?? undefined,
+      leverage: position.leverage?.value,
+      marginMode: position.leverage?.type ?? "cross",
+      marginUsed: position.marginUsed,
+      positionValue: position.positionValue,
+      returnOnEquity: position.returnOnEquity,
+    };
+  });
+
+  return {
+    blockTime: state.time ?? Date.now(),
+    blockHeight: 0,
+    positions,
+  };
 }
 
-interface PerpsOrderResponse {
-  orderID?: string;
-  status?: string;
-  [key: string]: unknown;
-}
+// ── execution (disabled in wave 4) ───────────────────────
 
-/**
- * Place a perps order on SoDEX.
- *
- * Auth headers required by SoDEX perps API:
- * - X-API-Key: API key name string
- * - X-API-Sign: 0x01 prefix + 65-byte EIP-712 signature
- * - X-API-Nonce: monotonic Unix ms timestamp
- *
- * The signing domain is { name: "futures", version: "1", chainId: 286623 }.
- * The signed struct is ExchangeAction { payloadHash, nonce }
- * where payloadHash = keccak256(compactJSON({type, params})).
- */
 export async function placePerpOrder(
-  params: PerpsOrderParams,
-  auth: { apiKeyName: string; apiKeyPrivate: string },
+  _params: PerpsOrderParams,
+  _auth: { apiKeyName: string; apiKeyPrivate: string },
 ): Promise<PerpsOrderResponse> {
-  const url = `${perpsBaseUrl()}/trade/orders`;
-
-  const orderBody = {
-    accountID: params.accountID,
-    symbolID: params.symbolID,
-    orders: [
-      {
-        clOrdID: params.clOrdID ?? `sf-${Date.now()}`,
-        modifier: 1,
-        side: params.side,
-        type: params.type,
-        timeInForce: params.timeInForce ?? (params.type === 2 ? 3 : 1),
-        ...(params.price ? { price: params.price } : {}),
-        quantity: params.quantity,
-        ...(params.stopPrice ? { stopPrice: params.stopPrice } : {}),
-        reduceOnly: params.reduceOnly ?? false,
-        positionSide: params.positionSide,
-      },
-    ],
-  };
-
-  // Sign the payload with API key private key
-  const { privateKeyToAccount } = await import("viem/accounts");
-  const { keccak256, toBytes } = await import("viem");
-
-  const account = privateKeyToAccount(auth.apiKeyPrivate as `0x${string}`);
-  const payloadJson = JSON.stringify({ type: "newOrder", params: orderBody });
-  const payloadHash = keccak256(toBytes(payloadJson));
-  const nonce = Date.now();
-
-  const domain = { name: "futures", version: "1", chainId: 286623 as const, verifyingContract: "0x0000000000000000000000000000000000000000" as const };
-  const types = {
-    ExchangeAction: [
-      { name: "payloadHash", type: "bytes32" },
-      { name: "nonce", type: "uint256" },
-    ],
-  };
-
-  const signature = await account.signTypedData({
-    domain,
-    types,
-    primaryType: "ExchangeAction",
-    message: { payloadHash, nonce: BigInt(nonce) },
-  });
-
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-      "X-API-Key": auth.apiKeyName,
-      "X-API-Sign": `0x01${signature.slice(2)}`,
-      "X-API-Nonce": String(nonce),
-    },
-    body: JSON.stringify(orderBody),
-    cache: "no-store",
-  });
-
-  const body = await response.json().catch(() => null) as {
-    code?: number;
-    error?: string;
-    message?: string;
-    data?: PerpsOrderResponse;
-  } | null;
-
-  if (!response.ok || !body || body.code !== 0) {
-    throw new Error(
-      body?.error || body?.message || `SoDEX perps order failed ${response.status}`,
-    );
-  }
-
-  return (body.data ?? body) as PerpsOrderResponse;
+  throw new Error(LIVE_EXECUTION_DISABLED);
 }
 
-/**
- * Cancel a perps order on SoDEX.
- */
 export async function cancelPerpOrder(
-  params: { accountID: number; symbolID: number; orderID: string },
-  auth: { apiKeyName: string; apiKeyPrivate: string },
+  _params: { accountID: number; symbolID: number; orderID: string },
+  _auth: { apiKeyName: string; apiKeyPrivate: string },
 ): Promise<unknown> {
-  const url = `${perpsBaseUrl()}/trade/orders`;
-
-  const cancelBody = {
-    accountID: params.accountID,
-    symbolID: params.symbolID,
-    orderID: params.orderID,
-  };
-
-  const { privateKeyToAccount } = await import("viem/accounts");
-  const { keccak256, toBytes } = await import("viem");
-
-  const account = privateKeyToAccount(auth.apiKeyPrivate as `0x${string}`);
-  const payloadJson = JSON.stringify({ type: "cancelOrder", params: cancelBody });
-  const payloadHash = keccak256(toBytes(payloadJson));
-  const nonce = Date.now();
-
-  const domain = { name: "futures", version: "1", chainId: 286623 as const, verifyingContract: "0x0000000000000000000000000000000000000000" as const };
-  const types = {
-    ExchangeAction: [
-      { name: "payloadHash", type: "bytes32" },
-      { name: "nonce", type: "uint256" },
-    ],
-  };
-
-  const signature = await account.signTypedData({
-    domain,
-    types,
-    primaryType: "ExchangeAction",
-    message: { payloadHash, nonce: BigInt(nonce) },
-  });
-
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-      "X-API-Key": auth.apiKeyName,
-      "X-API-Sign": `0x01${signature.slice(2)}`,
-      "X-API-Nonce": String(nonce),
-    },
-    body: JSON.stringify({ type: "cancelOrder", params: cancelBody }),
-    cache: "no-store",
-  });
-
-  const body = await response.json().catch(() => null) as {
-    code?: number;
-    error?: string;
-    message?: string;
-  } | null;
-
-  if (!response.ok || !body || body.code !== 0) {
-    throw new Error(
-      body?.error || body?.message || `SoDEX perps cancel failed ${response.status}`,
-    );
-  }
-
-  return body;
+  throw new Error(LIVE_EXECUTION_DISABLED);
 }

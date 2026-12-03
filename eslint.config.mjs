@@ -10,6 +10,12 @@ const eslintConfig = defineConfig([
       "react-hooks/set-state-in-effect": "off",
       "react-hooks/purity": "off",
       "react-hooks/refs": "off",
+      // Underscore-prefixed identifiers are intentionally unused (compatibility
+      // signatures kept while the implementation no longer needs the argument).
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_" },
+      ],
     },
   },
   // Override default ignores of eslint-config-next.
@@ -19,6 +25,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local CI logs, e2e backups and scratch probes (gitignored, not source).
+    ".ci/**",
   ]),
 ]);
 

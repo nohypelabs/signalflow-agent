@@ -213,3 +213,10 @@ $ bash scripts/gate.sh                # GATE PASSED (typecheck + lint + tests)
   helpers). No network, no DB, temp-dir-only filesystem writes, repo root resolved via
   `import.meta.url`.
 - This report.
+
+
+## Wave-4 data-source migration (added after the original corpus report)
+
+- SoDEX market data → Hyperliquid public info API (`src/lib/hyperliquid.ts`; `src/lib/sodex.ts` is now a compatibility shim). Trading execution endpoints are explicitly disabled.
+- SoSoValue client decommissioned → local stubs (`SOSOVALUE_DECOMMISSIONED = true`), no network/API key; fundamentals degrade to neutral through existing "no data" branches.
+- Corpus impact: 4 SoSoValue commits become `excluded` (moot: client deleted); 2 SoDEX client commits stay `covered` re-encoded against the Hyperliquid client. Status totals above reflect this.

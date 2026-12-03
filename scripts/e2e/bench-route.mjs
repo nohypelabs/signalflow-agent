@@ -5,9 +5,10 @@
  *
  * Measures:
  *   cold  — unique strategy cache key, fresh server process, cleared file cache
- *           => full data-gather + engine computation path
+ *           => full data-gather (Hyperliquid) + engine computation path
  *   warm  — same URL immediately after => in-memory/file 5-min result cache path
  * and repeats the pair at simulated upstream latencies (0 / 100 / 250 ms).
+ * The mock serves Hyperliquid info shapes (wave-4 data source).
  *
  * Usage: node scripts/e2e/bench-route.mjs [--runs 5] [--out reports/perf/e2e.json]
  * Requires a production build in .next (run `pnpm build` first).
