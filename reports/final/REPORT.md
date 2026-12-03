@@ -274,7 +274,8 @@ Artifact index: `reports/perf/{SUMMARY.md,baseline.json,after.json,semantic-fix-
 ## 12. Wave-4 data migration — Hyperliquid replaces SoDEX + SoSoValue
 
 The user authorised replacing both market-data providers with the public Hyperliquid API.
-Implemented and verified end-to-end (full detail in `docs/hyperliquid-migration.md`).
+Implemented and verified end-to-end (commit `fa48688`; full detail in
+`docs/hyperliquid-migration.md`).
 
 - **New keyless client** `src/lib/hyperliquid.ts`: timeout, TTL cache (window-aligned for
   candles), concurrency cap 8, response mapping, `XAUT ↔ PAXG` gold alias.
